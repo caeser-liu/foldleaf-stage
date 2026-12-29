@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>日铸 · Sunpour | Foldleaf Motion</title>
+<style>
+:root{color-scheme:dark;--bg:#121512;--fg:#f4f0e6;--faint:#b3b7ad;--line:#40433d;--act:#ffc477;--mint:#83d9ce}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--fg);font-family:Arial,"Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:4px}button{font:inherit;cursor:pointer;color:inherit;border:1px solid var(--line);padding:10px 14px;background:transparent;border-radius:4px;font-weight:600}button:hover,button:focus-visible{border-color:var(--fg)}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid var(--act);outline-offset:3px}
+main{margin:auto;max-width:1500px;width:92%;padding:22px 0 32px}header,footer,.line,nav,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px}header,footer{font:12px/1.6 monospace;letter-spacing:.04em;padding-bottom:14px;border-bottom:1px solid var(--line)}
+header a{font:700 16px Arial;letter-spacing:-.04em;text-decoration:none}h1,h2,p{margin:0}h1{font-size:clamp(35px,3.4vw,55px);letter-spacing:-.04em}h1 i{font:italic .86em Georgia;color:var(--act);margin-left:15px}h2{font-size:17px;font-weight:600}
+.intro{margin:25px 0 24px;display:flex;align-items:center;justify-content:space-between;gap:15px}
+.intro p{font-size:15px;line-height:1.7;color:var(--faint)}
+.stage{display:grid;grid-template-columns:minmax(0,2.08fr) minmax(342px,1fr);gap:clamp(22px,3vw,46px);align-items:start}
+.film{position:relative;background:#000;aspect-ratio:16/9}video{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#111}video[hidden]{display:none}
+#caption{position:absolute;left:13px;top:12px;font:12px monospace;background:#000c;padding:6px 10px;color:white;pointer-events:none}
+.keys{padding:12px 0;gap:7px;flex-wrap:wrap}.keys button{font-size:13px}#play{background:var(--fg);color:#121512;border-color:var(--fg);min-width:67px}
+.mono,#clock{font:13px/1.6 Consolas,monospace;color:var(--faint)}#clock{margin-left:auto;color:var(--fg)}
+input{accent-color:var(--act);width:100%;cursor:ew-resize;margin:10px 0 0}nav{margin-top:11px;gap:8px}nav button{flex:1;text-align:left;font-size:17px;white-space:nowrap;padding:12px 10px}small{font-size:12px;color:var(--faint)}nav button[aria-pressed=true]{border-color:var(--act);color:var(--act);background:#272219}
+nav button small{display:block;margin-bottom:7px;font-weight:400}
+.read{font:normal clamp(45px,4.5vw,73px)/1.16 Georgia,serif;color:var(--act);font-variant-numeric:tabular-nums;margin:10px 0 0}
+#sub{font:14px/1.7 Arial,"Microsoft YaHei";color:var(--faint);margin:3px 0 6px}
+canvas{display:block;touch-action:none;cursor:crosshair;width:100%;height:162px}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font:13px/1.7 monospace;margin-bottom:10px}.legend span:before{content:'';background:currentColor;display:inline-block;width:14px;height:2px;vertical-align:middle;margin-right:6px}
+.note,.detail p{font-size:13px;color:var(--faint);line-height:1.78}.note{border-top:1px solid var(--line);padding-top:11px}
+.detail{display:grid;grid-template-columns:1fr 1fr 1fr;gap:32px;padding:22px 0;margin-top:18px;border-top:1px solid var(--line)}.detail h2{font-size:15px;margin-bottom:5px}
+footer{border:0;border-top:1px solid var(--line);padding:14px 0;flex-wrap:wrap}.rule{letter-spacing:.06em}#warning{padding:6px 0;font-size:13px;color:var(--act)}
+@media(max-width:931px){.stage{display:flex;flex-direction:column;gap:15px}.stage>section,.stage>aside{width:100%}.detail{grid-template-columns:1fr;gap:17px}main{max-width:740px}.intro{display:block;margin:19px 0 14px}.intro p{margin-top:8px;font-size:14px}header .rule{font-size:10px}.read{font-size:51px}.keys button{padding:8px 10px}.keys{gap:5px;padding-bottom:0}#clock{font-size:12px}nav button{text-align:center;font-size:16px}footer{font-size:11px}}
+@media(max-width:415px){header a{font-size:14px}header .rule{letter-spacing:-.06em}.keys button{font-size:12px;padding:8px 7px}#play{min-width:52px}#clock{font-size:11px}nav button{font-size:15px}.legend{gap:11px}}
+</style>
+<main><header><a href="https://caeser-liu.github.io/foldleaf-stage/?lang=zh">Foldleaf Motion</a><span class="rule">BLENDER 4.5 LTS　/　FLIP</span></header>
+<div class="intro"><h1>日铸<i>Sunpour</i></h1><p>同一炉金液，只改出液口半径。哪一刻，表针会越过一半？</p></div>
+<div class="stage"><section>
+<div class="film"><video hidden muted playsinline preload="metadata" poster="thin.jpg" src="thin.mp4" aria-label="窄口浇铸实渲"></video><video playsinline muted preload="auto" poster="cover.jpg" src="study.mp4" aria-label="标准口径浇铸实渲"></video><video hidden muted playsinline preload="metadata" poster="wide.jpg" src="wide.mp4" aria-label="宽口浇铸实渲"></video><span id="caption">标准 · R 173 mm</span></div>
+<input type="range" id="seek" min="12" max="107" value="24" step="1" aria-label="原片帧号">
+<div class="keys"><button id="play">播放</button><button id="prev" aria-label="前一帧">← 前帧</button><button id="next" aria-label="后一帧">后帧 →</button><button id="jump">看第 48 帧</button><span id="clock">F 024</span></div>
+<div id="warning" hidden>此处不能播放。<a href="study.mp4" id="fallback">打开 MP4 选段</a></div>
+</section><aside><div class="line"><h2>切换出液口</h2><small>保持当前帧</small></div>
+<nav aria-label="选择出液口半径"><button aria-pressed="false"><small>窄口</small>121 mm</button><button aria-pressed="true"><small>标准</small>173 mm</button><button aria-pressed="false"><small>宽口</small>211 mm</button></nav>
+<div class="read" id="share">—</div>
+<p id="sub">这一帧的入模占比</p>
+<canvas id="chart" aria-label="三条逐帧实测曲线。点选曲线区域可切换帧，亦可使用进度条。" role="img"></canvas>
+<div class="legend"><span style="color:#83d9ce">121 mm</span><span style="color:#ffc477">173 mm</span><span style="color:#f7f4e9">211 mm</span></div>
+<p class="note">片段取自原片第 12–107 帧。曲线按每帧网格在模口上方 4 厘米水平面以下的体积占比计算。点击图表或按 ← → 逐帧比较。</p>
+</aside></div>
+<div class="detail"><section><h2>三个口径，一次只动一处</h2><p>浇包里只有一份初始液体。改变内壁三圈的半径后，分别重算流体与表面缓存。三组使用同样的初始装料、重力、模具和镜头。</p></section>
+<section><h2>指针也接受检验</h2><p>在第 48 帧，标准口径有 51.0% 的液体网格进入下部区域。测量程序单独核对表针转角。只移动指针，检查就会失败。</p></section>
+<section><h2>如何读这只表</h2><p>表盘显示当前网格的位置分布。粒子重采样和网格重建会让总体积波动，读数不能用于称重。另一次标准重算也在第 48 帧过半。</p></section></div>
+<footer><span>144 FRAMES　/　24 FPS　/　3 CAMERAS</span><a href="register.jpg">三档同帧</a><a href="curves.csv" download>下载 144 帧数据</a><a href="study.mp4">有声选段 ↗</a></footer></main>
+<script>
+const data=[[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0095266,0.019694,0.0304914,0.0381324,0.041925,0.0470539,0.0552153,0.0636625,0.0701137,0.0793834,0.0907032,0.1006895,0.1127853,0.1173578,0.1196858,0.1306763,0.142146,0.1505791,0.1627454,0.1652565,0.1684446,0.1677874,0.1738679,0.1796487,0.1881034,0.1897414,0.1895353,0.1877388,0.1912939,0.193664,0.1903813,0.1930829,0.1973394,0.195362,0.1948972,0.1943269,0.195872,0.2044073,0.209568,0.2117579,0.2118263,0.2116071,0.2147103,0.2208569,0.2264902,0.2319687,0.2304366,0.2341487,0.244519,0.2508991,0.2544846,0.2531003,0.2527839,0.2533253,0.2493537,0.2439955,0.2441647,0.2466907,0.2471752,0.2441239,0.2429993,0.250747,0.2524754,0.2563332,0.2601439,0.2642992,0.2718749,0.2664732,0.2699381,0.2702945,0.2738414,0.2718655,0.2698075,0.2736941,0.2740072,0.2719608,0.2794009,0.2852564,0.2784705,0.2735754,0.2741,0.2757936,0.272277,0.2740059,0.2722823,0.2707679,0.2804568,0.293462,0.2950013,0.3049715,0.3008565,0.2996024,0.2991969,0.3054101,0.3084771,0.3070976,0.3146003,0.3161475,0.3225275,0.3244712,0.3338695,0.3453985,0.3539386,0.364187,0.3646827,0.363491,0.364323,0.3653093,0.3716854,0.3780757,0.3857191,0.3998745,0.4073539,0.4120696,0.4172214,0.4282335,0.4378744,0.4453266,0.4521295,0.459315,0.4746102,0.4822333,0.4898123,0.4932281,0.4966795,0.5044824,0.5136986,0.5167492,0.5226883,0.5393421],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0106094,0.041792,0.0670562,0.0929502,0.1184328,0.144086,0.1652129,0.1789532,0.1954688,0.2064343,0.221496,0.2411628,0.2607449,0.2793541,0.2972965,0.3253855,0.3434298,0.3404734,0.3587428,0.3626802,0.3823734,0.3921644,0.4042808,0.4139535,0.4201086,0.4343071,0.4416393,0.4541965,0.4617319,0.4801537,0.4887126,0.4980382,0.5098135,0.5166058,0.5321881,0.5480278,0.550464,0.5672577,0.5799071,0.5899259,0.6021662,0.6149906,0.6274869,0.6389927,0.650339,0.6645513,0.6734327,0.68813,0.7027548,0.7130954,0.7209322,0.7318308,0.7409327,0.7515488,0.7575579,0.7647967,0.7715097,0.7760825,0.7825133,0.7879782,0.7940966,0.7999876,0.8044961,0.8058533,0.8075124,0.8104467,0.814265,0.8186819,0.8231751,0.8271979,0.8290621,0.8299158,0.8309481,0.83329,0.8350827,0.8350965,0.8371784,0.8399091,0.8412308,0.8429076,0.8449799,0.8458737,0.849503,0.8517248,0.8526945,0.8558586,0.8587314,0.8618587,0.863412,0.8660132,0.8688249,0.8719048,0.8758831,0.8794588,0.8813328,0.8832587,0.8856918,0.8881754,0.8896454,0.8901947,0.8908966,0.8915952,0.8909745,0.8933687,0.8949828,0.8966598,0.8972412,0.8979671,0.8995775,0.9021776,0.9076142,0.9096794,0.9125258,0.9131757,0.9143709,0.9158789,0.9172923,0.9192306,0.9197199,0.9206028,0.9212747,0.9239177,0.9259412,0.9277184,0.9288562,0.9304659,0.9311873,0.9326366,0.9348692],[0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0,0.0048218,0.027434,0.0716115,0.1106092,0.1486629,0.1813988,0.2167793,0.2510028,0.2828432,0.3040363,0.3227428,0.3470673,0.372898,0.3945189,0.4124696,0.4318511,0.4499919,0.4653289,0.4832356,0.4999258,0.5123953,0.5256116,0.5394712,0.5542723,0.5711786,0.5876527,0.602741,0.6173416,0.6337305,0.6510489,0.6638951,0.6796479,0.6943249,0.7079706,0.724562,0.7372311,0.7490306,0.7577343,0.765373,0.7713947,0.779113,0.7836495,0.7894464,0.7940052,0.7971553,0.798275,0.8010235,0.8028471,0.8042025,0.8063269,0.807381,0.8098039,0.8123004,0.8183848,0.8239344,0.8275086,0.8319154,0.8343766,0.8370041,0.8394957,0.841331,0.8413674,0.8407726,0.843858,0.8493378,0.853141,0.8556031,0.8586082,0.861089,0.8650462,0.8684559,0.870655,0.8718585,0.8730581,0.8743571,0.8760574,0.8775578,0.8781922,0.8791609,0.8802303,0.880453,0.8828754,0.8855868,0.887678,0.89005,0.8915228,0.8932441,0.8947345,0.8966072,0.8979191,0.8992536,0.9044243,0.9095726,0.9110418,0.9143549,0.9167557,0.9200325,0.923269,0.9234021,0.9235439,0.9236792,0.92479,0.9252059,0.9256346,0.9258251,0.9282738,0.9295471,0.9305626,0.9329112,0.9358748,0.9369187,0.9385774,0.9400104,0.9411251,0.9429794,0.9452848,0.946469,0.9476968,0.9492214,0.9518522,0.9526376,0.9542188,0.9564607,0.9575575,0.9583125,0.9610638,0.9614355,0.9615772,0.9618504]], names=['窄口','标准','宽口'],radii=[121,173,211],cross=data.map(v=>v.findIndex(x=>x>=.5)+1);
+const E=k=>document.getElementById(k),vids=[...document.querySelectorAll('video')],buttons=[...document.querySelectorAll('nav button')],cv=E('chart'),ctx=cv.getContext('2d'),colors=['#83d9ce','#ffc477','#f7f4e9'];
+let active=1,f=24,tick=0,pending=[24,24,24],drag=false;
+const clamp=n=>Math.min(107,Math.max(12,n)),stringF=n=>String(n).padStart(3,'0'),goFrame=v=>clamp(Math.floor(v.currentTime*24+0.0001)+12);
+function graph(){
+ const w=cv.clientWidth,h=cv.clientHeight,d=Math.min(2,window.devicePixelRatio||1);
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d)}
+ ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h);ctx.font="11px monospace";ctx.textBaseline='middle';
+ function X(n){return 39+(w-54)*(n-12)/95}function Y(a){return 13+(h-40)*(1-a)}
+ function line(x1,y1,x2,y2,c){ctx.lineWidth=1;ctx.strokeStyle=c;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke()}
+ for(const v of [0,.5,1]){ctx.fillStyle='#a8ada4';ctx.fillText(String(v*100)+'%',0,Y(v));line(39,Y(v),w-15,Y(v),v===.5?'#727871':'#434841')}
+ for(let k of [12,36,60,84,107])ctx.fillText(String(k),X(k)-8,h-10);
+ for(let j of [0,1,2].filter(i=>i!==active).concat(active)){
+  ctx.beginPath();ctx.strokeStyle=colors[j];ctx.globalAlpha=active===j?1:.56;ctx.lineWidth=j===active?2.7:1.5;
+  for(let k=12;k<=107;k++)ctx[k===12?'moveTo':'lineTo'](X(k),Y(data[j][k-1]));
+  ctx.stroke();ctx.globalAlpha=1
+ }
+ line(X(f),Y(1),X(f),Y(0),'#979b8d');
+ for(let j=0;j<3;j++){ctx.fillStyle=colors[j];ctx.beginPath();ctx.arc(X(f),Y(data[j][f-1]),active===j?5:3,0,Math.PI*2);ctx.fill()}
+}
+function paint(k){
+ f=clamp(k);E('clock').textContent='F '+stringF(f);E('seek').value=f;E('share').textContent=(data[active][f-1]*100).toFixed(1)+'%';E('share').style.color=colors[active];
+ E('caption').textContent=names[active]+' · R '+radii[active]+' mm';
+ E('sub').textContent='入模占比　/　'+(cross[active]?'首次过半在第 '+cross[active]+' 帧'+(cross[active]>107?'（选段后）':''):'至片尾未过半');
+ graph()
+}
+function locate(k){
+ let v=vids[active];v.pause();paint(k);pending[active]=f;
+ if(v.readyState>=1){v.currentTime=(f-12+.12)/24;pending[active]=null}
+}
+function choose(j){
+ vids[active].pause();active=j;vids.forEach((v,i)=>{v.hidden=i!==j;buttons[i].setAttribute('aria-pressed',i===j?'true':'false')});
+ E('warning').hidden=!vids[j].error;E('fallback').href=vids[j].getAttribute('src');E('play').textContent='播放';locate(f)
+}
+function frame(){
+ const v=vids[active];if(!v.paused&&!v.ended){paint(goFrame(v));tick=requestAnimationFrame(frame)}
+}
+vids.forEach((v,i)=>{
+ v.addEventListener('loadedmetadata',()=>{if(i===active&&pending[i]!=null)locate(pending[i])});
+ v.addEventListener('error',()=>{if(i===active)E('warning').hidden=false});
+ v.addEventListener('play',()=>{if(i===active){E('play').textContent='暂停';cancelAnimationFrame(tick);frame()}});
+ v.addEventListener('pause',()=>{if(i===active)E('play').textContent='播放'});
+ v.addEventListener('ended',()=>{if(i===active)paint(107)});
+ buttons[i].onclick=()=>choose(i)
+});
+E('play').onclick=()=>{let v=vids[active];if(v.paused){if(f>=107)locate(12);v.play().catch(e=>{if(e.name!=='AbortError')E('warning').hidden=false})}else v.pause()};
+E('prev').onclick=()=>locate(f-1);E('next').onclick=()=>locate(f+1);E('jump').onclick=()=>locate(48);
+E('seek').oninput=e=>locate(Number(e.target.value));window.addEventListener('keydown',e=>{if(e.target===E('seek'))return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();locate(f+(e.key==='ArrowRight'?1:-1))}});
+function slide(e){const r=cv.getBoundingClientRect();locate(Math.round(12+(e.clientX-r.left-39)*95/(r.width-54)))}
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=true;slide(e)};cv.onpointermove=e=>{if(drag)slide(e)};cv.onlostpointercapture=()=>drag=false;window.addEventListener('resize',graph);choose(1);
+</script></html>
