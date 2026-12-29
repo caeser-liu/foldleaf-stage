@@ -1,0 +1,164 @@
+{
+  "blender": "4.5.18 LTS",
+  "source_sha256": "6c9f0140f6d42296f2781a7ba84c597b1e082b490aaf9b7ee39a6be5cb16a487",
+  "native": {
+    "objects": 2974,
+    "collections": 21,
+    "mesh_data": 639,
+    "curves": 53,
+    "editable_text": 14,
+    "cameras": 4,
+    "materials": 65,
+    "bevels": 1043,
+    "arrays": 115,
+    "drivers": 21
+  },
+  "tests": [
+    {
+      "lift_m": 0.0,
+      "water_m": -1.15,
+      "keel_beam_min_m": -0.22,
+      "mast_m": 2.218,
+      "air_draft_m": 3.368,
+      "vertical_opening_m": 0.93,
+      "above_mast_m": -2.438,
+      "weight_z_m": [
+        5.3,
+        5.3,
+        5.3,
+        5.3
+      ],
+      "within_target": false
+    },
+    {
+      "lift_m": 0,
+      "water_m": -1.15,
+      "keel_beam_min_m": -0.22,
+      "mast_m": 2.218,
+      "air_draft_m": 3.368,
+      "vertical_opening_m": 0.93,
+      "above_mast_m": -2.438,
+      "weight_z_m": [
+        5.3,
+        5.3,
+        5.3,
+        5.3
+      ],
+      "within_target": false
+    },
+    {
+      "lift_m": 1.75,
+      "water_m": -1.15,
+      "keel_beam_min_m": 1.53,
+      "mast_m": 2.218,
+      "air_draft_m": 3.368,
+      "vertical_opening_m": 2.68,
+      "above_mast_m": -0.688,
+      "weight_z_m": [
+        3.55,
+        3.55,
+        3.55,
+        3.55
+      ],
+      "within_target": false
+    },
+    {
+      "lift_m": 3.35,
+      "water_m": -1.15,
+      "keel_beam_min_m": 3.13,
+      "mast_m": 2.218,
+      "air_draft_m": 3.368,
+      "vertical_opening_m": 4.28,
+      "above_mast_m": 0.912,
+      "weight_z_m": [
+        1.95,
+        1.95,
+        1.95,
+        1.95
+      ],
+      "within_target": false
+    },
+    {
+      "lift_m": 3.37,
+      "water_m": -1.15,
+      "keel_beam_min_m": 3.15,
+      "mast_m": 2.218,
+      "air_draft_m": 3.368,
+      "vertical_opening_m": 4.3,
+      "above_mast_m": 0.932,
+      "weight_z_m": [
+        1.93,
+        1.93,
+        1.93,
+        1.93
+      ],
+      "within_target": true
+    },
+    {
+      "lift_m": 3.38,
+      "water_m": -1.15,
+      "keel_beam_min_m": 3.16,
+      "mast_m": 2.218,
+      "air_draft_m": 3.368,
+      "vertical_opening_m": 4.31,
+      "above_mast_m": 0.942,
+      "weight_z_m": [
+        1.92,
+        1.92,
+        1.92,
+        1.92
+      ],
+      "within_target": true
+    },
+    {
+      "lift_m": 3.39,
+      "water_m": -1.15,
+      "keel_beam_min_m": 3.17,
+      "mast_m": 2.218,
+      "air_draft_m": 3.368,
+      "vertical_opening_m": 4.32,
+      "above_mast_m": 0.952,
+      "weight_z_m": [
+        1.91,
+        1.91,
+        1.91,
+        1.91
+      ],
+      "within_target": false
+    },
+    {
+      "lift_m": 4.25,
+      "water_m": -1.15,
+      "keel_beam_min_m": 4.03,
+      "mast_m": 2.218,
+      "air_draft_m": 3.368,
+      "vertical_opening_m": 5.18,
+      "above_mast_m": 1.812,
+      "weight_z_m": [
+        1.05,
+        1.05,
+        1.05,
+        1.05
+      ],
+      "within_target": false
+    },
+    {
+      "lift_m": 0.0,
+      "water_m": -1.15,
+      "keel_beam_min_m": -0.22,
+      "mast_m": 2.218,
+      "air_draft_m": 3.368,
+      "vertical_opening_m": 0.93,
+      "above_mast_m": -2.438,
+      "weight_z_m": [
+        5.3,
+        5.3,
+        5.3,
+        5.3
+      ],
+      "within_target": false
+    }
+  ],
+  "stage_pass": false,
+  "scope": "Relative elevation and counterweight travel only. No navigation approval."
+}
