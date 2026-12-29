@@ -1,0 +1,93 @@
+{
+  "checkpoint_forks": 34,
+  "checks": 3113,
+  "digest": [
+    "f466f8cefa772355f219252ee867ac8480ed222ffca51189d84538cef4f67f46",
+    "7aff919aa8ba209e1105187bd0639ecc2c2aa4496ebc2b3cdcd4b7d301f3a03a"
+  ],
+  "engine": "4.7.1-stable (official)",
+  "failures": 0,
+  "profiles": [
+    [
+      {
+        "decisions": 1257,
+        "final": "66411be0b419a98680d1e6bcb4a2b195ae07827fce91e5f12e1daa39b4464ad1",
+        "median_run_us": 1471,
+        "mode": "scan",
+        "p50_us": 11,
+        "p95_us": 14,
+        "runs": 3,
+        "touched": 8192,
+        "vessels": 64,
+        "watches": 128
+      },
+      {
+        "decisions": 1257,
+        "final": "66411be0b419a98680d1e6bcb4a2b195ae07827fce91e5f12e1daa39b4464ad1",
+        "median_run_us": 1348,
+        "mode": "wheel",
+        "p50_us": 11,
+        "p95_us": 14,
+        "runs": 3,
+        "touched": 1257,
+        "vessels": 64,
+        "watches": 128
+      }
+    ],
+    [
+      {
+        "decisions": 9084,
+        "final": "70e7eae6d3e801072ab3300a206f8d89c07d8bfc2a64638cc7cd560ff9fd05ef",
+        "median_run_us": 9802,
+        "mode": "scan",
+        "p50_us": 76,
+        "p95_us": 82,
+        "runs": 3,
+        "touched": 65536,
+        "vessels": 512,
+        "watches": 128
+      },
+      {
+        "decisions": 9084,
+        "final": "70e7eae6d3e801072ab3300a206f8d89c07d8bfc2a64638cc7cd560ff9fd05ef",
+        "median_run_us": 8611,
+        "mode": "wheel",
+        "p50_us": 67,
+        "p95_us": 74,
+        "runs": 3,
+        "touched": 9084,
+        "vessels": 512,
+        "watches": 128
+      }
+    ],
+    [
+      {
+        "decisions": 71767,
+        "final": "1d6949611f241ecfa57150c9390121e2259e990a1cdc2d58a90b6d245f494764",
+        "median_run_us": 78228,
+        "mode": "scan",
+        "p50_us": 607,
+        "p95_us": 643,
+        "runs": 3,
+        "touched": 524288,
+        "vessels": 4096,
+        "watches": 128
+      },
+      {
+        "decisions": 71767,
+        "final": "1d6949611f241ecfa57150c9390121e2259e990a1cdc2d58a90b6d245f494764",
+        "median_run_us": 68356,
+        "mode": "wheel",
+        "p50_us": 529,
+        "p95_us": 605,
+        "runs": 3,
+        "touched": 71767,
+        "vessels": 4096,
+        "watches": 128
+      }
+    ]
+  ],
+  "seeds": 8,
+  "watches": 160,
+  "run_sha256": "bfbbc84165d654ad656a177bdbfd3d4c60233cd380e10012560cab1ebe0fd31b"
+}

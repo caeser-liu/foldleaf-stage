@@ -1,0 +1,123 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Salt Debt · Foldleaf Motion</title>
+<meta name="description" content="One payment, two futures. Step through a forty-day Godot economy, watch its shipping lanes, and trace a missed meal to a decision three weeks earlier.">
+<style>
+:root{--paper:#fafaf8;--ink:#181818;--line:#bdbdb8;--light:#efefec;--muted:#575755;--mono:ui-monospace,Consolas,monospace;--serif:Georgia,'Times New Roman',serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;color:var(--ink)}
+main{max-width:1340px;width:92%;margin:auto}header,footer,.bar,.top,.caption,.switch,.scenario,.legend,.controls,.actor,.bodyline,.charts{display:flex;align-items:center;justify-content:space-between;gap:12px}
+a{color:inherit;text-underline-offset:4px}header,footer{padding:17px 0;border-bottom:1px solid var(--ink);font-size:13px}header nav{display:flex;gap:22px;align-items:center}header a.brand,header .code{font-weight:650;text-decoration:none}
+.mono,.label,small,time,summary{font:12px/1.36 var(--mono);letter-spacing:.05em}small,.label{text-transform:uppercase;color:var(--muted)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:400}
+h1{font-size:clamp(48px,5.3vw,87px);letter-spacing:-.067em;line-height:1}h2{font-size:clamp(29px,3.2vw,44px);line-height:1.08;letter-spacing:-.04em}h3{font-size:26px;letter-spacing:-.028em;line-height:1.12}
+.top{padding:25px 0 24px}.title .label{margin-bottom:9px}.title p{font:clamp(17px,1.55vw,23px)/1.25 var(--serif);margin-top:9px}
+button,.code{font:inherit;color:inherit;background:none;border:1px solid var(--line);padding:10px 13px;cursor:pointer;border-radius:0;touch-action:manipulation}
+button{font-size:14px}button:hover{border-color:var(--ink);background:#e8e8e6}
+button.active,button[aria-pressed=true],button.dark,a.code{background:var(--ink);border-color:var(--ink);color:white}
+button:disabled{opacity:.36;cursor:default}a:focus-visible,button:focus-visible,input:focus-visible{outline:3px double currentColor;outline-offset:3px}
+.decision{width:min(40%,414px);border-left:1px solid var(--line);padding-left:26px}.decision p{font-size:14px;margin:5px 0 12px}.switch{gap:0}.switch button{flex:1;min-height:44px;font-weight:550}.switch button+button{margin-left:-1px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 345px;gap:26px}
+.field{border-top:2px solid var(--ink);min-width:0}.bar{padding:12px 0;align-items:baseline}time{font-weight:600;color:var(--ink)}
+.chart{position:relative;background:#f3f3ef;border:1px solid var(--line)}svg{display:block;width:100%}.map text{font-family:var(--mono);fill:#242424}.map text.place{font:600 22px var(--serif);letter-spacing:.01em}.map text.ship{font:bold 13px var(--mono)}
+.caption{font:12px var(--mono);line-height:1.45;padding:8px 0;color:#595956}.controls{margin:4px 0;display:flex;gap:7px}.controls button{padding:6px 12px;font-family:var(--mono);height:36px}.controls input{flex:1;min-width:30px;margin:0 9px;cursor:pointer;accent-color:#121212;height:30px}.legend{gap:0;margin:10px 0 0}.legend button{font-size:13px;flex:1;border:0;border-top:1px solid var(--line);padding:8px 4px}.legend button.chosen{box-shadow:inset 0 2px currentColor;background:var(--light);font-weight:bold}
+aside{border-top:2px solid var(--ink);min-width:0}.scene{font-size:15px;color:#383838;min-height:93px;padding-bottom:13px}
+.metrics{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:13px 0;margin:3px 0 17px}.metrics div+div{padding-left:19px;border-left:1px solid var(--line)}.metrics strong{font:39px/1.11 var(--serif);display:block;letter-spacing:-.035em}.metrics span{font-size:13px;color:#4a4a49;display:block}
+.actor{margin:12px 0 6px;gap:4px}.actor button{padding:7px;flex:1}.reason{min-height:113px;margin-top:9px}.reason p{font-size:15px;margin:8px 0}.rail{color:#454545;font-size:13px;line-height:1.52}.dot{border:1px solid;height:8px;width:8px;display:inline-block;margin:0 6px 0 0;vertical-align:1px;border-radius:50%}.fill{background:currentColor}
+section.more{margin:30px 0;border-top:2px solid;padding:20px 0 7px}
+.readout{display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px;margin-top:24px}.readout>div{border-top:1px solid;padding-top:10px}.readout p{font-size:14px;color:#474746;margin-top:9px;line-height:1.55}
+.bodyline{align-items:baseline;font-size:13px}.bodyline .mono{font-size:12px}summary{cursor:pointer;border-top:1px solid var(--line);padding:14px 0;text-transform:uppercase}table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}td,th{text-align:right;padding:9px 4px;border-bottom:1px solid var(--line)}td:first-child,th:first-child{text-align:left}th{font-weight:550;color:#484846}.table{overflow-x:auto;margin:12px 0 18px}.engine{display:grid;grid-template-columns:1fr 1.25fr;gap:40px;margin-top:20px}.engine p,details p{margin:8px 0;font-size:15px;max-width:70ch}
+footer{border:0;border-top:1px solid;flex-wrap:wrap;margin-top:24px}.no{white-space:nowrap}.mini{display:block;margin-top:13px}
+@media(max-width:980px){.grid{grid-template-columns:1fr 273px;gap:19px}.decision{padding-left:17px}.map text.ship{font-size:15px}.bar{gap:5px}.caption{font-size:11px}.bar .label{font-size:11px}}
+@media(max-width:780px){main{width:91%}.grid,.engine{display:block}.top{align-items:start;flex-direction:column;padding:18px 0;gap:19px}.decision{width:100%;border:0;padding:0}.decision p{font-size:14px;margin:2px 0 10px}.switch button{padding:8px 5px;min-height:39px}.legend button{font-size:12px}.legend{margin-top:7px}header nav{gap:13px}header{font-size:12px;padding:13px 0}header a.code{padding:7px 9px}.caption{font-size:10px;gap:7px}.controls button{padding:6px 9px}.controls input{margin:0 3px}.metrics{margin:0 0 12px}.scene,.reason{min-height:auto}aside{margin-top:15px}.scene{padding-bottom:11px}.actor{margin-top:7px}.map text.place{font-size:25px}.map text.ship{font-size:19px}.bar{padding:10px 0}.readout{display:block;margin-top:15px}.readout>div{margin-bottom:20px}.bodyline{flex-wrap:wrap;gap:5px}.mini{margin:10px 0;max-width:460px}table{font-size:12px}.engine{margin-top:14px}section.more{margin:23px 0}.title .label{margin-bottom:5px}footer{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head>
+<body id="top"><main>
+<header><a class="brand" href="../">Foldleaf Motion</a><nav><a href="#bench">Tests</a><a href="Salt-Debt.zip" download class="code">Source ↓</a></nav></header>
+<div class="top"><div class="title"><div class="label">GODOT &nbsp;/&nbsp; A 40-DAY SIMULATION</div><h1>Salt Debt</h1><p>One captain keeps 18 coins. Who misses a meal?</p></div>
+<div class="decision"><small>Day 4 &nbsp; / &nbsp; the choice</small><p>The ferry guild wants its advance back. What does Mara do?</p><div class="switch"><button id="pay" aria-pressed="false">Return the 18</button><button id="take" aria-pressed="true">Keep the 18</button></div></div></div>
+<div class="grid"><div class="field">
+<div class="bar"><h3 id="step">The locked berth</h3><time id="clock">Day 26 / Noon</time></div>
+<div class="chart"><svg class="map" viewBox="0 0 824 431" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Three island supply chain. Grain leaves Rill for Mere. Flour goes to Haven and bread returns to Rill.">
+<defs>
+<pattern id="grid" width="52" height="52" patternUnits="userSpaceOnUse"><path d="M52 0 H0 V52" fill="none" stroke="#deded9" stroke-width="1"/></pattern>
+<pattern id="soil" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M-1 1L1 -1M0 5L5 0M4 6L6 4" stroke="#686862" stroke-width=".8" fill="none"/></pattern>
+<pattern id="ripples" width="67" height="57" patternUnits="userSpaceOnUse"><path d="M6 20 q4 2 8 0t8 0 M31 48h14m3 0h4M10 24h7" stroke="#b6b6b0" opacity=".8" fill="none"/></pattern>
+<g id="tree" stroke="#1e1e1d" stroke-width="1.5"><path d="M0 -4v7"/><path d="M0-25l-6 12h3l-5 9H8l-5-9h3Z" fill="#292927"/><path d="M0-21l-4 7h2l-3 7" fill="none" stroke="white" stroke-width="1"/></g>
+<g id="home" stroke="#202020" stroke-width="1.5" fill="#fff"><path d="M-17 0v-15l8-9 8 9V0Zm16 0h21v-15H-1"/><path d="M-9-24h21l9 9H-1Z" fill="#30302e"/><path d="M-12 0v-9h5v9M2-11h4v5H2ZM12-11h4v5h-4Z" fill="#30302e"/></g>
+<g id="mast"><path d="M-30 5Q-12 9 27 1L20 12Q7 17-22 14Z" fill="#151514" stroke="#171717" stroke-width="1.6"/><path d="M-12 5v-26l19 6-19 8M-11-12L-24 5" fill="none" stroke="#161615" stroke-width="2.3"/><path d="M-7-1v-11H6v8h10v7H-7Z" fill="#fff" stroke="#121211" stroke-width="2"/><path d="M-4-9h7v3H-4zM-17-5h-4v-6h4z" fill="#111"/><path d="M-24 9q22 3 44-3" stroke="white" fill="none" stroke-width="1.4"/></g>
+<g id="shoal"><path d="M-19 2l8-7 6 1L2-12l15 8 2 10-7 6-21-2Z" stroke="#373735" fill="url(#soil)"/><path d="M-22 10q20 10 43 3m-35 5l14 2" fill="none" stroke="#858581"/></g>
+<path id="rill" d="M-94 12Q-104-18-84-27L-83-42-55-59-29-57-9-67 14-62 43-48 50-37 87-28 94-11 87 5 97 15 80 30 57 30 31 49 19 65-8 60-29 44-70 43-84 28Z"/>
+<path id="mere" d="M-91 5L-75-11-62-14-38-33-11-28 14-36 36-36 58-16 83-9 89 6 78 15 68 35 22 42 7 54-14 43-55 39-65 23-79 21Z"/>
+<path id="haven" d="M-93-19L-70-36-69-53-40-62-7-54 8-65 29-59 44-41 70-36 90-11 87 9 99 25 80 49 54 54 39 47 8 60-21 54-41 62-63 53-80 31-74 18-91 1Z"/>
+</defs>
+<rect width="824" height="431" fill="url(#grid)"/>
+<rect width="824" height="431" fill="url(#ripples)"/>
+<g transform="translate(142,226)" stroke="#1e1e1b" stroke-linejoin="round">
+<use href="#rill" transform="scale(1.12)" fill="none" stroke="#ababab"/>
+<use href="#rill" transform="translate(0 6)" fill="url(#soil)" stroke-width="2"/>
+<use href="#rill" fill="#fdfdf9" stroke-width="1.9"/>
+<path d="M-82-13L-33-38-6-22-57 3ZM-45 19L-4-3 20 14-19 36Z" fill="url(#soil)"/>
+<path d="M-67 11L-8-18 15-17M-7 39L40 10 30-13 48 6 80 5" fill="none" stroke-width="1.4"/>
+<use href="#tree" x="-50" y="-37"/><use href="#tree" x="-39" y="-40"/><use href="#tree" x="-66" y="17"/>
+<use href="#home" x="9" y="-15"/><use href="#home" x="47" y="6"/><use href="#tree" x="5" y="34"/><use href="#tree" x="18" y="29"/>
+<path d="M74-24l24-11 2 6-21 10M58 31L74 55l-6 2-15-24" fill="#343430"/>
+</g>
+<g transform="translate(410,83)" stroke="#20201f" stroke-width="1.7" stroke-linejoin="round">
+<use href="#mere" transform="scale(1.14)" fill="none" stroke="#ababab" stroke-width="1"/>
+<use href="#mere" y="6" fill="url(#soil)"/><use href="#mere" fill="#fff"/>
+<path d="M-74 7l52-17 17 17-40 16M29-7l48 8-10 17-36-6" fill="url(#soil)" stroke-width=".7"/>
+<use href="#home" x="-39" y="13"/><use href="#home" x="43" y="14"/><use href="#tree" x="54" y="-5"/><use href="#tree" x="69" y="1"/>
+<path d="M-18 20l8-47H9l9 47Z" fill="white"/><path d="M0-43L-15-26H16Z" fill="#191919"/><path d="M-4 20V6h7v14M-58 23l-23 22 4 4 25-21M59 32l19 19 4-5-18-19" fill="#222"/>
+<g id="rotor" stroke-width="2"><g id="arm"><path d="M0-6L-1-37L-8-39V-14Z" fill="#333"/><path d="M0-7v-30"/></g><use href="#arm" transform="rotate(90)"/><use href="#arm" transform="rotate(180)"/><use href="#arm" transform="rotate(270)"/><circle r="5" fill="white"/></g>
+</g>
+<g transform="translate(683,231)" stroke="#202020" stroke-width="1.9" stroke-linejoin="round">
+<use href="#haven" transform="scale(1.118)" fill="none" stroke="#aaa" stroke-width="1"/>
+<use href="#haven" y="6" fill="url(#soil)"/><use href="#haven" fill="#fdfdfa"/>
+<path d="M-59 22h88L62 7M-42 47l28-15h57l35-14" stroke-width="2.2" fill="none"/>
+<path d="M-47-4v-43h10v43M-26-2v-67h11v67M-51-47h18m4-22h17" fill="url(#soil)"/>
+<path d="M-51 8v-21l21-13v13l20-13v13L9-26V8Z" fill="#fafaf7"/>
+<path d="M-52-11h61M-46-2H0" fill="none"/><path d="M-46-5H0" stroke-dasharray="4 7" stroke-width="6"/>
+<use href="#home" x="39" y="-2"/><use href="#tree" x="69" y="4"/><use href="#tree" x="50" y="30"/>
+<use href="#home" x="-20" y="27"/><use href="#home" x="20" y="19"/>
+<path d="M-82-18l-18-16-5 6 18 17M-60 47l-19 15 6 6 18-16" fill="#212121"/>
+</g>
+<g class="routes" stroke="#626261" stroke-width="2" fill="none" stroke-dasharray="3 6" stroke-linecap="round">
+<path id="lane0" d="M242 192Q251 125 332 130"/>
+<path id="lane1" d="M490 132Q561 129 582 200"/>
+<path id="lane2" d="M609 295Q414 420 214 280"/>
+</g>
+<g id="wait" transform="translate(544,147)" stroke="#1b1b1a" stroke-width="3.5"><circle r="15" fill="white"/><path d="M-10 10L10 -10"/></g>
+<g text-anchor="middle"><text class="place" x="112" y="124">Rill</text><text class="place" x="410" y="171">Mere</text><text class="place" x="689" y="124">Haven</text></g>
+<g opacity=".86"><use href="#shoal" x="282" y="354"/><use href="#shoal" transform="translate(306,365)scale(.43)"/><use href="#shoal" transform="translate(593,73)scale(.69)"/><use href="#shoal" transform="translate(570,85)scale(.42)"/><use href="#shoal" transform="translate(559,251)scale(.41)"/></g>
+<g transform="translate(50,53)"><path d="M0-17L5 0 0 18-5 0Z" fill="#1a1a19"/><path d="M-14 0H14M0-13V13" stroke="#161616"/><circle r="10" fill="none" stroke="#676767"/><text x="-5" y="-23" font-size="15">N</text></g>
+<path d="M710 392h76m-76 4v-8m38 8v-8m38 8v-8" stroke="#242424" stroke-width="2" fill="none"/>
+<text x="709" y="381" font-size="12" letter-spacing="2">SALT SEA</text>
+<g transform="translate(411,247)" text-anchor="middle"><text id="inside" font-size="16" letter-spacing="2">FLOUR</text><text id="mid" font-size="22" y="29" class="place">13 sacks</text></g>
+<g id="ships"></g></svg></div>
+<div class="caption"><span>Grain → Flour → Bread → Rill</span><span id="marker">Watch 102 of 160</span></div>
+<div class="controls"><button id="play" class="dark" aria-label="Play timeline">Play</button><button id="prev" aria-label="Previous watch">−</button><input type="range" min="0" max="159" value="101" step="1" id="scrub" aria-label="Watch"><button id="next" aria-label="Next watch">+</button></div>
+<div class="legend"><button data-j="12">Advance</button><button data-j="96">Hearing</button><button data-j="101">Berth</button><button data-j="128">Rations</button><button data-j="159">Day 40</button></div>
+</div>
+<aside>
+<div class="bar"><small>What changed</small><span id="standing" class="mono"></span></div>
+<div class="scene" id="story"></div>
+<div class="metrics"><div><small>Mara’s coins</small><strong id="cash"></strong><span id="dc"></span></div><div><small>Meals missed</small><strong id="hunger"></strong><span id="dh"></span></div></div>
+<div class="label">Inspect a boat</div><div class="actor"><button data-i="0">Kite</button><button data-i="1" aria-pressed="true">Mara</button><button data-i="2">Plover</button></div>
+<div class="reason"><small id="rule"></small><p id="action"></p><div id="watch" class="rail"></div></div>
+<details><summary>Decision priority</summary><p>Land cargo first. Then check fatigue, licence, tide and supply in that order. Only a boat that clears all five tests can load. Ties go to the lower vessel ID.</p></details>
+</aside></div>
+<section class="more">
+<div class="bodyline"><h2>Follow the cargo</h2><div class="mono"><span class="dot fill"></span>Selected &nbsp; · &nbsp; – – Other choice</div></div>
+<div class="readout" id="ports"></div>
+<details><summary>Read the dock ledger</summary><div class="table"><table><thead><tr><th>Port</th><th>Ready</th><th>Inbound bin</th><th>Quote / unit</th></tr></thead><tbody id="stock"></tbody></table></div><p id="mass"></p>
+<p>Each daily harvest feeds a mill. One sack yields one unit of flour, then one bread ration. The village needs seven a day. Quotes rise as the receiving bin empties. A berth licence adds one coin per sack to Mara’s agreed freight rate. The clerk settles her fee when the cargo arrives.</p></details>
+</section>
+<section id="bench" class="more">
+<div class="bodyline"><h2>Can we replay it?</h2><a href="checks.json">Raw test report ↗</a></div>
+<div class="engine"><div><h3 id="headline"></h3><p>Both choices run through the same 160 watches. The day 25 hearing is already in the save file on day 4. Reloading just before it preserves both the ruling and the cargo at sea.</p>
+<p>Each branch was resumed from 17 checkpoints and compared with its uninterrupted run. The same experiment ran with a full scan and a 32-slot timing wheel. The hashes below identify the final states.</p>
+<p id="ids" class="mono"></p><p><a href="Salt-Debt.zip" download>Download Godot project, traces and tests ↓</a></p></div>
+<div><h3>Headless cost per watch</h3><div class="table"><table><thead><tr><th>Boats</th><th>Scan p95</th><th>Wheel p95</th><th>Visits saved</th></tr></thead><tbody id="profile"></tbody></table></div><p id="scope"></p>
+<p>Contention test on three routes. Most boats wait for cargo. Scheduling costs include due-list sorting. Visit counts and observed latency measure different things. Try both schedules with your own traffic.</p></div></div>
+</section>
+<footer><span>FOLDLEAF MOTION &nbsp;/&nbsp; SALT DEBT</span><span id="version"></span><a href="#top">Top ↑</a></footer>
+</main><script src="events.js"></script><script src="helm.js"></script></body></html>
