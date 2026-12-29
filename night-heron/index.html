@@ -1,0 +1,72 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#0a1823"><title>夜鹭 · Night Heron — Foldleaf Motion</title><meta name="description" content="一把钥匙，一只夜鹭。趁钟声响起，从巡灯身边溜走。试玩第一关渔火渡口。">
+<style>
+*{box-sizing:border-box}
+:root{--b:#0a1823;--p:#fff5e2;--a:#ffd287;--t:#9ce3d5;--line:#364d57;color-scheme:dark}
+html,body{background:var(--b);margin:0;color:var(--p);font:17px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+a,button{color:inherit;cursor:pointer;font:inherit}a{text-underline-offset:.22em}button{background:transparent;border:none}a:focus-visible,button:focus-visible{outline:2px solid var(--t);outline-offset:3px}
+main{max-width:1170px;margin:0 auto;padding:0 5%}
+header,footer,.links,.brands,.line{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+header{padding:19px 0;border-bottom:1px solid var(--line);font-size:15px}header a{font-weight:700;letter-spacing:-.025em;text-decoration:none}.brands{gap:24px}
+article{display:grid;align-items:center;grid-template-columns:1fr min(42vw,45vh,427px);column-gap:7%;margin:4.2vh 0}
+article section{padding:20px 0}
+small{font-size:13px;letter-spacing:.13em;color:var(--t);font-family:Consolas,monospace}
+h1{font-size:clamp(70px,8vw,118px);font-weight:500;margin:15px 0 0;line-height:1.18;letter-spacing:-.05em}
+em{font:italic 37px/1.3 Georgia,serif;color:var(--a);display:block;margin:3px 0 24px}
+p{max-width:27em;margin:.7em 0}
+#go{display:block;background:var(--a);font-weight:650;color:#102633;padding:13px 18px;margin:28px 0 0;width:min(95%,365px);text-align:left}#go:after{content:' →';float:right}
+#state{font-size:14px;min-height:3em;color:#adc3ca}
+#stage{border:1px solid var(--line);max-width:100%;margin:auto;position:relative}
+#tap,img,video{display:block;width:100%;padding:0;height:auto}
+#stage canvas{display:none;outline:0;touch-action:none;user-select:none}
+.line{gap:3vw;align-items:start;border-top:1px solid var(--line);padding:26px 0 32px}
+.line div{flex:1;min-width:210px}.line span{display:block;color:#b5c8cb;font-size:16px}
+footer{padding:15px 0 40px;border-top:1px solid var(--line);font-size:14px;color:#9db4ba}
+dialog{border:1px solid #476270;color:var(--p);background:var(--b);padding:10px}dialog::backdrop{background:#040e17dc}dialog video{max-height:72dvh;max-width:min(58dvh,83vw)}dialog button{display:block;padding:.4em .5em;margin-left:auto}
+#back{display:none}
+body.playing{position:fixed;inset:0;overscroll-behavior:none}
+.playing header,.playing article section,.playing footer,.playing .line,.playing #tap{display:none}
+.playing #stage{border:none;position:fixed;inset:0;width:100%;height:100dvh;display:grid;justify-items:center;align-content:center;row-gap:6px;background:#07141d}
+.playing #stage canvas{display:block;width:min(100vw,calc((100dvh - 54px) * .647482));aspect-ratio:90/139;height:auto;max-height:calc(100dvh - 54px)}
+.playing #back{display:block;color:#b5c8cb;font-size:14px;height:34px}
+@media(max-width:740px){main{padding:0 6vw}article{display:flex;flex-direction:column;align-items:stretch;margin:6px 0 32px}header{padding:13px 0}small{letter-spacing:.07em;font-size:12px}h1{font-size:58px;display:flex;align-items:baseline;gap:16px;flex-wrap:wrap}em{display:inline;font-size:25px;margin:0}p{font-size:16px}#go{margin:16px 0 0;width:100%}#state{min-height:0}#stage{width:min(100%,380px)}article section{padding:16px 0 10px}.line{gap:16px}.line div{min-width:100%}}
+</style></head><body><main><header><a href="../?lang=zh">Foldleaf Motion</a><div class="brands"><small>GODOT　4.5.1</small><button id="lang">EN</button></div></header>
+<article><section><small data-alt="STEALTH　/　ROOM 01 OF 03">回合制潜行　 /　 第一关　渔火渡口</small><h1>夜鹭 <em>Night Heron</em></h1>
+<p data-alt="Steal the brass key and slip past the watch. A single bell can turn every lamp. Can you get the feather home too?">趁天亮前，拿到金钥匙，穿过屋顶上的拱门。你只有一次机会让所有巡灯转头。要绕路带回那根青羽吗？</p>
+<button id="go" data-alt="Play Lantern Pier">试玩渔火渡口</button>
+<p id="state" aria-live="polite" data-alt="10.0 MB  ·  Touch or keyboard  ·  Sound on">约 10.0 MB　·　支持触屏与键盘　·　含音效</p>
+<div class="brands"><a id="open" href="study.mp4" data-alt="Watch three rooms">看三关实录</a><a href="verification.json" data-alt="Test results">验收记录</a></div>
+</section><div id="stage">
+<button id="tap" aria-label="Play Night Heron"><img src="poster.jpg" width="900" height="1390" alt="夜鹭站在屋顶的暗格，看守桥口的巡灯还亮着。"></button>
+<canvas tabindex="0" id="canvas" width="900" height="1390" aria-label="Night Heron"></canvas><button id="back" data-alt="← Close demo and return">← 结束试玩，返回作品页</button>
+</div></article>
+<div class="line"><div><small>01　/　MOVE</small><span data-alt="Tap one step away or use the arrows. Tap yourself or press Space to wait.">点相邻一格或按方向键移动。点自己或按空格等一拍。</span></div><div><small>02　/　HIDE</small><span data-alt="Avoid lit tiles and dotted edges. Closed eyes hide you from the light.">红面是当前灯光，点线是下一拍。闭眼格挡光，挡不住巡灯本身。</span></div><div><small>03　/　RING</small><span data-alt="X calls every sentry to attention. Patrol resumes on your third step. Z undoes. L switches language.">按 X 鸣铃，巡灯原地转向铜铃。第三步恢复巡逻。Z 撤回，L 切换语言。</span></div></div>
+<footer><span data-alt="Full game · 3 rooms · 3 feathers · 1 bell per room">完整版　3 个屋顶　3 根青羽　每关 1 次鸣铃</span><a href="notices.txt" data-alt="Credits and licences">制作与许可</a></footer></main>
+<dialog id="film"><button id="close" data-alt="Close ✕">关闭 ✕</button><video controls preload="none" playsinline poster="poster.jpg" src="study.mp4"></video></dialog>
+<script src="ride.js"></script>
+<script>
+const $=x=>document.getElementById(x),v=document.querySelector('video'),cn=document.querySelectorAll('[data-alt]');
+let en=false,busy=false;
+cn.forEach(n=>n.dataset.cn=n.textContent);
+$('lang').onclick=()=>{if(busy)return;en=!en;cn.forEach(n=>n.textContent=n.dataset[en?'alt':'cn']);$('lang').textContent=en?'中文':'EN';document.documentElement.lang=en?'en':'zh-CN'};
+if(new URLSearchParams(location.search).get('lang')==='en')$('lang').click();
+$('open').onclick=e=>{if($('film').showModal){e.preventDefault();$('film').showModal();v.play().catch(()=>{})}};
+$('close').onclick=()=>$('film').close();$('film').onclose=()=>v.pause();
+$('back').onclick=()=>location.reload();
+async function begin(){
+ if(busy)return;
+ busy=true;$('go').textContent=en?'Opening…':'正在启动…';
+ try{
+  if(!window.DecompressionStream||Engine.getMissingFeatures({threads:false}).length)throw Error();
+  const config={"args":[],"canvasResizePolicy":1,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"ride","experimentalVK":false,"fileSizes":{"ride.pck":356768,"ride.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  config.canvas=$('canvas');config.canvasResizePolicy=0;
+  config.onProgress=(n,d)=>{if(d>0)$('state').textContent=(en?'Loading ':'加载中 ')+Math.min(100,Math.round(100*n/d))+'%'};
+  const game=new Engine(config);
+  await game.startGame();
+  document.body.classList.add('playing');$('canvas').focus({preventScroll:true});window.scrollTo(0,0);
+ }catch(e){
+  $('state').textContent=en?'WebGL 2 required. You can still watch the film.':'请用支持 WebGL 2 的浏览器，也可直接看实录。';
+  $('go').textContent=en?'Reload':'重新载入';$('go').onclick=$('tap').onclick=()=>location.reload();
+ }
+}
+$('go').onclick=$('tap').onclick=begin;
+</script></body></html>

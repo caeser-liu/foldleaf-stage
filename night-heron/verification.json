@@ -1,0 +1,69 @@
+{
+  "title": "Night Heron",
+  "version": "1.0",
+  "sample": "First room in the browser. Video recorded across three rooms in Godot 4.5.1.",
+  "reference": {
+    "rules": {
+      "checks": 14108,
+      "engine": "4.5.1-stable (official)",
+      "group": {
+        "input": 5309,
+        "layout": 8759,
+        "safety": 36,
+        "solver": 4
+      },
+      "metrics": [
+        [
+          17,
+          20,
+          20,
+          28
+        ],
+        [
+          29,
+          37,
+          -1,
+          -1
+        ],
+        [
+          27,
+          35,
+          29,
+          -1
+        ]
+      ],
+      "traps": {
+        "cross": 64,
+        "sweep": 45
+      }
+    },
+    "input": {
+      "audio": 5,
+      "checks": 1845,
+      "completed": [
+        20,
+        37,
+        35
+      ],
+      "failed": [],
+      "feathers": [
+        true,
+        true,
+        true
+      ]
+    },
+    "column_order": [
+      "clear",
+      "with feather",
+      "silent",
+      "silent with feather"
+    ],
+    "unreachable": -1
+  },
+  "film": {
+    "frames": 445,
+    "fps": 30,
+    "sound_effects": 21,
+    "sha256": "d9bcf68e4b842d6603fab252aaeb9ed27a1b12525113ddf6f1169c2f2897b1f8"
+  }
+}
