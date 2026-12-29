@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang=zh-CN>
+<head>
+<meta charset=utf-8>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name=robots content="noindex,nofollow">
+<meta name=referrer content="no-referrer">
+<title>听风铜马 / Wind Reader — Foldleaf Motion</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f4ef;--ink:#171717;--muted:#585856;--grey:#c9c7c0;--accent:#a9370b}
+body{margin:auto;color:var(--ink);background:var(--paper);font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;max-width:1352px;padding:0 3.6% 20px}
+header,footer,.bar,.tools,.caption,aside button,.status{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{height:53px;border-bottom:1px solid;font-weight:760;letter-spacing:-.4px}small,.label,output{font:500 12px/1.4 ui-monospace,monospace;font-variant-numeric:tabular-nums;letter-spacing:.035em}
+.bar{align-items:flex-end;margin:18px 0 17px}
+h1{margin:0;font-size:clamp(33px,3.4vw,51px);font-weight:900;letter-spacing:-.07em;line-height:1.18}
+h1 i{font:italic 0.62em Georgia,serif;letter-spacing:-.03em}
+.bar p{max-width:490px;margin:0;color:var(--muted);font-size:14px}
+main{display:grid;grid-template-columns:minmax(0,2.98fr) minmax(250px,1fr);gap:18px}
+video{width:100%;display:block;aspect-ratio:16/9;background:#121515;object-fit:contain}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;border-radius:0}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+button:hover{background:#e9e7e0}
+.tools{margin:8px 0 10px}
+.tools button{padding:4px 13px;border:1px solid #b6b3aa;border-radius:3px;font-size:13px;min-height:33px}
+#play{background:var(--ink);color:var(--paper);border-color:var(--ink);min-width:85px}
+.tools output{margin-left:auto;color:var(--muted)}
+aside{display:grid;grid-template-rows:repeat(6,minmax(0,1fr));height:auto;min-height:0;gap:0}
+aside button{gap:12px;text-align:left;justify-content:flex-start;border-bottom:1px solid var(--grey);padding:7px 4px;position:relative}
+aside button:first-child{border-top:1px solid var(--grey)}
+aside button img{width:41%;max-height:74px;aspect-ratio:16/9;object-fit:cover;min-width:0}
+aside button strong{display:block;font-size:16px;line-height:1.45}
+aside button small{display:block;margin-top:6px;color:var(--muted)}
+aside [aria-pressed=true]{background:#171717;color:white}
+aside [aria-pressed=true] small{color:#d6d7d6}
+aside [aria-pressed=true]:before{content:"";position:absolute;top:0;bottom:0;left:0;width:3px;background:#e77a43}
+.trace{border-top:1px solid;border-bottom:1px solid;padding:10px 0}
+.caption{flex-wrap:wrap}
+.label b{font-weight:700;letter-spacing:0}
+.legend{display:flex;gap:14px;margin-left:auto;font-size:13px}
+.legend span{white-space:nowrap}
+.legend span:before{content:"";display:inline-block;width:19px;border-top:2px solid;margin-right:7px;vertical-align:middle}
+.legend span:first-child:before{border-top-style:dashed}
+.legend .burnt{color:var(--accent)}
+#plot{width:100%;height:101px;cursor:crosshair;touch-action:pan-y;display:block}
+.status{color:var(--muted);font-size:12px}
+footer{margin:17px 0}
+a{color:inherit;text-underline-offset:3px}
+footer a{white-space:nowrap;font-size:13px}
+[hidden]{display:none!important}
+@media(min-width:1500px){body{padding-left:30px;padding-right:30px}}
+@media(max-width:990px){
+ .bar{align-items:flex-start;flex-direction:column;gap:8px}
+ .bar p{max-width:100%}
+ main{display:block}
+ aside{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:1fr;gap:4px;margin:5px 0 11px}
+ aside button{display:block;text-align:left;padding:4px;border-bottom:0}
+ aside button:first-child{border-top:none}
+ aside button img{display:block;width:100%;max-height:100%;margin-bottom:6px}
+ aside button strong{font-size:13px}
+ aside button small{font-size:10px;margin-top:3px}
+}
+@media(max-width:610px){
+ body{padding:0 14px 12px}header{height:42px;font-size:14px}
+ header small{font-size:10px}.bar{margin:17px 0 12px}.bar p{font-size:13px}
+ h1 i{font-size:.6em}
+ .tools{gap:5px;margin:7px 0}.tools output{font-size:10.5px}
+ .tools button{padding:3px 8px;font-size:12px;min-height:35px}
+ #play{min-width:65px}
+ aside{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:1fr 1fr;gap:3px}
+ aside button{padding:5px}
+ .caption{gap:5px}
+ .label{width:100%;font-size:11px}
+ .legend{justify-content:space-between;width:100%;margin-top:4px;font-size:12px;gap:3px}
+ .legend output{font-size:11px;letter-spacing:0}
+ .legend span:before{width:13px;margin-right:5px}
+ .status{font-size:11px;align-items:flex-start}
+ #plot{height:83px}
+ footer{align-items:flex-start}footer small{font-size:10px}
+}
+</style>
+</head>
+<body>
+<header><span>Foldleaf Motion</span><small>BLENDER 4.5.18 LTS　/　24 FPS</small></header>
+<div class=bar><h1>听风铜马 <i>Wind Reader</i></h1><p>看指针走在前面，鬃毛慢半拍才扬到最高。下方曲线与画面同步，点曲线可跳帧。试看片段保留原帧号，空白处为省略的帧。</p></div>
+<main><div><video id=v controls playsinline muted preload=auto poster="cover.jpg" src="study.mp4" aria-label="听风铜马，原片静音选段"></video>
+<div class=tools><button id=play>播放选段</button><button id=back>← 前帧</button><button id=next>后帧 →</button><output id=frame>F 011 / 240</output></div></div>
+<aside aria-label="按动作看片"></aside></main>
+<section class=trace>
+<div class=caption><div class=label><b>风压与位移</b>　/　全片 10 s</div><div class=legend><span>相对风压 <output id=press></output></span><span class=burnt>发梢位移 <output id=lift></output></span></div></div>
+<canvas id=plot role=slider tabindex=0 aria-label="选段原片帧号，左右键逐帧" aria-valuemin="11" aria-valuemax="205"></canvas>
+<div class=status><span>实线取 309 条长鬃引导线末端的平均位置，与第 1 帧比较。</span><span>F 001 — 240</span></div>
+</section>
+<footer><small>348 GUIDES　/　25,006 FIBRES　/　5 LAYERS</small><a href="../?lang=zh">更多作品 ↗</a></footer>
+<script>
+"use strict";
+const $=id=>document.getElementById(id),v=$("v"),cuts=[[11, 40, "起风"], [41, 68, "第一次扬起"], [69, 101, "发束回落"], [109, 138, "风压上升"], [139, 169, "逆光发梢"], [178, 205, "余风"]],values=[null,null,null,null,null,null,null,null,null,null,[0.0,16.331],[0.0048,15.346],[0.0185,13.604],[0.0404,11.087],[0.0698,8.481],[0.1058,9.149],[0.1476,15.843],[0.1945,26.751],[0.2458,40.829],[0.3005,57.661],[0.358,76.885],[0.4174,98.252],[0.478,121.849],[0.539,148.316],[0.5996,178.762],[0.659,214.316],[0.7165,255.441],[0.7712,301.262],[0.8225,349.528],[0.8694,397.108],[0.9112,440.415],[0.9472,476.212],[0.9766,502.667],[0.9985,518.682],[1.0122,523.173],[1.017,515.288],[1.017,495.747],[1.017,468.154],[1.017,437.478],[1.017,409.785],[1.017,390.841],[1.0265,381.728],[1.052,379.638],[1.0888,382.639],[1.1325,391.415],[1.1785,408.251],[1.2222,435.397],[1.259,473.497],[1.2845,520.536],[1.294,572.336],[1.294,623.218],[1.2912,666.513],[1.2807,696.163],[1.2604,708.774],[1.2315,704.119],[1.195,684.182],[1.1519,652.366],[1.1031,611.941],[1.0498,565.338],[0.993,514.69],[0.9335,462.283],[0.8726,411.788],[0.8111,367.877],[0.7502,332.433],[0.6907,303.649],[0.6338,278.387],[0.5804,254.99],[0.5316,233.397],[0.4854,214.945],[0.4394,201.427],[0.3938,193.987],[0.3491,191.748],[0.3056,191.579],[0.2637,189.705],[0.2236,183.109],[0.1857,170.267],[0.1503,151.055],[0.1179,126.714],[0.0886,99.304],[0.063,71.449],[0.0412,45.443],[0.0237,23.159],[0.0108,7.12],[0.0027,9.951],[0.0,17.249],[0.0,20.836],[0.0,21.019],[0.0,18.632],[0.0,14.649],[0.0,10.194],[0.0,6.955],[0.0,7.179],[0.0,9.842],[0.0,12.69],[0.0,14.964],[0.0,16.509],[0.0,17.327],[0.0,17.45],[0.0,16.909],[0.0,15.743],[0.0,14.022],null,null,null,null,null,null,null,[0.3355,40.91],[0.4349,65.156],[0.5396,96.559],[0.647,136.083],[0.7544,184.545],[0.8591,242.444],[0.9585,309.539],[1.0499,383.832],[1.1307,460.149],[1.1981,532.818],[1.2496,596.521],[1.2825,645.217],[1.294,674.404],[1.294,683.348],[1.294,675.109],[1.294,654.194],[1.294,624.693],[1.294,590.154],[1.294,553.535],[1.294,518.8],[1.294,491.552],[1.294,475.492],[1.294,469.618],[1.294,471.125],[1.294,478.553],[1.294,492.415],[1.294,513.467],[1.294,540.211],[1.294,571.011],[1.294,604.062],[1.294,635.721],[1.294,661.463],[1.294,677.427],[1.294,683.234],[1.294,680.466],[1.294,669.774],[1.294,651.637],[1.294,627.218],[1.294,597.651],[1.29,564.637],[1.2785,529.978],[1.26,498.425],[1.2349,474.979],[1.2039,461.504],[1.1673,454.825],[1.1259,450.58],[1.0799,446.49],[1.0301,442.102],[0.9769,437.96],[0.9208,435.107],[0.8624,433.501],[0.8022,432.687],[0.7406,432.011],[0.6783,429.181],[0.6157,421.292],[0.5534,406.068],[0.4918,382.435],[0.4316,350.439],[0.3732,310.595],[0.3171,263.669],[0.2639,211.685],null,null,null,null,null,null,null,null,[0.2628,48.402],[0.309,56.408],[0.3552,75.008],[0.4005,102.41],[0.4439,136.112],[0.4845,174.027],[0.5214,213.887],[0.5537,252.623],[0.5805,286.698],[0.6007,312.954],[0.6135,329.285],[0.618,334.809],[0.618,329.918],[0.618,316.347],[0.618,296.83],[0.618,275.103],[0.6149,255.529],[0.6058,240.927],[0.5914,231.5],[0.5722,225.293],[0.5487,219.9],[0.5214,213.891],[0.4909,207.165],[0.4578,200.618],[0.4225,195.552],[0.3855,192.978],[0.3475,192.786],[0.309,193.231],null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null,null];
+const frames=cuts.flatMap(([a,b],k)=>Array.from({length:b-a+1},(_,i)=>[k,i+a]));
+const clamp=(i,lo,hi)=>Math.max(lo,Math.min(i,hi)),pad=i=>String(i).padStart(3,"0");
+const buttons=cuts.map(([a,b,t],i)=>{
+ const el=document.createElement("button");
+ el.innerHTML='<img alt="" src="s'+i+'.jpg"><span><strong>'+t+'</strong><small>F '+pad(a)+'–'+pad(b)+'</small></span>';
+ el.addEventListener("click",()=>jump(frames.findIndex(x=>x[0]===i)));document.querySelector("aside").appendChild(el);return el;
+});
+const plot=$("plot"),g=plot.getContext("2d");
+let prev=-1,loop=0;
+function read(){return clamp(Math.floor(v.currentTime*24+.0001),0,frames.length-1)}
+function jump(n){v.pause();v.currentTime=(clamp(n,0,frames.length-1)+.19)/24;paint(true)}
+function chart(f){
+ const w=plot.clientWidth,h=plot.clientHeight,d=window.devicePixelRatio||1;
+ const ww=Math.round(w*d),hh=Math.round(h*d);
+ if(plot.width!==ww||plot.height!==hh){plot.width=ww;plot.height=hh}
+ g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ const X=n=>4+(n-1)*(w-8)/239,Y=x=>h-9-x*(h-21);
+ const line=(x,y,u,v,c,l=1)=>{g.beginPath();g.strokeStyle=c;g.lineWidth=l;g.moveTo(x,y);g.lineTo(u,v);g.stroke()};
+ g.fillStyle="#ebe9e1";for(let [a,b]of cuts)g.fillRect(X(a),6,X(b)-X(a),h-14);
+ for(let n of [0,.5,1])line(4,Y(n),w-4,Y(n),"#d6d2c7",.8);
+ for(let i of [0,1]){
+  g.setLineDash(i?[]:[5,4]);g.beginPath();
+  g.strokeStyle=i?"#a9370b":"#373737";g.lineWidth=i?2.2:1.7;
+  for(const [n,z] of values.entries()){
+   if(!z)continue;
+   const y=Y(z[i]/(i?750:1.5));
+   if(!values[n-1])g.moveTo(X(n+1),y);else g.lineTo(X(n+1),y)
+  }
+  g.stroke()
+ }
+ line(X(f),5,X(f),h-5,"#151515",1.2);
+ for(let i of [0,1]){g.fillStyle=i?"#a9370b":"#171717";g.beginPath();g.arc(X(f),Y(values[f-1][i]/(i?750:1.5)),4,0,2*Math.PI);g.fill()}
+}
+function paint(force=false){
+ const j=read();if(!force&&prev===j)return;prev=j;
+ const [n,f]=frames[j],q=values[f-1];buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(i===n)));
+ $("frame").textContent="F "+pad(f)+" / 240";
+ $("press").textContent=q[0].toFixed(2)+" ×";$("lift").textContent=q[1].toFixed(1)+" mm";
+ plot.setAttribute("aria-valuenow",f);chart(f)
+}
+function play(){if(v.paused)v.play().catch(()=>{});else v.pause()}
+function tick(){paint();if(!v.paused)loop=requestAnimationFrame(tick)}
+v.onplay=()=>{$("play").textContent="暂停";cancelAnimationFrame(loop);tick()};
+v.onpause=()=>{$("play").textContent="播放选段";cancelAnimationFrame(loop);paint(true)};
+v.onseeked=v.ontimeupdate=v.onloadedmetadata=()=>paint();
+$("play").onclick=play;$("next").onclick=()=>jump(read()+1);$("back").onclick=()=>jump(read()-1);
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight"||e.key==="ArrowLeft"){e.preventDefault();jump(read()+(e.key==="ArrowRight"?1:-1))}});
+function scrub(e){
+ const r=plot.getBoundingClientRect(),f=1+239*(e.clientX-r.left-4)/(r.width-8);
+ let best=0;frames.forEach((x,i)=>{if(Math.abs(x[1]-f)<Math.abs(frames[best][1]-f))best=i});jump(best)
+}
+plot.onpointerdown=e=>{plot.setPointerCapture(e.pointerId);scrub(e)};plot.onpointermove=e=>{if(plot.hasPointerCapture(e.pointerId))scrub(e)};
+window.onresize=()=>paint(true);paint(true);
+</script>
+</body></html>
