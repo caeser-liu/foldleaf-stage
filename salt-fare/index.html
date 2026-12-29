@@ -1,0 +1,101 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#0b1421">
+<title>The Salt Fare · Foldleaf Motion</title>
+<meta name="description" content="Two tickets. One for me, one for the sea. A bilingual, playable Godot short story.">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#0b1421;--paper:#ffeed2;--amber:#ffc07a;--soft:#a9bfca;--metal:#344151}
+html,body{margin:0;min-height:100%;background:var(--ink);color:var(--paper);font:17px/1.55 system-ui,sans-serif}
+body{overflow-anchor:none;background:radial-gradient(ellipse farthest-side at 73% 33%,#192d3c 0,transparent 85%)}
+main{max-width:1110px;width:91%;margin:0 auto;display:grid;grid-template-columns:minmax(300px,1fr) minmax(308px,452px);gap:clamp(30px,7vw,110px);align-items:center;min-height:100svh;padding:26px 0}
+aside{max-width:455px}
+.brand,.meta,.fine,.tabs{font:600 12px/1.5 ui-monospace,monospace;letter-spacing:.09em;text-transform:uppercase}
+.brand{display:flex;gap:12px;align-items:center;letter-spacing:.18em;margin:0 0 clamp(42px,8vh,89px);color:var(--amber);text-decoration:none}
+.brand svg{width:35px}
+.meta{display:flex;justify-content:space-between;align-items:center;color:var(--soft)}
+.line{height:1px;flex:1;border-top:1px dashed #526072;margin:0 16px}
+h1{font:normal clamp(44px,6vw,80px)/1.13 Georgia,serif;letter-spacing:-.048em;margin:16px 0 13px}
+blockquote{font:italic 25px/1.42 Georgia,serif;margin:0 0 27px;color:var(--amber)}
+p{color:#cbd9df;max-width:402px;font-size:16px}
+.blurb{margin:0 0 28px}
+button,a{color:var(--paper);text-underline-offset:.25em;touch-action:manipulation}
+a:hover{color:var(--amber)}
+button{font:600 16px/1.4 system-ui,sans-serif;cursor:pointer;border:0;border-radius:6px}
+:focus-visible{outline:3px solid #61c7c9;outline-offset:4px}
+#go{font-size:17px;padding:15px 22px;min-width:201px;background:var(--amber);color:#0d1828}
+#go:hover{background:#ffd094}
+#state{color:#b9cbd1;min-height:2em;margin:10px 0 24px;font-size:13px}
+#stage{height:min(calc(100svh - 58px),802px,calc((91vw - 358px)*16/9));min-height:485px;aspect-ratio:9/16;justify-self:center;position:relative;overflow:hidden;border-radius:12px;outline:1px solid #54727d;background:#101f32;box-shadow:0 24px 80px #03070b66}
+#poster,#canvas{width:100%;height:100%;position:absolute;inset:0;display:block;outline:none;touch-action:none}
+#poster{pointer-events:none}
+#canvas{cursor:default;opacity:0;width:100%!important;height:100%!important;outline:none!important}
+#stage.open #canvas{opacity:1}
+#stage.open #poster,#stage.open #tap{display:none}
+#tap{position:absolute;inset:0;border:0;color:transparent;background:transparent;width:100%}
+#tap:focus-visible{outline-offset:-5px}
+footer{font-size:13px;border-top:1px solid var(--metal);padding-top:16px;display:flex;gap:10px 24px;flex-wrap:wrap}
+#notes{margin-top:14px;color:var(--soft);font-size:13px}
+#notes summary{cursor:pointer}
+#notes p{font-size:13px}
+#mini{display:none}
+#openBook{padding:15px 8px;display:inline-flex;align-items:center;justify-content:center}
+#actions{display:flex;gap:14px;flex-wrap:wrap}
+.footprint{font:12px/1.6 ui-monospace,monospace;color:var(--soft)}
+#frames{border:none;background:#152436;max-width:min(96vw,960px);padding:16px;border-radius:8px}
+#frames::backdrop{background:#030b16dc}
+#frames img{width:100%;display:block;margin-top:8px}
+#frames button{background:var(--paper);color:#122336;padding:9px 18px}
+#frames div{display:flex;align-items:center;gap:20px;justify-content:space-between}
+@media(max-width:800px){
+main{display:flex;flex-direction:column-reverse;gap:26px;margin:0 auto;padding:12px 0 28px;min-height:0;width:100%}
+aside{padding:0 21px;width:100%;max-width:510px}#stage{min-height:0;width:min(calc(100vw - 22px),calc((100svh - 114px)*9/16),474px);height:auto}
+ .brand{display:none}.meta{font-size:11px;margin-top:68px}h1{font-size:42px}#actions{justify-content:center;gap:15px}
+#go{min-width:176px;padding:13px 14px}
+#actionblock{position:absolute;top:calc(min((100vw - 22px)*16/9,(100svh - 114px),842.67px) + 24px);left:0;width:100%;text-align:center}
+#state{margin:4px auto;font-size:12px}
+#notes{margin-bottom:18px}
+#openBook{font-size:14px}
+body.playing main{padding:0}
+body.playing #stage{width:min(100vw,calc(100dvh * 9/16));border-radius:0}
+body.playing #actionblock{position:static}body.playing .meta{margin-top:0}
+body.playing #go{display:none}
+}
+@media(max-height:520px) and (min-width:801px){#stage{min-height:400px}main{align-items:start}}
+</style></head><body><main>
+<aside><a class="brand" href="https://caeser-liu.github.io/foldleaf-stage/"><svg viewBox="0 0 42 34" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 30V8L20 3L39 9V29L20 23Z M20 3V23L30 30V12L20 3"/></svg>Foldleaf Motion</a>
+<div class="meta">Pier line<i class="line"></i>Last car &nbsp; 23:58</div>
+<h1>The Salt Fare</h1>
+<blockquote>“Two tickets. One for me, one for the sea.”</blockquote>
+<p class="blurb">You're on the night shift aboard a coastal tram. A girl offers a seashell for two fares. Take it, or ask who the other ticket is for. Each ride leaves you a postcard.</p>
+<div id="actionblock"><div id="actions"><button id="go">Board the tram &nbsp; →</button><a href="postcards.jpg" id="openBook">View stills</a></div><div role="status" id="state">Godot 4.5.1 · English / 中文 · 10.3 MB</div></div>
+<footer><a href="salt-fare.zip" download>Project &amp; tests</a><a href="checks.json">Test report</a><a href="notices.txt">Credits</a></footer>
+<details id="notes"><summary>Controls and saved rides</summary><p>Tap either reply, or press 1 or 2. A+ adjusts text, 中文 switches languages, and II freezes the scenery. Try C for your postcards, L for language, F for text size or M for motion. The four endings stay on this device when browser storage is available. Private browsing and storage restrictions can interrupt saving.</p>
+<p>点选回复，收集四张明信片。点右上角的「中文」切换语言。进度只保存在当前浏览器。若网页无法运行，可下载原工程，用 Godot 4.5.1 打开 project.godot 后按 F5。</p></details></aside>
+<section id="stage" aria-label="The Salt Fare game"><canvas id="canvas" width="720" height="1280" tabindex="0" aria-label="The Salt Fare. Press 1 or 2 to choose a reply."></canvas><img id="poster" alt="June and a seashell on a tram against a harbour at sunset." src="poster.jpg"><button id="tap" aria-label="Load the game">Play</button></section>
+</main>
+<dialog id="frames"><div>Across the pier line <button>Close</button></div><img loading="lazy" alt="Screens from the English and Chinese editions with a collected ending." src="postcards.jpg"></dialog>
+<script src="ride.js"></script>
+<script>
+const $=s=>document.getElementById(s);
+let busy=false,ready=false;
+$('openBook').onclick=e=>{if($('frames').showModal){e.preventDefault();$('frames').showModal()}};
+document.querySelector('#frames button').onclick=()=>$('frames').close();
+function message(t){$('state').textContent=t}
+function fault(e){message('Could not start. View stills or open the project in Godot.');$('go').textContent='Reload page';$('go').onclick=()=>location.reload();console.warn(String(e).slice(0,100))}
+async function ride(){
+ if(ready){$('canvas').focus({preventScroll:true});return}
+ if(busy)return;
+ busy=true;$('go').textContent='Boarding…';message('Loading the night train…');
+ try{
+ const config={"args":[],"canvasResizePolicy":1,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"ride","experimentalVK":false,"fileSizes":{"ride.pck":350664,"ride.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+ if(typeof DecompressionStream==='undefined'||Engine.getMissingFeatures({threads:false}).length)throw Error('Need WebGL 2, WebAssembly, gzip');
+ config.canvasResizePolicy=0;config.canvas=$('canvas');
+ config.onProgress=(a,b)=>{if(b>0)message('Opening the carriage · '+Math.min(100,Math.round(100*a/b))+'%')};
+ const engine=new Engine(config);
+ await engine.startGame();
+ $('stage').classList.add('open');document.body.classList.add('playing');
+ $('canvas').focus({preventScroll:true});$('go').textContent='Focus game';message('Choose a reply · 1 or 2  /  Postcards · C');
+ window.scrollTo(0,0); requestAnimationFrame(()=>window.scrollTo(0,0));ready=true;
+ }catch(error){fault(error)}
+}
+$('go').onclick=$('tap').onclick=ride;
+</script></body></html>
