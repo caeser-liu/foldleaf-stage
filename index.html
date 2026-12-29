@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Weight &amp; Timing · Foldleaf Motion</title>
+<meta name="description" content="A 24-second cut of four miniature animated worlds. A card slips, a painter lets go, a mountain rises and the sun is caught.">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f9f8f4;--fg:#171614;--faint:#66635d;--border:#d1cfc9;font:16px/1.55 Arial,"Helvetica Neue","PingFang SC","Microsoft YaHei",sans-serif;color:var(--fg);background:var(--paper)}
+body{margin:auto;padding:0 clamp(17px,4vw,76px);max-width:1740px}a{color:inherit;text-underline-offset:4px}button{color:inherit;background:transparent;font:inherit;border:0;padding:0;margin:0;cursor:pointer}
+button:focus-visible, a:focus-visible,input:focus-visible{outline:3px solid #ba4b39;outline-offset:4px}
+header,footer,.tools,.row,.reader,.name,.index,.time,.badge{display:flex;align-items:center}
+header,footer,.tools,.row{justify-content:space-between;gap:12px}header{height:74px;border-bottom:1px solid}
+.name{font-weight:700;letter-spacing:-.04em;font-size:21px;gap:9px}.name i{width:21px;height:23px;background:currentColor;clip-path:polygon(0 0,100% 0,100% 25%,30% 25%,30% 40%,77% 40%,77% 65%,30% 65%,30% 100%,0 100%)}
+small,.time,.badge,.no,.index,.tag,.counter{font:12px/1.45 'SFMono-Regular',Consolas,'Liberation Mono',monospace;letter-spacing:.065em;text-transform:uppercase;font-variant-numeric:tabular-nums}
+#lang,.tag{padding:5px 10px;border:1px solid var(--border);font-size:13px}
+header .badge{gap:24px}.intro{padding:27px 0 24px}
+h1,h2,p{margin:0}h1{font:normal clamp(38px,4.5vw,85px)/1.06 Georgia,serif;letter-spacing:-.05em}
+h1 em{font-style:italic;color:#716557}
+h2{font:normal clamp(25px,2.35vw,44px)/1.08 Georgia,serif;letter-spacing:-.035em}
+:lang(zh-CN) h1,:lang(zh-CN) h2{font-family:STSong,"Noto Serif CJK SC",serif;letter-spacing:0}
+:lang(zh-CN) h1 em{font-style:normal}
+.intro .tag{border:0;text-align:right;padding-right:0;color:var(--faint);font-size:12px}
+main{display:grid;grid-template-columns:minmax(0,3.4fr) minmax(265px,1fr);gap:clamp(22px,3vw,50px)}
+.stage{min-width:0}
+.seat{display:grid;position:relative;aspect-ratio:16/9;background:#111;overflow:hidden}
+video{display:block;position:absolute;inset:0;object-fit:contain;width:100%;height:100%}
+#cover{position:absolute;inset:0;width:100%;display:grid;place-items:end start;padding:3%}
+#cover i{font-style:normal;background:#fcfbf5ed;color:#151514;display:grid;place-items:center;border-radius:50%;width:56px;height:56px}
+#cover i:before{content:"";width:19px;height:22px;clip-path:polygon(0 0,100% 50%,0 100%);margin-left:5px;background:#121212}
+#cover.running i{opacity:0}#cover:hover i{transform:scale(1.08)}
+.tools{gap:11px;padding:11px 0 10px}
+.tools button{min-width:44px;min-height:40px;font-size:14px}
+.tools button:hover,#lang:hover,.note:hover{background:#e8e6df}
+#toggle{min-width:72px;padding:0 9px;background:var(--fg);color:#fff}
+input[type=range]{min-width:40px;width:100%;height:28px;flex:1;margin:0;accent-color:var(--fg);cursor:ew-resize}
+.time{gap:8px;min-width:118px;justify-content:flex-end}
+.reader{justify-content:space-between;gap:10px;border-top:1px solid var(--border);padding:13px 0}
+.reader span{font-size:14px;color:var(--faint)}
+.reader a,.reader button{font-size:14px;text-decoration:underline;text-underline-offset:4px}
+.cut{align-self:start;display:flex;flex-direction:column;gap:10px;min-width:0}
+.index{justify-content:space-between;color:var(--faint);gap:10px;padding:0 0 7px}
+.strip{display:grid;gap:4px}
+.note{display:grid;grid-template-columns:32% 1fr;gap:12px;align-items:center;min-width:0;text-align:left;padding:7px;border:1px solid transparent;border-top-color:var(--border)}
+.note[aria-current=true]{color:white;background:var(--fg);border-color:var(--fg)}
+.note img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}.note b{display:block;font-weight:500;font-size:clamp(14px,1.18vw,20px);line-height:1.22;margin-top:3px;letter-spacing:-.02em}.no{font-size:11px;opacity:.75}
+.details{padding-top:12px;border-top:1px solid var(--border);min-height:166px}.details p{margin-top:11px;color:var(--faint);font-size:15px;line-height:1.55}
+footer{border-top:1px solid;padding:17px 0 26px;margin-top:27px;color:var(--faint);font-size:13px;flex-wrap:wrap}
+footer div{display:flex;gap:20px}
+[hidden]{display:none!important}
+@media(max-width:1000px){main{grid-template-columns:1fr;gap:14px}.cut{gap:9px}.strip{grid-template-columns:repeat(5,1fr);gap:7px}.note{display:flex;flex-flow:column;align-items:flex-start;gap:3px;padding:5px}.note b{font-size:13px}.details{min-height:90px}.details p{margin-top:7px}.intro{padding:19px 0}.reader{padding:6px 0 10px}.index{padding-bottom:1px}.no{font-size:10px}}
+@media(max-width:620px){header{height:59px}.name{font-size:18px}.badge small,.intro .tag,.reader span{display:none}h1{font-size:34px}.tools{gap:8px;padding:7px 0}.tools button{min-width:35px;font-size:13px}#toggle{min-width:51px}.time{min-width:39px;font-size:11px}#den{display:none}.reader{gap:11px}.reader a,.reader button{font-size:13px}.note{padding:2px}.note b{display:none}.note .no{font-size:10px}.note span{padding:0 3px}.no em{display:none}.index{padding:0}.details h2{font-size:25px}.details p{font-size:15px}.strip{gap:2px}.cut{gap:12px}footer{margin-top:14px;gap:10px}#cover i{width:36px;height:36px}.details{min-height:121px}#cover i:before{width:13px;height:16px}}
+@media(max-width:365px){#full{display:none}.reader{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header><div class="name"><i></i>Foldleaf Motion</div><div class="badge"><small id="kicker">Character animation &nbsp; / &nbsp; Selected cuts</small><button id="lang">中文</button></div></header>
+<div class="intro row"><h1 id="title">Weight <em>&amp;</em> Timing</h1><div class="tag" id="meta">04 films &nbsp;·&nbsp; 24 seconds &nbsp;·&nbsp; Blender 4.5 / Cycles</div></div>
+<main>
+<section class="stage">
+<div class="seat" id="seat">
+<video id="film" preload="metadata" muted playsinline poster="house.jpg" src="stage.mp4" aria-label="Foldleaf Motion showreel" controls></video>
+<button id="cover" aria-label="Play / pause" hidden><i></i></button>
+</div>
+<div class="tools"><button id="toggle">Play</button><output class="time"><span id="frame">00:00</span><span id="den"> / 24:00</span></output><input id="seek" type="range" min="0" max="575" step="1" value="0" aria-label="Frame"><button id="sound" aria-pressed="false">Sound</button><button id="full">Expand</button></div>
+<div class="reader"><button id="prev">← 1 frame</button><span id="tip">Frame counter in seconds and frames &nbsp;·&nbsp; 24 fps</span><button id="next">1 frame →</button><a href="stage.mp4" id="direct">MP4 ↗</a></div>
+</section>
+<aside class="cut">
+<div class="index"><span id="jump">Jump to a cut</span><span id="where">01 / 05</span></div>
+<div id="strip" class="strip"></div>
+<div class="details"><h2 id="name">The Second Trick</h2><p id="explain">The card slips under one heel. Watch the assistant catch the magician with one hand, then add the other as their weight shifts.</p></div>
+</aside>
+</main>
+<footer><span id="credits">Design, rigging, animation and original sound effects by Foldleaf Motion.</span><div><a href="https://caeser-liu.github.io/fl48/film.html" id="product">Product motion ↗</a><a href="https://caeser-liu.github.io/undertow-study/" id="particles">Particles ↗</a></div></footer>
+<script>
+const $=s=>document.getElementById(s),v=$('film'),seek=$('seek');
+const list=[
+[0,"The Second Trick","第二个魔术","The card slips under one heel. Watch the assistant catch the magician with one hand, then add the other as their weight shifts.","红心 A 在鞋底滑动。助手先托住一只袖子，再搭上第二只手。两个人的重心跟着一起往下沉。"],
+[161,"The Last Brush","最后一支画笔","Four hands, one brush. The painter in yellow lets go a little early. Watch the brush snap back.","四只手抢一支笔。黄围裙悄悄松手，红帽子猛地向后倒，笔尖跟着弹起。"],
+[313,"Cairn","七叠嶂","The hammer lands once. Seven ridges answer in sequence, each one a little further up the pass.","锤头只落下一次，山谷却应了七声。每一组岩柱都比上一组晚升起十四帧。"],
+[430,"Sun Snare","缚日","The eye pulls against four ribbons. The last coil closes just as the light disappears.","铜眼挣扎着向外冲，四道暗影分上下两层收紧，最后一道恰好挡住眼中的光。"],
+[538,"Curtain Call","谢幕","Back on stage, the magician shares the bow with the person who saved the show.","再回小剧场，魔术师和接住他的那个人站在一起。两人同时鞠躬，掌声这才落下。"]
+];
+let zh=new URLSearchParams(location.search).get('lang')==='zh',active=-1;
+const w=(a,b)=>zh?b:a,pad=f=>String(f).padStart(2,'0'),tc=f=>pad(Math.floor(f/24))+':'+pad(f%24);
+function set(n,a,b){$(n).textContent=w(a,b)}
+function update(f,reset=false){
+ f=Math.max(0,Math.min(575,Math.floor(f)));
+ if(!Number.isFinite(f))return;
+ let sel=0;while(sel<list.length-1&&f>=list[sel+1][0])sel++;
+ seek.value=f;$('frame').textContent=tc(f);
+ if(sel!==active||reset){
+  active=sel;
+  Array.from($('strip').children).forEach((e,i)=>e.setAttribute('aria-current',String(i===sel)));
+  $('name').textContent=list[sel][zh?2:1];$('explain').textContent=list[sel][zh?4:3];
+  $('where').textContent=pad(sel+1)+' / 05';
+ }
+}
+function jump(f,play=false){
+ v.pause();f=Math.min(575,Math.max(0,+f));v.currentTime=(f+.15)/24;update(f);if(play)run()
+}
+function controls(){
+ const pause=v.paused||v.ended;
+ if(pause)set('toggle',v.ended?'Replay':'Play',v.ended?'重播':'播放');else set('toggle','Pause','暂停');
+ $('cover').classList.toggle('running',!pause);
+ $('sound').setAttribute('aria-pressed',String(!v.muted));
+ if(v.muted)set('sound','Unmute','开声音');else set('sound','Mute','静音')
+}
+function paint(){
+ document.documentElement.lang=zh?'zh-CN':'en';set('lang','中文','English');
+ $('title').innerHTML=w('Weight <em>&amp;</em> Timing','落点<em>与</em>节奏');
+ set('kicker','Character animation  /  Selected cuts','角色动画  /  片段选辑');
+ set('meta','04 films · 24 seconds · Blender 4.5 / Cycles','四部作品 · 24 秒 · Blender 4.5 / Cycles');
+ set('jump','Jump to a cut','选择段落');set('prev','← 1 frame','← 上一帧');set('next','1 frame →','下一帧 →');set('full','Expand','全屏');
+ set('tip','Seconds and frames · 24 fps','秒数与帧号 · 24 帧 / 秒');
+ set('credits','Design, rigging, animation and sound effects by Foldleaf Motion.','折页动效 · 造型、绑定、动画及原创拟音');
+ set('product','Product motion ↗','产品动画 ↗');set('particles','Particles ↗','粒子动画 ↗');
+ $('strip').replaceChildren();
+ list.forEach(([f,en,cn],i)=>{
+  let b=document.createElement('button');b.className='note';
+  b.setAttribute('aria-label',pad(i+1)+' '+w(en,cn)+' '+tc(f));b.title=w(en,cn);
+  b.innerHTML='<img alt="" src="s'+(i+1)+'.jpg"><span><small class="no">'+pad(i+1)+'<em> · '+tc(f)+'</em></small><b>'+w(en,cn)+'</b></span>';
+  b.onclick=()=>jump(f,true);$('strip').append(b);
+ });
+ controls();update(v.currentTime*24,true)
+}
+function run(){v.play().catch(()=>{controls();$('cover').hidden=true;v.controls=true})}
+function flip(){if(v.paused){if(v.ended)v.currentTime=0;run()}else v.pause()}
+$('lang').onclick=()=>{zh=!zh;paint()};
+$('toggle').onclick=$('cover').onclick=flip;
+$('sound').onclick=()=>{v.muted=!v.muted;controls()};
+$('prev').onclick=()=>jump(+seek.value-1);
+$('next').onclick=()=>jump(+seek.value+1);
+$('full').onclick=()=>{if(v.requestFullscreen){v.controls=true;$('cover').hidden=true;v.requestFullscreen().catch(()=>{v.controls=false;$('cover').hidden=false})}else if(v.webkitEnterFullscreen)v.webkitEnterFullscreen()};
+document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement){v.controls=false;$('cover').hidden=false}});
+seek.oninput=()=>jump(+seek.value);
+v.onpause=v.onplay=v.onvolumechange=controls;
+v.onended=()=>{update(575);controls()};
+v.onseeked=()=>update(v.currentTime*24);
+document.addEventListener('keydown',e=>{if(e.target.matches('input,button,a')||e.altKey||e.ctrlKey||e.metaKey)return;
+ if(e.code==='Space'){e.preventDefault();flip()}
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();jump(+seek.value+(e.key==='ArrowLeft'?-1:1))}
+});
+paint();v.controls=false;$('cover').hidden=false;
+function sync(){if(!v.paused&&!v.seeking)update(v.currentTime*24);requestAnimationFrame(sync)}
+sync()
+</script>
+</body></html>
