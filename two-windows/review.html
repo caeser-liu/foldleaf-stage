@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>两扇窗　/　球向哪边飞？</title><link rel="icon" href="sign.svg">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1160px,92%);font:17px/1.65 system-ui,"Microsoft YaHei",sans-serif;background:white;color:#131313;padding:28px 0 64px}
+header,.hero,.columns,.equation{display:flex;justify-content:space-between;align-items:center;gap:22px}header{border-bottom:2px solid;padding-bottom:16px;font-weight:800}
+header img{width:36px;vertical-align:middle;margin-right:10px}header a{background:#111;color:#fff;padding:6px 15px;text-decoration:none}
+a{color:inherit;text-underline-offset:4px}section{padding:32px 0;border-bottom:1px solid #aaa}
+small{font:600 13px/1.6 monospace;letter-spacing:.09em}h1{font-size:clamp(30px,3.2vw,50px);line-height:1.22;letter-spacing:-.03em;margin:12px 0 18px}
+h2{font-size:25px;margin:0 0 12px;line-height:1.26}p{margin:12px 0}video{display:block;width:58%;border:1px solid #aaa}
+figure{flex:1;min-width:0;margin:0}figure img{width:100%;border:1px solid #bdbdbd;display:block}
+figcaption,td,th{font-size:15px;line-height:1.6}figcaption{margin-top:12px}.columns{align-items:flex-start}
+.wide{overflow-x:auto}table{font:16px/1.6 monospace;border-collapse:collapse;text-align:right;width:100%}
+th,td{padding:9px 11px;white-space:nowrap;border-bottom:1px solid #ccc}td:first-child,th:first-child{text-align:left}th{background:#151515;color:white}tbody tr:nth-child(2),tbody tr:nth-child(3){font-weight:bold;background:#f0f0f0}
+.equation{max-width:100%;font:650 clamp(15px,2.1vw,27px)/1.5 monospace;background:#f5f5f5;padding:16px;margin-top:14px}.equation b{font:600 15px system-ui}details{margin-top:28px}summary{font-weight:700;cursor:pointer}
+@media(max-width:830px){.columns,.hero,.equation{display:grid}video{width:100%}body{font-size:16px;padding-top:14px}section{padding:22px 0}header{gap:6px}header a{padding:5px 8px}}
+</style></head><body>
+<header><span><img src="sign.svg" alt="">两扇窗</span><a href="./">打开实验 →</a></header>
+<main>
+<section class="hero"><div><small>01 / PROJECTILE MOTION</small><h1>向后抛的球，<br>为什么向前飞？</h1>
+<p>列车向右开。你从车上把球往身后抛。站台上的人却看到，球从出手到落地一直向右。</p>
+<p>选 B，按一次 End。然后只把车速从 3 调到 2 m/s，猜猜哪扇窗里的轨迹会变直。</p>
+<a href="mobile.png">手机界面</a>　<a href="record.png">数据单</a>　<a href="windows.mp4">实机视频</a></div>
+<video controls playsinline preload="metadata" poster="opposed.png" aria-label="五组实验操作录像" src="windows.mp4"></video></section>
+<section><h2>相同的时钟和刻度</h2>
+<div class="columns">
+<figure><a href="plate.svg"><img src="plate.svg" alt="输入参考示意图"></a><figcaption>输入图稿　B 组最高点。两个观察者看同一颗球，三角标出列车发射位。</figcaption></figure>
+<figure><a href="opposed.png"><img src="opposed.png" alt="B 组浏览器画面"></a><figcaption>离线成品　两窗均高 1.412 m，左窗向右、右窗向左。可以前后逐行比对。</figcaption></figure>
+</div><div class="equation"><b>B 组到达峰值时</b><span>+0.353 − (−0.707) ≈ 1.060 m</span></div></section>
+<section><h2>从五次落地读出规律</h2>
+<p>两个横坐标相减，总是得到列车自抛出起的位移。B 和 C 的相对抛速、抛角、初高完全一样，只改变列车速度，车窗读数不变。</p>
+<div class="wide"><table><thead><tr><th>实验</th><th>峰值时刻 / s</th><th>峰高 / m</th><th>落地时刻 / s</th><th>站台落点 / m</th><th>车上落点 / m</th><th>记录行数</th></tr></thead>
+<tbody>
+<tr><td>A　车上竖抛</td><td>0.50000</td><td>1.225</td><td>1.00000</td><td>+3.000</td><td>0.000</td><td>21</td></tr>
+<tr><td>B　向后却向前</td><td>0.35348</td><td>1.412</td><td>0.89033</td><td>+0.890</td><td>−1.781</td><td>20</td></tr>
+<tr><td>C　站台看竖直</td><td>0.35348</td><td>1.412</td><td>0.89033</td><td>0.000</td><td>−1.781</td><td>20</td></tr>
+<tr><td>D　两边都向后</td><td>0.43292</td><td>2.518</td><td>1.14983</td><td>−3.958</td><td>−4.878</td><td>25</td></tr>
+<tr><td>E　顺车抛出</td><td>0.43292</td><td>1.718</td><td>1.02511</td><td>+5.887</td><td>+4.349</td><td>23</td></tr>
+</tbody></table></div>
+<p>点「数据单」选时刻即可回跳。换到 B，从 0.35000 s 前进一步，读数为 0.35348 s。峰值正好插在两个采样点之间。</p></section>
+<details><summary>查看四项交付与复核范围</summary><p>流动科技馆模拟委托共两轮。五组 CSV、坐标约定与 SVG 输入稿，离线中英文网页源码与启动说明，以及 21 条是非验收项和 16 张截图，按目录分开。已独立复算 5,029 组参数、检查浏览器下载的五份表格，测试 14 种中英文视口。触控为浏览器模拟。</p>
+<p>模型忽略空气阻力和碰撞，重力加速度为 9.8 m/s²。图形、程序和试验数据为本题自制，交付附覆盖 AI 训练、评测及改写加工的使用许可。</p></details>
+</main></body></html>

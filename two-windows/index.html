@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1">
+ <title>两扇窗 · 抛体运动</title>
+ <link rel="icon" href="sign.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="station.css">
+</head>
+<body>
+<main>
+ <header>
+  <div class="title"><img src="sign.svg" alt="" width="46" height="46"><div><h1 data-t="title"></h1><small data-t="subtitle"></small></div></div>
+  <nav><button data-t="guide" id="guide"></button><button data-t="log" id="log"></button><button id="lang">EN</button></nav>
+ </header>
+ <div class="examples" id="examples" role="group"></div>
+ <section id="lenses">
+  <article>
+    <div class="lenshead"><h2><span>01</span><span data-t="platform"></span></h2><output id="xs"></output></div>
+    <canvas role="img" id="west"></canvas>
+    <div class="lensfoot"><span id="feelS"></span><b id="landingS"></b></div>
+  </article>
+  <article>
+    <div class="lenshead"><h2><span>02</span><span data-t="car"></span></h2><output id="xc"></output></div>
+    <canvas role="img" id="east"></canvas>
+    <div class="lensfoot"><span id="feelC"></span><b id="landingC"></b></div>
+  </article>
+ </section>
+ <section class="console">
+   <div class="bar">
+    <button id="start"><svg viewBox="0 0 24 24"><path d="M6 5V19M18 5L9 12L18 19Z"/></svg></button>
+    <button id="prev"><svg viewBox="0 0 24 24"><path d="M15 5L8 12L15 19"/></svg></button>
+    <button id="play"><svg viewBox="0 0 24 24"><path class="triangle" d="M6 4L20 12L6 20Z" fill="currentColor"/><path class="pause" d="M8 5V19M16 5V19" stroke-width="4"/></svg></button>
+    <button id="next"><svg viewBox="0 0 24 24"><path d="M9 5L16 12L9 19"/></svg></button>
+    <button id="end"><svg viewBox="0 0 24 24"><path d="M18 5V19M6 5L15 12L6 19Z"/></svg></button>
+   </div>
+   <label class="rail"><input id="time" type="range" min="0" max="1" value=".5" step="0.0001"><i id="crest" aria-hidden="true"></i></label>
+   <div class="clock"><strong id="t"></strong><span id="total"></span></div>
+   <button id="peak" data-t="peak"></button>
+   <select id="speed"><option value="0.25">¼×</option><option value="0.5" selected>½×</option><option value="1">1×</option></select>
+ </section>
+ <section id="controls">
+  <div id="knobs"></div>
+  <div id="math">
+   <div class="idea"><strong id="explain"></strong><span id="identity">x₁ − x₂ = ut</span></div>
+   <div class="metrics">
+    <div><small data-t="delta"></small><b id="diff"></b></div>
+    <div><small data-t="height"></small><b id="alt"></b></div>
+    <div><small data-t="high"></small><b id="max"></b></div>
+   </div>
+   <div class="settings"><label><input type="checkbox" id="predict" checked><span data-t="predict"></span></label>
+    <label><input type="checkbox" id="points" checked><span data-t="dots"></span></label>
+    <button id="reset" data-t="reset"></button>
+   </div>
+  </div>
+ </section>
+ <footer><span id="reason"></span><span data-t="model"></span></footer>
+</main>
+<dialog id="sheet" aria-labelledby="head">
+ <div class="cap"><h2 id="head"></h2><button id="close">×</button></div>
+ <div id="inside"></div>
+</dialog>
+<script src="motion.js"></script><script src="plate.js"></script><script src="scope.js"></script>
+</body>
+</html>

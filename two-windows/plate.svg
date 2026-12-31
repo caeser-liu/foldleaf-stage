@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 636" width="1200" height="636" lang="zh-CN">
+<title>两扇窗 · B 组最高点的空间标记参考</title>
+<desc>左图以站台为参考，小球在原点右侧。右图以车为参考，小球在原点左侧。黑三角标识车上发射柱所在位置。</desc>
+<defs>
+ <g id="ruler" fill="none" stroke="#ccc" stroke-width="1">
+  <path d="M-201 -110H276 M-175 -220H276 M-110 0V-226 M110 0V-226 M220 0V-226"/>
+  <path d="M-201 0H276 M0 5V-228" stroke="#111" stroke-width="1.5"/>
+  <path d="M-110 -5V5M110 -5V5M220 -5V5M-4 -110H4M-4 -220H4" stroke="#111" stroke-width="1.7"/>
+  <g stroke="none" fill="#222" text-anchor="middle" font-size="16">
+   <text x="-110" y="24">−1</text><text x="0" y="24">0</text>
+   <text x="110" y="24">1</text><text x="220" y="24">2</text><text x="263" y="24">x/m</text>
+   <text x="-212" y="-105">1</text><text x="-212" y="-214">2</text>
+   <text x="-183" y="-246">y/m</text>
+  </g>
+ </g>
+ <g id="car">
+  <path d="M0 -88V-3M-9 -88H9" stroke="#555" stroke-width="2"/>
+  <path d="M-7 -1H7L0 -11Z" fill="white" stroke="#111" stroke-width="2"/>
+  <path d="M-7 40H7L0 31Z"/>
+  <rect x="-76" y="40" width="152" height="18"/>
+  <circle cx="-48" cy="65" r="8"/><circle cx="48" cy="65" r="8"/>
+  <text y="54" text-anchor="middle" font-size="14" fill="#fff">C A R</text>
+ </g>
+ <g id="ball">
+  <path d="M-14 0L0 -14 14 0 0 14Z" fill="white" stroke="#111" stroke-width="1.8"/>
+  <circle r="7.2"/><circle fill="white" r="1.6" cx="-2" cy="-2"/>
+ </g>
+</defs>
+<rect width="1200" height="636" fill="#fff"/>
+<g font-family="system-ui, sans-serif" fill="#111">
+ <text x="40" y="50" font-size="27" font-weight="750">两扇窗　/　B 组最高点</text>
+ <text x="1160" y="48" text-anchor="end" font-size="20">t ≈ 0.35348 s　　　1 m = 110 px</text>
+ <path d="M40 73H1160 M600 90V517" fill="none" stroke="#111" stroke-width="2"/>
+ <g font-size="21" font-weight="700">
+  <text x="40" y="110">01　站台</text><text x="564" y="110" text-anchor="end">x₁ = +0.353 m</text>
+  <text x="636" y="110">02　车上</text><text x="1160" y="110" text-anchor="end">x₂ = −0.707 m</text>
+ </g>
+ <g transform="translate(260 406)">
+  <use href="#ruler"/><use href="#car" x="116.64834"/>
+  <path d="M0 -88Q19.441 -155.34694 38.8828 -155.34694" fill="none" stroke="#111" stroke-width="3"/>
+  <path d="M38.8828 -155.34694Q68.4098 -155.34694 97.9368 0" fill="none" stroke="#444" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <circle cy="-88" r="5" fill="white" stroke="#111" stroke-width="2"/>
+  <use href="#ball" x="38.8828" y="-155.34694"/>
+ </g>
+ <g transform="translate(857 406)">
+  <use href="#ruler"/><use href="#car"/>
+  <path d="M0 -88Q-38.8828 -155.34694 -77.7655 -155.34694" fill="none" stroke="#111" stroke-width="3"/>
+  <path d="M-77.7655 -155.34694Q-136.8196 -155.34694 -195.8736 0" fill="none" stroke="#444" stroke-width="2.5" stroke-dasharray="7 6"/>
+  <path d="M-201 0H-170" stroke="#111" stroke-width="1.5"/>
+  <circle cy="-88" r="5" fill="white" stroke="#111" stroke-width="2"/>
+  <use href="#ball" x="-77.7655" y="-155.34694"/>
+ </g>
+ <path d="M40 481H564 M636 481H1160 M40 520H1160" stroke="#111" stroke-width="1.6"/>
+ <g font-size="18">
+  <use href="#ball" x="56" y="555"/><text x="84" y="562">球在峰值</text>
+  <path d="M222 555H283" stroke="#111" stroke-width="3"/><text x="300" y="562">已飞过</text>
+  <path d="M423 555H484" stroke="#444" stroke-dasharray="7 6" stroke-width="2.5"/><text x="501" y="562">预测</text>
+  <path d="M628 561H644L636 547Z" fill="white" stroke="#111" stroke-width="1.7"/><text x="662" y="562">发射标线</text>
+  <text x="1160" y="562" text-anchor="end">x₁ − x₂ = ut ≈ 1.060 m</text>
+  <text x="40" y="606">u = 3 m/s　　 v = 4 m/s　　 θ = 120°　　 h = 0.8 m　　 g = 9.8 m/s²</text>
+  <text x="1160" y="606" text-anchor="end">两窗同高　y ≈ 1.412 m</text>
+ </g>
+</g></svg>
