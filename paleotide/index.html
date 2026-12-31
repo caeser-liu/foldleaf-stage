@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<title>砂海鲸迹 · PALEOTIDE — Foldleaf Motion</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#f5f2e7">
+<meta name="description" content="六座测向塔，三头鲸，一片干涸的海。驾驶风帆穿越沙丘，找回古海的记忆。">
+<link rel="icon" href="data:,">
+<style>
+:root{--ivory:#f5f2e7;--ink:#123d43;--a:#bd3e1b;--warm:#e5ddc7;--line:#123d433b;--f:'Segoe UI','PingFang SC','Microsoft YaHei',system-ui,sans-serif;--m:'Cascadia Code','Courier New',monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ivory);color:var(--ink);font:16px/1.67 var(--f);-webkit-font-smoothing:antialiased}
+a,button{font:inherit;color:inherit}
+a{text-underline-offset:.28em}button{background:none;border:none;cursor:pointer;padding:0;touch-action:manipulation}button:focus-visible,a:focus-visible{outline:3px solid var(--a);outline-offset:4px}button:hover{color:var(--a)}
+.shell{width:min(93vw,1500px);margin:auto}
+header,footer,.links,.brand,.cta,.status,.controls,.annotation,dialog header{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{padding:18px 0;border-bottom:1px solid var(--line);height:85px}
+.brand{gap:12px;font-weight:760;letter-spacing:-.04em;font-size:21px}
+.brand svg{width:38px;height:38px}
+.ref,.links,.annotation,.kicker,footer,small{font:600 12px/1.5 var(--m);letter-spacing:.08em}
+.links{gap:28px}.links button{font:600 14px var(--f);letter-spacing:.01em}
+.kicker{color:var(--a);display:flex;gap:12px;align-items:center}.kicker:before{display:block;content:'';width:32px;border-top:2px solid}
+main{display:grid;grid-template-columns:31fr 69fr;gap:4.2%;align-items:center;margin:clamp(29px,6vh,91px) 0 clamp(25px,5vh,78px)}
+.copy{padding:1.4vw 0}
+h1{font-family:'Songti SC','Noto Serif CJK SC','STSong','SimSun',serif;font-size:clamp(44px,5.8vw,91px);letter-spacing:.012em;line-height:1.12;margin:17px 0 8px;font-weight:800;white-space:nowrap}
+h1[lang=en]{font-family:Georgia,serif;font-size:clamp(52px,5.98vw,97px);letter-spacing:-.054em;font-weight:500}
+.roman{font:600 clamp(13px,1vw,18px) var(--m);color:#427475;letter-spacing:.38em}
+.lede{font-size:clamp(15px,1.24vw,20px);margin:clamp(20px,2vw,40px) 0 23px;line-height:1.8;max-width:28em;text-wrap:pretty}
+.cta{justify-content:flex-start;gap:10px;flex-wrap:wrap}
+.btn{font-size:15px;display:inline-flex;align-items:center;justify-content:center;gap:13px;padding:13px clamp(16px,1.47vw,26px);border-radius:3px;border:1px solid;min-height:52px;font-weight:650;white-space:nowrap}
+.btn:hover{background:#fff9e8}.btn.main{background:var(--ink);border-color:var(--ink);color:var(--ivory)}
+.btn.main:hover{background:var(--a);border-color:var(--a)}.btn svg{width:16px;height:16px;flex:none}
+small{display:block;margin:14px 0 0;font:13px/1.6 var(--f);color:#385e60;letter-spacing:0}
+figure{margin:0}figure button{display:block;width:100%;position:relative;overflow:hidden;background:#cce6e4;isolation:isolate}
+img{width:100%;height:auto;display:block}
+figure img{transition:transform .65s ease}figure button:hover img{transform:scale(1.022)}
+.annotation{position:relative;margin-top:12px;color:#486866;font-size:11px;flex-wrap:wrap;gap:4px 12px}.annotation span:last-child{font:13px/1.6 var(--f);letter-spacing:.04em}
+.footpath{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);margin:0;padding:26px 0;gap:4.2%}
+.footpath li{display:grid;grid-template-columns:min-content auto;align-items:start;gap:4px 20px}
+.footpath svg{width:53px;height:53px;align-self:center}
+h2{margin:0;font-size:17px;line-height:1.4;font-weight:810}
+.footpath p{margin:5px 0 0;font-size:14px;line-height:1.65;color:#3e5b5b}
+footer{padding:20px 0 32px;flex-wrap:wrap;gap:9px;color:#426765;font-size:11px}
+footer a{font:13px var(--f);letter-spacing:.015em}
+dialog{padding:0;background:#102e33;color:white;width:min(90vw,1130px);border:0}dialog::backdrop{background:#081e21d9}dialog header{padding:11px 20px;height:auto;font-size:14px}dialog button{font-size:26px;line-height:1.15}video{display:block;width:100%;height:auto;max-height:78dvh;aspect-ratio:16/9;background:black}
+#frame{display:none;background:#081f23;color:var(--ivory);justify-content:center;align-items:center;position:relative}
+#board{display:block;outline:none;width:min(100vw,177.7778dvh);height:auto;max-height:100dvh;aspect-ratio:16/9;touch-action:none}
+.playing #frame,#frame:fullscreen{display:flex;width:100vw;height:100dvh;overflow:hidden}
+.playing .shell{display:none}.playing{background:#081f23}#frame:fullscreen .controls{display:none}
+.controls{padding:13px max(22px,3.5vw);background:var(--ink);gap:19px;font-size:14px;justify-content:flex-start;flex-wrap:wrap}.controls button{color:var(--ivory);border-bottom:1px solid currentColor}.controls span{margin-right:auto}.controls button:hover{color:#ffdb80}#toolbar{display:none;color:#fff}.playing #toolbar{display:flex}
+@media(max-width:1020px){main{grid-template-columns:36fr 64fr;gap:3%}.btn{gap:8px;padding:10px 12px;font-size:14px}.footpath{gap:20px}.footpath li{gap:11px}.footpath svg{width:39px;height:39px}.ref{display:none}}
+@media(max-width:790px){.shell{width:90vw}header{height:65px;padding:10px 0}.brand{font-size:18px;gap:7px}.brand svg{width:32px}.links{gap:14px}main{display:flex;flex-direction:column-reverse;align-items:stretch;gap:16px;margin:22px 0 27px}.copy{padding:0}.kicker{font-size:11px}h1,h1[lang=en]{font-size:clamp(43px,11vw,66px);margin:10px 0 5px}.roman{font-size:12px}.lede{max-width:none;margin:13px 0}.cta .btn{flex:1;min-height:49px}.annotation{margin-top:6px;font-size:10px}.annotation span:last-child{font-size:11px}.footpath{display:flex;flex-direction:column;gap:20px;padding:21px 0}.footpath svg{width:48px;height:48px}.footpath li{gap:15px}.footpath p{margin:2px 0 0}small{margin:11px 0 0}.controls{justify-content:center}.controls span{width:100%;text-align:center}footer{font-size:10px}footer a{font-size:12px}.links button{font-size:13px}.btn{padding:10px}dialog{width:96vw}}
+@media(prefers-reduced-motion:reduce){figure img{transition:none}}
+</style></head>
+<body><div class="shell">
+<header><div class="brand"><svg viewBox="0 0 40 40" aria-hidden="true"><circle fill="#123d43" cx="20" cy="20" r="20"/><path d="M8 28 22 6 20 26Z" fill="#faf1d0"/><path d="m22 15 10 11-10-1z" fill="#ef7049"/><path d="m8 30 8-1 8 1 8-1" stroke="#faf1d0" fill="none" stroke-width="2"/></svg>Foldleaf Motion</div><div class="links"><span class="ref">GODOT 4.5.1 &nbsp; / &nbsp; WEBGL 2</span><button id="lang" aria-label="切换语言 / Switch language">English</button></div></header>
+<main><div class="copy"><div class="kicker">THE BURIED SEA &nbsp; / &nbsp; 01</div>
+<h1 id="title" data-en="Paleotide">砂海鲸迹</h1>
+<div class="roman" data-en="砂海鲸迹">PALEOTIDE</div>
+<p class="lede" data-en="The sea has gone. Its whales are still here. Sail the dunes, align the signals from six towers and bring three lost songs back to the lighthouse.">退潮过去了六百年，鲸还在等。驾一叶风帆穿过沙丘，调准六座测向塔，把三首鲸歌带回灯塔。</p>
+<div class="cta"><button class="btn main" id="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2 8h12M8 2l6 6-6 6" stroke="currentColor" stroke-width="1.8" fill="none"/></svg><span id="play" data-en="Set sail">开始航行</span></button>
+<button class="btn" id="film"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 1 15 8 3 15Z" fill="currentColor"/></svg><span data-en="Replay · 38 s">看实录 · 38 秒</span></button></div>
+<small id="state" role="status" data-en="English game · Local saves · Landscape recommended">游戏内为英文，进度保存在本机。手机请横屏。</small>
+</div>
+<figure><button id="poster" aria-label="进入砂海 / Launch game"><img src="cover.jpg" width="1664" height="936" alt="红帆船驶向悬在沙丘上空的长牙鲸"></button>
+<figcaption class="annotation"><span>01 &nbsp; / &nbsp; IVORY RIDGE</span><span data-en="Vaultback · In-engine still">拱背鲸 · 引擎内取景</span></figcaption></figure></main>
+<ol class="footpath">
+<li><svg viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="29" cy="29" r="24"/><path d="M29 0v11m0 36v11M0 29h11m36 0h11"/><path d="m42 13-8 20-18 12 8-20z"/><path fill="#c84d2a" stroke="none" d="m42 13-8 20-10-8z"/></svg><div><h2 data-en="01 · Pick a course">01　选一对塔</h2><p data-en="Open M and pick any pair. Steer with WASD or the left pad. Hold Shift to boost.">按 M 选同组的两座塔。用 WASD 或左下摇杆航行，按住 Shift 提速。</p></div></li>
+<li><svg viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 29Q11 4 20 29T38 29T56 29M5 7v6m48-6v6M5 45v6m48-6v6"/><path stroke="#c84d2a" d="M2 23Q11 48 20 23T38 23T56 23"/></svg><div><h2 data-en="02 · Align two signals">02　重叠两条波形</h2><p data-en="At a tower, press E. Turn with A/D or tap a tick. Lock with E at 100%. Follow both bearings.">靠近塔按 E，用 A / D 或点刻度调谐。同步率达 100% 后按 E，去两条方位线的交点。</p></div></li>
+<li><svg viewBox="0 0 58 58" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><ellipse cx="29" cy="35" rx="26" ry="12"/><path d="M3 35v6a26 12 0 0 0 52 0v-6M10 35q19-10 38 0"/><path stroke="#c84d2a" fill="#f5f2e7" d="m29 4 7 12-7 13-7-13z"/><path d="M29 29v12" stroke-dasharray="3 3"/></svg><div><h2 data-en="03 · Cross in echo">03　唤醒鲸歌</h2><p data-en="Use Q to cross a mapped ring and E to lift a whale. Gather all three, then R and E to return. Find the logs for a second ending.">进入深色圆环前按 Q，靠近鲸骨按 E。集齐三首后按 R 回营，按 E 交卷。三页日志可开启第二个结局。</p></div></li>
+</ol>
+<footer><span>FOLDLEAF MOTION &nbsp; / &nbsp; PALEOTIDE</span><a href="notices.txt" rel="license" data-en="Engine &amp; licenses">引擎与许可</a></footer></div>
+<div id="frame"><canvas id="board" tabindex="0" width="1280" height="720" aria-label="Paleotide game" oncontextmenu="event.preventDefault()"></canvas></div>
+<div class="controls" id="toolbar"><span id="hint" data-en="WASD sail · E interact · Q echo · M chart · H guide · N twice to restart">WASD 航行　E 交互　Q 回声　M 海图　H 操作指南　连按两次 N 重开</span><button id="watch" data-en="Replay">实录</button><button id="full" data-en="Fullscreen">全屏</button><button id="back" data-en="Back to shore">返回</button></div>
+<dialog id="movie"><header><span data-en="Keyboard replay · Sped up and excerpted · Silent">按键实机回放 · 加速节选 · 无声</span><button id="close" aria-label="关闭 / Close">×</button></header><video id="video" poster="cover.jpg" src="journey.mp4" preload="none" controls playsinline muted></video></dialog>
+<script src="ride.js"></script>
+<script>
+// A single, origin-local progress slot. No network writes.
+window.PaleotideSave=Object.freeze({
+ read(){try{return localStorage.getItem('foldleaf.paleotide.v2')}catch{return null}},
+ commit(s){try{localStorage.setItem('foldleaf.paleotide.v2',s);return this.read()===s}catch{return false}}
+});
+const $=id=>document.getElementById(id),movie=$('movie'),video=$('video'),board=$('board');
+let busy=false,en=false;
+for(const node of document.querySelectorAll('[data-en]'))node.dataset.zh=node.textContent;
+$('lang').onclick=()=>{en=!en;document.documentElement.lang=en?'en':'zh-Hans';$('title').lang=en?'en':'zh-Hans';$('lang').textContent=en?'中文':'English';for(const el of document.querySelectorAll('[data-en]')) el.textContent=en?el.dataset.en:el.dataset.zh};
+if(new URLSearchParams(location.search).get('lang')==='en')$('lang').click();
+$('watch').onclick=$('film').onclick=()=>{movie.showModal();video.play().catch(()=>{})};
+$('close').onclick=()=>movie.close();
+movie.onclose=()=>{video.pause();if(busy)board.focus({preventScroll:true})};
+$('back').onclick=()=>location.reload();
+$('full').onclick=async()=>{try{await $('frame').requestFullscreen()}catch{$('hint').textContent=en?'Rotate your device to landscape.':'请切换到横屏。'}window.scrollTo(0,0);board.focus({preventScroll:true})};
+async function play(){
+ if(busy)return;busy=true;$('go').disabled=$('lang').disabled=true;
+ $('play').textContent=en?'Starting…':'启航中…';
+ try{
+  if(!window.DecompressionStream||Engine.getMissingFeatures({threads:false}).length)throw Error('WebGL 2');
+  const cfg={"args": [], "canvasResizePolicy": 1, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "ride", "experimentalVK": false, "fileSizes": {"ride.pck": 70408, "ride.wasm": 38034280}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+  cfg.canvas=board;cfg.canvasResizePolicy=0;
+  cfg.onProgress=(n,d)=>{if(d>0)$('state').textContent=(en?'Loading engine ':'加载引擎 ')+Math.min(100,Math.round(100*n/d))+'%'};
+  const game=new Engine(cfg);await game.startGame();
+  document.body.classList.add('playing');window.scrollTo(0,0);board.focus({preventScroll:true})
+ }catch(e){
+  $('state').textContent=en?'Use a current WebGL 2 browser, or watch the recording.':'启动失败。请用支持 WebGL 2 的新版浏览器，或点上方实录。';
+  $('play').textContent=en?'Reload':'重新加载';
+  $('go').disabled=false;$('poster').onclick=$('go').onclick=()=>location.reload()
+ }
+}
+$('go').onclick=$('poster').onclick=play;
+</script></body></html>
