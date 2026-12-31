@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>绒夜 · 关卡复验 | Foldleaf Motion</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:28px 5vw 70px;max-width:1270px;background:#fafafa;color:#181818;font:16px/1.6 system-ui,"Microsoft Yahei",sans-serif}
+header,nav,section,aside{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}header{border-bottom:1px solid #222;padding-bottom:17px;font-size:14px}header span,b{letter-spacing:.08em}
+h1{font-weight:750;letter-spacing:-.035em;font-size:clamp(35px,5vw,68px);line-height:1.13;margin:48px 0 16px}
+h2{line-height:1.4;font-size:23px;margin:4px 0 12px}p{max-width:55rem;margin:0 0 20px}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}a:focus-visible{outline:3px solid #333;outline-offset:5px}
+section{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:18px}
+figure{margin:0}figcaption{margin-top:7px;font-size:15px;color:#3a3a3a}img{width:100%;height:auto;border-radius:5px;display:block}
+article{margin:35px 0 22px;border-top:1px solid #bdbdbd;padding-top:24px}aside{background:#171717;color:white;margin:30px 0;padding:18px 24px;border-radius:4px}
+aside div{font-size:13px}strong{display:block;font-size:27px;line-height:1.4}span.hint{font-weight:550;font-size:14px;display:block;margin:0 0 8px;letter-spacing:.06em}
+code{overflow-wrap:anywhere;font-size:14px}li{padding:4px 0 6px}ol{padding-left:24px}footer{border-top:1px solid #aaa;padding-top:18px;color:#444}
+@media(max-width:700px){section{grid-template-columns:1fr}article{margin-top:27px}aside{display:grid;grid-template-columns:1fr 1fr}strong{font-size:23px}}
+</style>
+<header><span>FOLDLEAF MOTION　 /　 GODOT 4.5.1</span><nav><a href="../velvet-shift/">打开三关试玩</a><a href="../velvet-shift/silk.mp4">实机节选 32 秒</a></nav></header>
+<h1>绒夜　关卡复验</h1>
+<p>三个房间，七枚丝茧。验证玩家能否利用织机的声响和地形，避开机械巡卫。以下是从实际游戏视口采集的截面，点图片查看 1280 × 720 原图。各组可以分别重试。</p>
+<aside><div><strong>31 / 41 / 55</strong>三条静默路径用时</div><div><strong>364</strong>主场景测试输入</div><div><strong>135,000</strong>格心连线对照</div><div><strong>20 × 5</strong>试玩评分项与分值</div></aside>
+<article><span class="hint">01　/　R1、R2</span><h2>同一张地图，给出两份工程</h2><p>起始工程可以切换房间、读取格子和检查原始素材。玩家在成品里逐步靠近金茧，再绕到右上角的出口。玩家没有拿齐这一关的茧，出口不会放行。</p>
+<section><figure><a href="starter.png"><img width="1280" height="720" loading="lazy" alt="起点　素材台使用方向键查格、数字键换图" src="starter.png"></a><figcaption>起点　素材台使用方向键查格、数字键换图</figcaption></figure><figure><a href="room0.png"><img width="1280" height="720" loading="lazy" alt="参考成品　按 Enter 进入卷丝间，时限 42 拍" src="room0.png"></a><figcaption>参考成品　按 Enter 进入卷丝间，时限 42 拍</figcaption></figure></section></article>
+<article><span class="hint">02　/　R4、R5</span><h2>同一块铜板，两种结果</h2><p>在第一关，向右走 6 格。重试后先走 5 格，在原地等两次，再踏上第 6 格。同一位置在第 8 拍恰好被织机掩盖。右侧的 NEXT BEAT 始终显示下一拍，行动结果在右下角。</p>
+<section><figure><a href="noise.png"><img width="1280" height="720" loading="lazy" alt="第 6 拍　Clang，落脚发出声响" src="noise.png"></a><figcaption>第 6 拍　Clang，落脚发出声响</figcaption></figure><figure><a href="hush.png"><img width="1280" height="720" loading="lazy" alt="第 8 拍　Footstep masked，落脚静音" src="hush.png"></a><figcaption>第 8 拍　Footstep masked，落脚静音</figcaption></figure></section></article>
+<article><span class="hint">03　/　R3、R6</span><h2>第一拍看见，第二拍抓住</h2><p>第二关向右，再向上，连续暴露导致失败。按 Z 可退到只暴露一次的状态。重新开局后改用向右、等待、向上、向右，就能摆脱追寻。</p>
+<section><figure><a href="caught-once.png"><img width="1280" height="720" loading="lazy" alt="第一次暴露　右侧出现警示，巡卫转入追寻" src="caught-once.png"></a><figcaption>第一次暴露　右侧出现警示，巡卫转入追寻</figcaption></figure><figure><a href="caught.png"><img width="1280" height="720" loading="lazy" alt="连续暴露　结算可以选择撤销或逐拍检查" src="caught.png"></a><figcaption>连续暴露　结算可以选择撤销或逐拍检查</figcaption></figure></section></article>
+<article><span class="hint">04　/　R7、R8</span><h2>把一次通关拆成每一步</h2><p>结算后按 J，使用左右方向键或直接点时间条。回看不会花费回退额度。三关的已验证路线均无暴露、无响板、未用诱饵、未撤销，拿到全部九枚印章。</p>
+<section><figure><a href="trail1.png"><img width="1280" height="720" loading="lazy" alt="染坊　回到第 13 拍，检查两道门是否一起开启" src="trail1.png"></a><figcaption>染坊　回到第 13 拍，检查两道门是否一起开启</figcaption></figure><figure><a href="end2.png"><img width="1280" height="720" loading="lazy" alt="锦缎库房　第 55 拍通关，三关累计九枚" src="end2.png"></a><figcaption>锦缎库房　第 55 拍通关，三关累计九枚</figcaption></figure></section></article>
+<article><h2>离线验收入口</h2><ol>
+<li>把 brief 与 starter 发给答题方。评测方保留独立答案、试玩评分与测试目录。</li>
+<li>完整包根目录运行 <code>python3 -B acceptance/verify.py</code>。Godot 4.5.1 Standard 在 PATH 内或以 GODOT 指定，Python 3.10 以上，无额外 Python 包。</li>
+<li>源包复测结果为 9 项起始工程检查、82 项规则检查、48 项输入检查、3 项存档检查通过。另有独立遮挡和时间层复算。每个判据有原始需求、操作、可观察结果、评分和证据位置。</li>
+<li>时间层枚举只比较零暴露、不响板、不投掷、不撤销的路径。使用诱饵的路径可能更短。</li>
+</ol></article>
+<footer>完整源包 SHA-256　<code>9adc998b438c14437323d0426379aee3ba9243aff47ab73ae1d1b620f478b926</code></footer></html>
