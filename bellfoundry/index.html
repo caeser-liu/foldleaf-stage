@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#110f19"><title>铸钟地窟 · Bellfoundry</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#f7e7cd;background:#100f1b;font:15px/1.6 system-ui,"Noto Sans CJK SC","Microsoft YaHei",sans-serif}
+main,footer{width:min(1200px,92%);margin:auto}
+header,nav,.actions,footer,.inside{display:flex;align-items:center;justify-content:space-between;gap:14px}header{padding:21px 0;border-bottom:1px solid #494052}
+b,strong{color:#ffca6b}.mark{font:700 15px monospace;letter-spacing:2.3px;display:flex;gap:9px;align-items:center}
+.mark i{display:block;width:15px;height:15px;transform:rotate(45deg);border:3px solid #ffbe55;box-shadow:inset 0 0 0 2px #130f18;background:#ffdd88}
+a,button{font:inherit;color:inherit;cursor:pointer;border-radius:4px;line-height:1.5}
+button{background:#282436;border:1px solid #61556c;padding:10px 17px;font-size:14px}
+button:not(:disabled):hover{background:#41384f}button:focus-visible{outline:2px solid #67d9b3;outline-offset:4px}.gold,.gold:not(:disabled):hover{background:#ffbe5d;color:#24151d;font-weight:bold;border-color:#ffcd83;box-shadow:0 4px #ad5129}button:disabled{opacity:.65;cursor:progress}
+.lead{display:flex;justify-content:space-between;align-items:center;gap:25px;margin:30px 0}
+h1,p,h2{margin:0}h1{font-size:clamp(30px,3.2vw,52px);line-height:1.28;letter-spacing:1px;font-weight:850}p{color:#c5bacc}.lead p{margin-top:7px}
+.actions{flex-shrink:0;flex-wrap:wrap}
+#frame{background:#140f1f;position:relative;aspect-ratio:1344/832;width:100%;margin:auto;box-shadow:0 0 0 1px #65576a,0 12px 32px #0a0815;overflow:hidden}
+#poster,canvas{display:block;width:100%;height:100%;object-fit:contain}#poster{cursor:pointer}
+canvas{position:absolute;inset:0;opacity:0;pointer-events:none;touch-action:none;outline:none}
+#frame.live canvas{opacity:1;pointer-events:auto}
+#frame.live #poster{visibility:hidden}
+#frame.live{width:min(100%,calc((100dvh - 98px)*1.61538))}
+body.playing .lead,body.playing header{display:none}
+.inside{display:none;padding:14px 0}
+.inside span{font-size:13px;color:#f7dbb0}
+.inside nav button{font-size:13px;padding:7px 11px}
+body.playing .inside{display:flex}
+#state{margin:12px 0 0;min-height:24px;font-size:13px;color:#b8acc3}
+section{margin:30px 0 44px;display:grid;grid-template-columns:repeat(3,1fr);gap:32px}
+h2{font-size:16px;margin-bottom:8px}h2 b{font:16px monospace;margin-right:10px}
+article p{font-size:14px}kbd{font:600 13px monospace;color:#ffe1a5}
+footer{border-top:1px solid #494052;padding:22px 0 36px;font:13px monospace;color:#ae9eba}
+dialog{background:#171321;color:inherit;border:1px solid #66586d;width:min(1100px,94%);max-width:94%;padding:13px}dialog::backdrop{background:#090812eb}
+dialog nav{margin-bottom:12px}video{background:#0b0b14;display:block;width:100%;max-height:75dvh;aspect-ratio:1344/832}
+#frame:fullscreen{box-shadow:none;width:100%;height:100%;background:#0b0a13;display:grid;place-items:center}
+#frame:fullscreen canvas{position:relative;inset:auto;width:min(100vw,161.538vh);height:auto;aspect-ratio:1344/832}#frame:fullscreen #poster{display:none}
+@media(max-width:810px){.lead{align-items:start;flex-direction:column;gap:18px;margin:22px 0}.actions{gap:10px}section{grid-template-columns:1fr;gap:17px}.inside{flex-wrap:wrap}.inside nav{gap:7px}.inside span{font-size:12px}footer{flex-wrap:wrap}.mark{letter-spacing:1.5px;font-size:13px}button{font-size:13px;padding:9px 13px}}
+@media(max-height:540px)and (orientation:landscape){body.playing main{width:98%}body.playing .inside{padding:5px 0}#frame.live:not(:fullscreen){width:min(100%,calc((100dvh - 53px)*1.61538))}.inside nav button{padding:3px 9px}.inside span{display:none}}
+</style></head>
+<body><main>
+<header><b class="mark"><i></i>BELLFOUNDRY</b><button id="lang" lang="en">English</button></header>
+<div class="lead"><div><h1 id="name">铸钟地窟</h1><p id="tag">敲钟，走出十字火线，再让追兵来接这一击。</p></div>
+<div class="actions"><button class="gold" id="go">试玩第一层</button><button id="film">看三层通关实录</button></div></div>
+<div class="inside"><span id="mini">种子 167　·　找到两枚金印，前往右下角的拱门</span><nav><button id="return">返回</button><button id="full">全屏</button><button id="watch">实录</button></nav></div>
+<div id="frame"><img alt="Bellfoundry · seed 167" id="poster" src="cover.jpg" width="1344" height="832"><canvas tabindex="0" width="1344" height="832" id="board" aria-label="Bellfoundry"></canvas></div>
+<p id="state" role="status">Godot 4.5.1 · 首次加载约 9 MB · 建议横屏。触屏可点右侧方向键。</p>
+<section>
+<article><h2><b>01</b><span id="a">五步试敲</span></h2><p id="am">开局按 <kbd>→ → F ↑ ←</kbd>，或按 <kbd>T</kbd> 示范这五步。钟等两回合才爆，走到斜角可以躲开。金色边框标出爆炸范围。</p></article>
+<article><h2><b>02</b><span id="b">读懂下一步</span></h2><p id="bm">方向键或 <kbd>WASD</kbd> 移动，撞敌锤击，<kbd>Q</kbd> 喝药，空格等待。红框表示铁眼下一回合会打到的位置，墙壁可以挡下射线。</p></article>
+<article><h2><b>03</b><span id="c">带回两枚印</span></h2><p id="cm">收齐金印才能离开。<kbd>H</kbd> 看说明，<kbd>M</kbd> 切换音效，<kbd>R</kbd> 重开。试玩到首层出口结束，实录展示三层和锻造选择。</p></article>
+</section></main>
+<footer><span>Foldleaf Motion　/　Godot 4.5.1</span><a href="notices.txt" id="license">引擎许可与第三方声明</a></footer>
+<dialog id="movie"><nav><span id="movieLabel">预设按键实录 · 167 回合 · 1076 分 · 无声</span><button id="close">关闭</button></nav><video src="journey.mp4" poster="cover.jpg" controls playsinline preload="none"></video></dialog>
+<script src="ride.js"></script><script>
+const $=id=>document.getElementById(id);
+const movie=$('movie'),video=document.querySelector('video');
+const en={name:'Bellfoundry',tag:'Plant a bell. Step out of the cross. Let the hounds follow.',go:'Play floor one',film:'Watch the full run',mini:'Seed 167 · Collect both seals and reach the lower-right arch',return:'Back',full:'Full screen',watch:'Replay',state:'Godot 4.5.1 · About 9 MB on first launch · Landscape recommended. Tap the on-screen pad to move.',a:'Five moves',am:'Try → → F ↑ ← or press T to see the first five steps. The bell rings two turns later. Get clear of the amber cross.',b:'Read the warning',bm:'Arrows or WASD to move. Bump to hit, Q to heal. Space waits. Red tiles are in the next volley. Walls block the iron eyes.',c:'Find the seals',cm:'Bring both seals to the exit. H for help, M for sound and R to retry. The demo ends at the first arch. The video shows all three floors and both forge choices.',movieLabel:'Input replay · 167 turns · 1,076 pts · Silent',close:'Close',license:'Engine and library notices',lang:'中文'};
+const zh=Object.fromEntries(Object.keys(en).map(k=>[k,$(k).innerHTML]));
+let busy=false,other=false;
+$('lang').onclick=()=>{if(busy)return;other=!other;document.documentElement.lang=other?'en':'zh-CN';for(const k of Object.keys(en))$(k).innerHTML=(other?en:zh)[k]};
+if(new URLSearchParams(location.search).get('lang')==='en')$('lang').click();
+$('film').onclick=$('watch').onclick=()=>{movie.showModal();video.play().catch(()=>{})};
+$('close').onclick=()=>movie.close();movie.onclose=()=>{video.pause();if(busy)$('board').focus({preventScroll:true})};
+$('return').onclick=()=>location.reload();
+$('full').onclick=async()=>{try{if(!document.fullscreenElement)await $('frame').requestFullscreen();else await document.exitFullscreen()}catch{$('state').textContent=other?'Please rotate your screen.':'浏览器不支持全屏，请横屏。'}$('board').focus({preventScroll:true})};
+async function start(){
+ if(busy)return;busy=true;$('go').disabled=true;$('lang').disabled=true;
+ $('go').textContent=other?'Starting…':'启动中…';
+ try{
+  if(!window.DecompressionStream||Engine.getMissingFeatures({threads:false}).length)throw Error('WebGL 2');
+  const cfg={"args":[],"canvasResizePolicy":1,"emscriptenPoolSize":8,"ensureCrossOriginIsolationHeaders":false,"executable":"ride","experimentalVK":false,"fileSizes":{"ride.pck":40892,"ride.wasm":38034280},"focusCanvas":true,"gdextensionLibs":[],"godotPoolSize":4};
+  cfg.canvas=$('board');cfg.canvasResizePolicy=0;
+  cfg.onProgress=(n,d)=>{if(d>0)$('state').textContent=(other?'Loading ':'加载中 ')+Math.min(100,Math.round(n*100/d))+'%'};
+  const runner=new Engine(cfg);await runner.startGame();
+  $('frame').classList.add('live');document.body.classList.add('playing');window.scrollTo(0,0);$('board').focus({preventScroll:true});
+  $('state').textContent=other?'Move → → F ↑ ← for a safe opening.':'开局可试 → → F ↑ ←　·　右侧 Echo 放钟，Tonic 喝药，WAIT 等待。';
+ }catch(e){
+  busy=false;$('go').disabled=false;$('lang').disabled=false;
+  $('state').textContent=other?'WebGL 2 and gzip support required. Try the full replay.':'启动失败，请用支持 WebGL 2 和 gzip 的浏览器，或直接看实录。';
+  $('go').textContent=other?'Reload':'重新加载';$('go').onclick=$('poster').onclick=()=>location.reload()
+ }
+}
+$('go').onclick=$('poster').onclick=start;
+</script></body></html>
