@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1010" viewBox="0 0 1600 1010">
+ <title>白昼之后　字幕及主体安全区参考</title>
+ <defs>
+  <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#0b203b"/><stop offset=".65" stop-color="#527c99"/><stop offset="1" stop-color="#efb795"/></linearGradient>
+  <style>text{font-family:'Noto Sans CJK SC','Microsoft YaHei',sans-serif;fill:#101e2b;font-size:23px}.title{font-size:40px;font-weight:bold}.t{font-size:26px;font-weight:bold;fill:#fff}.sub{font-family:Arial,sans-serif;font-size:18px;fill:#cfdeea}.k{fill:#ffd5a5}.y{fill:#98e0df}.grid{fill:none;stroke:white;stroke-width:1.6px;stroke-dasharray:9 8}.number{font-family:monospace;font-weight:bold;font-size:18px;letter-spacing:2px}.plate{fill:#081728;fill-opacity:.96}.caption{font-size:20px}.c{font-size:17px}</style>
+  <g id="house">
+   <path fill="#152e45" d="M-119 24H-59V-1H59V54H-119Z"/>
+   <path fill="#e0c5a3" d="M-57 -1a57 57 0 1 1 114 0Z"/>
+   <path fill="#658096" d="M-57 4H57V43H-57Z"/>
+   <path fill="#172a45" d="M-11 -54H9L14 -7H-14Z"/>
+   <path d="M-110 35h37M-53 14h106" stroke="#fcd49e" stroke-dasharray="8 5" stroke-width="5"/>
+   <rect x="-123" y="-65" width="194" height="125" stroke="#ffb670" stroke-width="2.5" fill="none"/>
+  </g>
+ </defs>
+ <rect width="1600" height="1010" fill="#f5f4ef"/>
+ <text x="54" y="67" class="title">白昼之后　/　字幕位置草图</text>
+ <text x="1546" y="62" text-anchor="end" class="number">SNOWLINE 07　·　F132</text>
+ <path d="M54 99H1546" stroke="#28343d"/>
+ <text x="54" y="149">横屏　16:9</text><text x="1140" y="149">竖屏　9:16</text>
+ <g transform="translate(54,178)">
+  <rect width="1024" height="576" fill="url(#sky)"/>
+  <circle cx="211" cy="132" r="29" fill="#e6e4d6"/>
+  <path d="M0 347L93 218L222 292L336 189L451 290L570 216L654 264L799 170L962 296L1024 252V576H0Z" fill="#263d54"/>
+  <path d="M0 423L248 381L468 387L771 366L1024 449V576H0Z" fill="#11243b"/>
+  <use href="#house" x="297" y="332"/>
+  <rect x="72" y="41" width="880" height="494" class="grid"/>
+  <rect x="681" y="41" width="271" height="70" rx="6" class="plate"/>
+  <text x="702" y="72" class="t k">乔宁　QIAO NING</text>
+  <text x="702" y="97" class="sub">NIGHT OPERATOR</text>
+  <rect x="457" y="378" width="380" height="73" rx="6" class="plate"/>
+  <text x="469" y="409" class="t"><tspan class="y">叶川</tspan>　把走廊的灯也关掉。</text>
+  <text x="548" y="437" class="sub">Turn off the hallway lights, too.</text>
+  <rect x="238" y="461" width="553" height="73" rx="6" class="plate"/>
+  <text x="252" y="493" class="t"><tspan class="k">乔宁</tspan>　每晚第一件事，是给眼睛一点时间。</text>
+  <text x="330" y="518" class="sub">First, we give our eyes a little time.</text>
+ </g>
+ <g transform="translate(1140,178)">
+  <rect width="405" height="720" fill="url(#sky)"/>
+  <circle cx="86" cy="153" r="18" fill="#e6e4d6"/>
+  <path fill="#263d54" d="M0 297L82 211L213 320L311 198L405 292V720H0Z"/>
+  <path fill="#11243b" d="M0 466L170 451L405 504V720H0Z"/>
+  <g transform="translate(134,422) scale(.72)"><use href="#house"/></g>
+  <rect x="29" y="51" width="347" height="618" class="grid"/>
+  <rect x="157" y="51" width="219" height="70" rx="6" class="plate"/>
+  <text x="173" y="81" class="t k caption">乔宁　QIAO NING</text>
+  <text x="173" y="106" class="sub c">NIGHT OPERATOR</text>
+  <rect x="36" y="484" width="334" height="70" rx="6" class="plate"/>
+  <text x="48" y="514" class="t caption"><tspan class="y">叶川</tspan>　把走廊的灯也关掉。</text>
+  <text x="110" y="538" class="sub c">Turn off the hallway lights, too.</text>
+  <rect x="35" y="565" width="334" height="103" rx="6" class="plate"/>
+  <text x="47" y="597" class="t caption"><tspan class="k">乔宁</tspan>　每晚第一件事，<tspan x="107" dy="26">是给眼睛一点时间。</tspan></text>
+  <text x="108" y="649" class="sub" style="font-size:15px">First, we give our eyes a little time.</text>
+ </g>
+ <text x="54" y="807" class="caption">01　白色虚线是安全区，橙色框是移动中的天文台。成片不保留辅助线。</text>
+ <text x="54" y="852" class="caption">02　先出现的对白保持原位。第二人插话时，使用剩余空间，必要时上下分区。</text>
+ <text x="54" y="897" class="caption">03　方屏单独排版。三版都要保留两行语言、姓名与职务，不能裁切横屏成片。</text>
+ <path d="M54 935H1546" stroke="#28343d"/><text x="54" y="975" class="number">NIGHTSHIFT / LOWER THIRD</text>
+ <text x="1546" y="975" text-anchor="end" class="c">仅示意层级及让位关系，精确时点见 scene.json</text>
+</svg>
