@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>潮作 · 设计共创与试制工作站</title><meta name="description" content="从一枚七羽家徽出发，试改夹持宽度、錾线和榫头。复核 28 个工艺案例，查看定制、质检、分成与三语询盘，审看双角色三维短片《第七盏》。">
+<link rel="icon" href="mark.svg"><link rel="stylesheet" href="studio.css">
+<script defer src="rules.js"></script><script defer src="glyphs.js"></script><script defer src="tile.js"></script><script defer src="trial.js"></script></head>
+<body>
+<header><div class="wrap top"><a class="logo" href="#"><img src="mark.svg" alt="">潮作 <small>TIDEWORKS</small></a>
+<nav aria-label="主页导航"><a href="#trial">工位预检</a><a href="#show">操作实录</a><a href="#film">样片</a><a href="#run">复验</a></nav>
+<a class="button" href="https://github.com/caeser-liu/tideworks-co-design">浏览源码 ↗</a></div></header>
+<main>
+<div class="wrap intro">
+<div class="lead"><div class="serial">TIDEWORKS &nbsp; / &nbsp; 01 &nbsp; 产业共创工作站</div>
+<h1>七片羽毛，<br>一枚家徽。</h1>
+<p>客户想要一枚 72 毫米的吊饰，夹具只能容纳 65 毫米。换个工位，还能保住原稿吗？</p>
+<div class="actions"><a class="button dark" href="#trial">试着换个工位 ↓</a><a class="button" href="#show">看操作实录</a></div>
+<div class="little">此页可试用本地模型与工艺判据。完整交易、建站与内容流程请运行<a href="https://github.com/caeser-liu/tideworks-co-design/releases/download/v1.0.0/Tideworks-1.0.zip">离线版</a>。</div>
+</div>
+<figure class="sketch"><div class="space"><span class="serial" id="gname">SWELL–1 / 703</span><span class="serial">AI 生成纹样</span></div>
+<canvas id="art" width="910" height="780" aria-label="七羽双月图案的材质效果">七羽双月</canvas>
+<div id="looks" class="space"><div class="seg" aria-label="选择材质"><button data-m="gold" aria-pressed="true">金属</button><button data-m="wood">木作</button><button data-m="cloth">织物</button><button data-m="plan">线稿</button></div><button class="text" id="spin">换一版 ↻</button></div>
+</figure></div>
+<section id="trial" class="wrap">
+<div class="space linehead"><div><div class="serial">01 &nbsp; / &nbsp; MANUFACTURABILITY</div><h2>先查尺寸，再看改法。</h2></div>
+<p>任选一个样本，改参数或切换工位。模型只做初判，所有硬性条件通过后仍需工艺师复核。</p></div>
+<div class="grid">
+<div class="inputs block">
+<label class="title" for="case">案例库 <small>14 珠宝　14 木作</small></label>
+<select id="case" aria-label="样本"></select>
+<div class="seg large" id="cell" aria-label="切换工位"></div>
+<div id="fields"></div><div class="space"><button class="text" id="reset">恢复此案例 ↺</button><button class="text" id="compare">换工位 →</button></div>
+</div>
+<div class="block results" aria-live="polite"><div class="space"><b id="plant">试制工位</b><span class="serial" id="total"></span></div><h3 id="decision">计算中</h3><div id="reasons"></div>
+<div class="divider"><div class="space"><b>Pilot–1 初判</b><b id="score"></b></div>
+<div class="meter"><div id="level"></div></div><p class="little" id="human"></p></div>
+<details><summary>逐项核对原值和门槛</summary><div id="trace"></div></details>
+</div></div>
+<div class="testrow"><div><div class="serial">LIVE CHECK &nbsp; / &nbsp; 浏览器本地计算</div><div id="tally" aria-live="polite"></div></div><button class="button" id="runall">复跑 28 例 ↻</button></div>
+<div class="set" id="cases"></div><p class="little" id="proofline"></p>
+</section>
+<div class="strip"><section class="wrap" id="show">
+<div class="space linehead"><div><div class="serial">02 &nbsp; / &nbsp; WALKTHROUGH</div><h2>从图稿，到制造单。</h2></div>
+<div class="actions"><a href="https://github.com/caeser-liu/tideworks-co-design/tree/main/docs/evidence">原始测试记录 ↗</a><a href="https://github.com/caeser-liu/tideworks-co-design/blob/main/docs/START.md">操作手册 ↗</a></div></div>
+<video id="tour" controls playsinline width="1760" height="990" preload="none" poster="cover.jpg" aria-label="潮作工作站操作实录" src="tour.mp4"></video>
+<div class="scenejump"><button data-time="0">00:00　设计预检</button><button data-time="21.59">00:22　授权入库</button><button data-time="28.6">00:29　订单与退款</button><button data-time="52.66">00:53　企业与出海</button><button data-time="73.08">01:13　短剧与授权</button><button data-time="90.15">01:30　赛事转化</button></div>
+<p class="little">静音操作节选，指针用来标示操作位置。模拟金额仅供演练。完整有声短片见下方。</p>
+<div class="gallery"><div class="steps" id="steps"></div><button id="open" aria-label="放大截图"><img id="frame" src="std.jpg" alt="工作站截图" loading="lazy"><span>放大 ↗</span></button></div>
+</section></div>
+<section class="wrap" id="series"><div class="space linehead"><div><div class="serial">03 &nbsp; / &nbsp; PRODUCT STUDIES</div><h2>同一稿，六种产品。</h2></div><p>六套行业配置共用知识库、工作流与三语站点代码。珠宝和木作可读取工位产能，其他四类由专岗跟进。</p></div>
+<div class="products" id="products"></div><a class="under" href="https://github.com/caeser-liu/tideworks-co-design/blob/main/docs/FDE.md">查看驻企交付手册 ↗</a></section>
+<div class="night"><section id="film" class="wrap">
+<div class="space linehead"><div><div class="serial">04 &nbsp; / &nbsp; THE SEVENTH LIGHT</div><h2>岬与澜 · 第七盏</h2></div>
+<p>六艘船都亮了灯，澜却听到脚边还有一声敲击。留意两位守望者的胸章和空舟帆上的图案。</p></div>
+<video id="movie" width="1280" height="720" controls playsinline preload="none" src="seventh.mp4" poster="keeper.jpg" aria-label="短片第七盏，含中英字幕"></video>
+<div class="space filmsub"><span>原创三维动画　40 秒 · 20 镜 · 虚构故事 · AI 生成元素及配音</span><a href="https://github.com/caeser-liu/tideworks-co-design/blob/main/docs/CAST.md">角色手册 ↗</a><a href="https://github.com/caeser-liu/tideworks-co-design/blob/main/docs/PIPELINE.md">制作记录 ↗</a></div>
+</section></div>
+<section id="run" class="wrap"><div class="serial">05 &nbsp; / &nbsp; REPRODUCE</div><h2>下载，解压，运行。</h2><div class="cols">
+<div><p>在可写目录解压，进入 Tideworks 文件夹。需要带 SQLite 的 Python 3.10 或以上版本。Windows 可双击 start.cmd。完整工作站无需密钥或联网。</p>
+<div class="actions"><a class="button dark" href="https://github.com/caeser-liu/tideworks-co-design/releases/download/v1.0.0/Tideworks-1.0.zip">下载评估包 ↓</a><a class="button" href="https://github.com/caeser-liu/tideworks-co-design/blob/main/docs/VERIFY.md">验收清单 ↗</a></div></div>
+<div class="commands"><code>python tools/check_docs.py</code><code>python verify.py</code><code>python run.py</code><p class="little">PASS | 47 tests | M1 M2 M3 M4</p></div>
+</div><p class="hash">ZIP　SHA-256　b4854b0c715039a7210a4f0f31b3af4834cfc3e6ca92dbb7b894583bbed6bfc9</p>
+</section>
+</main>
+<footer><div class="space wrap"><span>潮作 &nbsp; / &nbsp; TIDEWORKS　1.0</span><span>合成样例，仅供评估。无真实交易。<a href="https://github.com/caeser-liu/tideworks-co-design/blob/main/docs/SOURCES.md">使用边界 ↗</a></span></div></footer>
+<dialog aria-label="界面原图"><button id="close" class="button">关闭 ×</button><img id="big" alt="界面原图"></dialog>
+<noscript>请启用 JavaScript 试用工艺判定，或直接下载运行。</noscript></body></html>
