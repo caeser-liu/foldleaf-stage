@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>接缝两侧 · 热传导实验台</title>
+<link rel="icon" type="image/svg+xml" href="mark.svg"><link rel="stylesheet" href="lab.css">
+</head><body>
+<header><div class="wrap nav"><a href="#sheet" class="brand"><img src="mark.svg" width="32" height="32" alt=""><span data-t="brand">热传导实验台</span></a>
+<div class="right"><button id="manual" data-t="help">读图方法</button><button id="lang" lang="en">English</button></div></div></header>
+<main class="wrap" id="sheet">
+<div class="heading"><div><h1 data-t="title">接缝两侧</h1><p data-t="sub">两根棒贴在一起，接触面的温度会一样吗？</p></div>
+<button id="normal"><svg width="15" height="15" viewBox="0 0 20 20" aria-hidden="true"><path d="M3 8a7.1 7.1 0 1 1 .7 6M3 2v6h6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg><span data-t="reset">还原实验</span></button></div>
+<nav id="presets" aria-label="对照实验"></nav>
+<div class="surface"><section class="plot">
+<div class="plotHead"><h2 data-t="axis">沿棒温度</h2><span id="state"></span><button id="hold" type="button" aria-pressed="false"></button></div>
+<div class="graph">
+<canvas id="chart" role="img" aria-describedby="summary">Temperature profile</canvas>
+</div>
+<div class="readout"><div><label for="probe"><span data-t="probe">探针</span> <b id="where">25 mm</b></label><output id="reading" for="probe"></output></div>
+<div class="probeLine"><input id="probe" type="range" min="0" max="100" value="25" step="1" aria-label="探针位置"></div>
+<div id="ab"><button id="nearA" aria-pressed="false">50⁻</button><button id="nearB" aria-pressed="false">50⁺</button></div></div>
+<div class="transport"><button id="play" class="solid"></button><div class="clock"><div><output id="time" for="seek"></output><span id="endcap">300 s</span></div><input type="range" min="0" max="300" value="60" step="1" id="seek" aria-label="实验时间"></div>
+<div class="steps"><button id="zero">0 s</button><button id="back">−1 s</button><button id="step">+1 s</button><button id="steady" aria-pressed="false" data-t="infty">稳态</button></div>
+</div>
+<p id="refrow" hidden></p><span id="summary" class="sr"></span>
+</section>
+<aside><div class="asideHead"><h2 data-t="conditions">边界与材料</h2><span id="config"></span></div>
+<div class="ends">
+<div><label for="left"><span data-t="left">左端恒温</span><output for="left" id="L"></output></label><input type="range" id="left" min="0" max="100" value="90" step="1">
+<label for="ka"><span data-t="ka">A 棒导热系数</span></label><select id="ka"></select></div>
+<div><label for="right"><span data-t="right">右端恒温</span><output for="right" id="R"></output></label><input type="range" id="right" min="0" max="100" value="10" step="1">
+<label for="kb"><span data-t="kb">B 棒导热系数</span></label><select id="kb"></select></div></div>
+<div class="joint"><label for="r"><span data-t="r">接触热阻</span><output id="rv" for="r"></output></label>
+<input type="range" min="0" max="2000" value="750" step="25" id="r">
+<div class="ticks"><span>0</span><span>10⁻⁶ m²·K/W</span><span>2,000</span></div></div>
+<div class="actions"><button id="ideal" data-t="ideal">消除热阻</button><button id="flip" data-t="flip">互换端温</button></div>
+<div class="smallNote"><h3 id="what"></h3><p id="why"></p></div>
+</aside></div>
+<section id="measure"><div class="metrics">
+<div><h3 data-t="ta">A 侧接触面</h3><div><output id="ta"></output> °C</div></div>
+<div><h3 data-t="tb">B 侧接触面</h3><div><output id="tb"></output> °C</div></div>
+<div><h3 data-t="jump">温差 A − B</h3><div><output id="jump"></output> K</div></div>
+<div class="power"><h3 data-t="flow">通过接缝的功率</h3><div><output id="flow"></output> W <span id="dir"></span></div></div></div>
+<div class="small"><p id="fact"></p><p data-t="plus">正方向从左至右 · 每格 1 mm</p></div></section>
+<section id="log"><div class="heading"><div><h2 data-t="book">热量收支</h2><p id="period"></p></div>
+<div class="downloads"><button id="dlP" data-t="dp">当前剖面 ↓ CSV</button><button id="dlT" data-t="dt">全程记录 ↓ CSV</button></div></div>
+<div class="chronicle">
+<div class="mapHead"><h3 id="mTitle">温度随时间和位置的变化</h3><span class="keyShade">0 °C <i aria-hidden="true"></i> 100 °C</span></div>
+<canvas id="history" role="img" aria-labelledby="mTitle" aria-describedby="mNote">0–300 s</canvas>
+<p id="mNote"></p></div><div class="records">
+<div><span data-t="heat">棒内储热变化</span><strong id="heat"></strong></div>
+<div><span data-t="net">边界净输入</span><strong id="net"></strong></div>
+<div><span data-t="error">守恒误差</span><strong id="res"></strong></div>
+<div><span data-t="limits">左端输入 / 右端输出</span><strong id="powers"></strong></div>
+</div><p id="account"></p>
+<details id="extra"><summary data-t="model">模型、假设与复核公式</summary><div id="formula"></div></details>
+</section>
+</main>
+<footer class="wrap"><span>FOLDLEAF &nbsp; / &nbsp; JOINT 50</span><span data-t="label">一维非稳态导热 · 教学模拟</span></footer>
+<dialog id="dialog" aria-labelledby="dtit"><div class="above"><h2 id="dtit" data-t="help">读图方法</h2><button id="close" autofocus>×</button></div><ol id="guide"></ol></dialog><div class="sr" role="status" id="confirm"></div>
+<script src="heat.js"></script><script src="plot.js"></script><script src="history.js"></script><script src="desk.js"></script>
+</body></html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接缝两侧 / 实验对照</title><link rel="icon" href="mark.svg">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1160px,92%);font:17px/1.65 system-ui,"Microsoft YaHei",sans-serif;background:white;color:#131313;padding:28px 0 64px}
+header,.hero,.columns,.equation{display:flex;justify-content:space-between;align-items:center;gap:22px}header{border-bottom:2px solid;padding-bottom:16px;font-weight:800}
+header img{width:36px;vertical-align:middle;margin-right:10px}header a{background:#111;color:#fff;padding:6px 15px;text-decoration:none}
+a{color:inherit;text-underline-offset:4px}section{padding:32px 0;border-bottom:1px solid #aaa}
+small{font:600 13px/1.6 monospace;letter-spacing:.09em}h1{font-size:clamp(30px,3.2vw,50px);line-height:1.22;letter-spacing:-.03em;margin:12px 0 18px}
+h2{font-size:25px;margin:0 0 12px;line-height:1.26}p{margin:12px 0}video{display:block;width:58%;border:1px solid #aaa}
+figure{flex:1;min-width:0;margin:0}figure img{width:100%;border:1px solid #bdbdbd;display:block}
+figcaption,td,th{font-size:15px;line-height:1.6}figcaption{margin-top:12px}.columns{align-items:flex-start}
+.wide{overflow-x:auto}table{font:16px/1.6 monospace;border-collapse:collapse;text-align:right;width:100%}
+th,td{padding:9px 11px;white-space:nowrap;border-bottom:1px solid #ccc}td:first-child,th:first-child{text-align:left}th{background:#151515;color:white}tbody tr:nth-child(2),tbody tr:nth-child(3){font-weight:bold;background:#f0f0f0}
+.equation{max-width:100%;font:650 clamp(15px,2.1vw,27px)/1.5 monospace;background:#f5f5f5;padding:16px;margin-top:14px}.equation b{font:600 15px system-ui}details{margin-top:28px}summary{font-weight:700;cursor:pointer}
+@media(max-width:830px){.columns,.hero,.equation{display:grid}video{width:100%}body{font-size:16px;padding-top:14px}section{padding:22px 0}header{gap:6px}header a{padding:5px 8px}}
+table{font-variant-numeric:tabular-nums}.hero>div,.columns>figure{min-width:0}.hero>div{flex:1}figcaption{padding-top:7px}.table{overflow:auto}video{background:white;aspect-ratio:3/2}video[poster]{object-fit:cover;object-position:top left}.eq{padding:16px 0;line-height:1.8;font-family:Consolas,monospace}.rule{border-left:3px solid;padding-left:16px}
+@media(max-width:830px){.hero,.columns{grid-template-columns:minmax(0,1fr)}.hero video{width:100%}table{font-size:14px}.eq{font-size:14px;overflow-wrap:anywhere}}
+</style></head><body>
+<header><span><img src="mark.svg" alt="">接缝两侧</span><a href="index.html">打开实验 →</a></header>
+<main>
+<section class="hero"><div><small>B1 / 04795　·　HEAT CONDUCTION</small><h1>同一处接缝，<br>为什么有两个温度？</h1>
+<p>把两根棒压在一起，左端恒温 90 °C，右端恒温 10 °C。等它们稳定下来，左边接触面比右边热了整整 30 °C。</p>
+<p>进入实验，点「稳态」。用 50⁻ 和 50⁺ 读接触面，再保留曲线、消除热阻，看看功率和折线怎么变。</p>
+<a href="phone.png">手机对照</a>　<a href="pin.png">稳态叠图</a>　<a href="joint.mp4">23 秒实机</a></div>
+<video controls playsinline preload="metadata" poster="initial.png" aria-label="六组实验中的操作录像" src="joint.mp4"></video></section>
+<section><h2>从板图到实验台</h2>
+<p>几何、端温和材料以左图为准。右图只把接触热阻改为零，原来的一组稳态数据留在虚线上。</p>
+<div class="columns"><figure><a href="plate.svg"><img src="plate.svg" alt="A 组双棒几何与稳态输入稿"></a><figcaption>给定输入　两段各 50 mm，截面 400 mm²</figcaption></figure>
+<figure><a href="pin.png"><img src="pin.png" alt="切换无热阻后显示的两条稳态曲线"></a><figcaption>实机对照　同一接缝两侧都回到 26 °C</figcaption></figure></div>
+</section>
+<section><h2>一分钟核对</h2>
+<div class="table"><table><thead><tr><th>实验</th><th>A 面 °C</th><th>B 面 °C</th><th>温差 K</th><th>功率 W</th></tr></thead><tbody>
+<tr><td>A　60 秒</td><td>48.88</td><td>19.75</td><td>29.13</td><td>15.54</td></tr>
+<tr><td>A　稳态</td><td>50</td><td>20</td><td>30</td><td>16</td></tr>
+<tr><td>B　无热阻</td><td>26</td><td>26</td><td>0</td><td>25.6</td></tr>
+<tr><td>C　换材料</td><td>80</td><td>50</td><td>30</td><td>16</td></tr>
+<tr><td>D　反向</td><td>50</td><td>80</td><td>−30</td><td>−16</td></tr>
+<tr><td>E　等温</td><td>50</td><td>50</td><td>0</td><td>0</td></tr>
+<tr><td>F　整棒</td><td>50</td><td>50</td><td>0</td><td>20</td></tr>
+</tbody></table></div><p>第一行是第 60 秒，其余均为解析稳态。E 和 F 都读到两个 50 °C。看看棒内的斜率，就能分辨哪一组正在传热。</p>
+<div class="eq">P = S (T左 − T右) / (0.05/kA + R″ + 0.05/kB)<br>ΔT = P R″ / S</div>
+<p class="rule">时间与位置图可以点选。选回 A 的第 60 秒，导出全程记录，储热变化应为 −801.046264 J 左右。导出剖面会看到两个位置相同、温度不同的 50 mm 采样。</p></section>
+<details><summary>交付范围和复算记录</summary>
+<p>本题含模拟展教委托、六组输入与自绘板图、可离线运行的完整中英文网页以及 21 条是非验收标准。附 16 张实机截图、复验脚本和校验清单。材料、界面与代码为本题制作，随交付授予约定的训练、评测和改写加工许可。</p>
+<p>独立矩阵计算复核了 180,600 个格心温度。另用均质棒连续解检查第 1 秒至第 300 秒的七个时刻。解压后在 Chromium 检查 12 种尺寸、13 份 CSV 下载及触控模拟。双击网页无需安装数值库。</p></details>
+</main></body></html>
