@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第十四天 · 输入与参考解</title>
+<style>*{box-sizing:border-box}body{max-width:1180px;margin:auto;padding:4vw 4%;font:16px/1.65 Arial,"Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:#141414;background:white}nav,.pair{display:flex;gap:24px;flex-wrap:wrap}a{color:inherit;text-underline-offset:5px}nav{justify-content:space-between;border-bottom:1px solid;padding-bottom:12px}h1{font-size:clamp(32px,5.2vw,56px);letter-spacing:-.03em;line-height:1.23}p{max-width:47em}figure{margin:12px 0 0;flex:1;min-width:min(355px,100%)}img,video{width:100%;display:block;border:1px solid #bbb}figcaption{font-size:14px;margin:8px 0 12px}h2{margin:32px 0 0;border-top:1px solid;padding-top:17px}summary{cursor:pointer}details{margin:28px 0}video{margin:15px 0}.start{display:inline-block;text-decoration:none;background:#141414;color:white;padding:10px 16px;border-radius:5px;margin-bottom:16px}</style>
+<nav><strong>第十四天　/　招聘漏斗</strong><a href="index.html">进入交互网页 →</a></nav>
+<h1>刚过九天，该怎样看<br>第十四天的接受率？</h1>
+<p>模拟招聘周会里，10 月 12 日收到 228 份申请。到 10 月 21 日，有两份接受了录用。打开漏斗，先选 10/12，再查看这批的实际进度。你会看到“未满期”和“0.88%”都成立，它们回答的是不同的问题。</p>
+<a href="index.html" class="start">试一次观察窗口</a>
+<div class="pair"><figure><a href="layout.svg"><img src="layout.svg" alt="五层到达量与六个批次线框"></a><figcaption>输入 · 原创桌面线框，点击放大</figcaption></figure>
+<figure><a href="window.png"><img src="window.png" alt="初始状态实机截图"></a><figcaption>参考解 · 打开网页时的实测画面</figcaption></figure></div>
+<h2>用两组数核对</h2>
+<p>打开默认的 D+14。只有前五批满期。1,032 份申请中 77 份接受录用。换成截至日，六批共有 170 份接受。如果只算那五批，截至日累计是 168 份，较第十四天多了 91 份。</p>
+<p>重置后选 09/28。面试后推进到发出录用的耗时中位数为 2.5 天。再改成 D+21，选择全部批次、工程和校园渠道，点“完成面试”。从初筛推进到面试的有 35 份，中位数为 8 天。</p>
+<video controls muted playsinline preload="none" src="day14.mp4" poster="window.png"></video>
+<p><a href="day14.mp4">22.8 秒操作录像</a>　<a href="phone.png">手机画面</a>　<a href="campus.png">英文筛选</a></p>
+<details><summary>独立复验与交付内容</summary><p>题包按需求、输入、参考源代码、是非验收四部分组织，附输入来源与授权。全套合成记录由固定种子生成，不含真实招聘资料。独立 SQL 计算覆盖 448 组筛选和 1,792 次阶段拆分。断网浏览器验证 16 种宽度、两种语言及 13 次 CSV 下载。</p></details>
+<nav><span>折页影像 · Foldleaf Motion</span><a href="previous.png">过往独立作品 · 截单前，晨配调度看板</a></nav></html>

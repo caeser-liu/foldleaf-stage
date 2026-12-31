@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" role="img" aria-labelledby="name desc">
+<title id="name">第十四天 · 招聘漏斗桌面线框</title><desc id="desc">黑色宽度等于按1,032份申请归一化的到达量。右侧把面试后的491份拆成四种状态。最右一批暂时未满期。</desc>
+<rect width="1200" height="760" fill="#fff"/>
+<g font-family="Arial,Noto Sans CJK SC,Microsoft YaHei,sans-serif" font-size="18" fill="#171717">
+<text x="38" y="47" font-size="27" font-weight="bold">第十四天　/　招聘漏斗</text><text x="1162" y="46" text-anchor="end">模拟数据　·　2026/10/21</text>
+<path d="M38 69H1162 M38 213H1162 M38 552H1162" stroke="#111" fill="none"/>
+<text x="38" y="112">观察窗口</text><text x="161" y="112">D+7</text><rect x="226" y="84" width="79" height="39" rx="3"/><text x="265" y="111" text-anchor="middle" fill="white">D+14</text>
+<text x="331" y="112">D+21　　截至日</text><text x="1162" y="112" text-anchor="end">岗位　全部　　　渠道　全部　　　重置</text>
+<text x="38" y="183" font-weight="bold" font-size="50">7.46%</text><text x="211" y="182" font-size="25">77 / 1,032</text>
+<text x="476" y="160">10/12 批次只经过九天，暂不纳入 228 份申请。</text><text x="476" y="189">同一组申请延长至 10/21，接受录用增加 91 份。</text>
+<text x="38" y="252" font-weight="bold">阶段转化</text><text x="592" y="252" text-anchor="end">到达</text><text x="711" y="252" text-anchor="end">上步转化</text>
+<path d="M741 234V528" stroke="#777"/>
+<text x="38" y="300">收到申请</text><rect x="179" y="278" width="342" height="28"/><text x="592" y="300" text-anchor="end">1032</text><text x="711" y="300" text-anchor="end">—</text>
+<text x="38" y="352">通过初筛</text><rect x="241.30232558139534" y="330" width="217.3953488372093" height="28"/><text x="592" y="352" text-anchor="end">656</text><text x="711" y="352" text-anchor="end">63.6%</text>
+<text x="38" y="404">完成面试</text><rect x="268.6424418604651" y="382" width="162.71511627906978" height="28"/><text x="592" y="404" text-anchor="end">491</text><text x="711" y="404" text-anchor="end">74.8%</text>
+<text x="38" y="456">发出录用</text><rect x="318.5174418604651" y="434" width="62.96511627906977" height="28"/><text x="592" y="456" text-anchor="end">190</text><text x="711" y="456" text-anchor="end">38.7%</text>
+<text x="38" y="508">接受录用</text><rect x="337.2412790697674" y="486" width="25.517441860465116" height="28"/><text x="592" y="508" text-anchor="end">77</text><text x="711" y="508" text-anchor="end">40.5%</text>
+<text x="783" y="252" font-weight="bold">完成面试 → 发出录用</text>
+<text x="1162" y="252" text-anchor="end">491 份</text>
+<text x="783" y="300">已推进</text><text x="1032" y="300" text-anchor="end">190</text><text x="1162" y="300" text-anchor="end">38.7%</text>
+<text x="783" y="346">仍在等待</text><text x="1032" y="346" text-anchor="end">138</text><text x="1162" y="346" text-anchor="end">28.1%</text>
+<text x="783" y="392">流程关闭</text><text x="1032" y="392" text-anchor="end">123</text><text x="1162" y="392" text-anchor="end">25.1%</text>
+<text x="783" y="438">主动撤回</text><text x="1032" y="438" text-anchor="end">40</text><text x="1162" y="438" text-anchor="end">8.1%</text>
+<path d="M783 464H1162" stroke="#aaa"/><text x="783" y="505">已推进申请的耗时中位数</text><text x="1162" y="505" text-anchor="end">2 天</text>
+<text x="38" y="588" font-weight="bold">申请日 · D+14 的接受录用占比</text><text x="1162" y="588" text-anchor="end">全部批次</text>
+<g transform="translate(38,610)"><rect width="179" height="82" stroke="#444" fill="none" /><text x="13" y="28">09/07</text><text x="13" y="63" font-size="23">8.33%</text></g>
+<g transform="translate(227,610)"><rect width="179" height="82" stroke="#444" fill="none" /><text x="13" y="28">09/14</text><text x="13" y="63" font-size="23">8.33%</text></g>
+<g transform="translate(416,610)"><rect width="179" height="82" stroke="#444" fill="none" /><text x="13" y="28">09/21</text><text x="13" y="63" font-size="23">8.33%</text></g>
+<g transform="translate(605,610)"><rect width="179" height="82" stroke="#444" fill="none" /><text x="13" y="28">09/28</text><text x="13" y="63" font-size="23">7.92%</text></g>
+<g transform="translate(794,610)"><rect width="179" height="82" stroke="#444" fill="none" /><text x="13" y="28">10/05</text><text x="13" y="63" font-size="23">4.17%</text></g>
+<g transform="translate(983,610)"><rect width="179" height="82" stroke="#444" fill="none" stroke-dasharray="4,4"/><text x="13" y="28">10/12</text><text x="13" y="63" font-size="23">未满期</text></g>
+<text x="38" y="733">统计口径与日期</text><text x="1162" y="733" text-anchor="end">汇总 CSV　　　截止日明细 CSV</text>
+</g></svg>
