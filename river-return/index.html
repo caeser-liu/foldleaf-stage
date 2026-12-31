@@ -1,0 +1,1313 @@
+<!doctype html>
+<html lang="zh-Hans">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#f7f5ef">
+<title>洄燕 · River Return</title>
+<style>*{box-sizing:border-box} :root{color-scheme:light;--ink:#1c2a2a;--red:#b83c22;--line:#d7d4c8;--light:#f8f6f0} 
+body{margin:0;background:var(--light);color:var(--ink);font-family:"PingFang SC","Microsoft Yahei",Arial,sans-serif;font-size:14px} button,input{color:inherit;font:inherit} button{cursor:pointer;background:none;border:0;padding:0;line-height:1.2;min-height:36px;touch-action:manipulation}button:hover{color:var(--red)}button:focus-visible,input:focus-visible,.art svg:focus-visible{outline:3px solid #bd563b;outline-offset:2px}
+svg{fill:currentColor;display:block}button svg{width:19px;height:19px}
+main{width:min(94%,1620px);margin:auto}header,.mark,.work,footer,.row,.seedrow,.actions,.transport,.tiny,.actions button,.tiny>span{display:flex;align-items:center}
+header{height:84px;border-bottom:1px solid var(--line);gap:20px;margin-bottom:26px} .mark{gap:10px;font:700 24px serif;letter-spacing:.08em}.mark svg{width:39px}.edition{font:12px Georgia,serif;letter-spacing:.19em} .edition i{font-style:normal;padding:0 8px}
+#explain{margin-left:auto;font-size:13px}#explain b{display:inline-block;border:1px solid currentColor;border-radius:100%;line-height:17px;width:19px;margin-left:5px;font-family:Georgia,serif}
+.work{align-items:stretch;gap:clamp(24px,3vw,52px)}.primary{flex:1;min-width:0;align-self:center}
+.art{position:relative;overflow:hidden}#plate{width:100%;height:auto;cursor:crosshair;touch-action:manipulation;outline-offset:-4px}
+.ring{position:absolute;display:none;aspect-ratio:1;border:1.3px solid rgba(145,49,27,.7);border-radius:50%;width:27%;transform:translate(-50%,-50%);pointer-events:none}.ring.on{display:block;animation:wind 1.6s ease-out forwards}@keyframes wind{from{opacity:.9;transform:translate(-50%,-50%) scale(.24)}to{opacity:0;transform:translate(-50%,-50%) scale(1)}}
+.transport{gap:6px;padding-top:18px}.transport button{display:grid;place-items:center;width:38px;height:38px;border-radius:50%}
+.transport #play{width:48px;height:48px;background:var(--ink);color:#fff;margin-right:7px}.transport #play:hover,#save:hover,.seedrow button:hover{background:var(--red);color:white}
+#bar{appearance:none;min-width:30px;flex:1;background:transparent;height:36px;margin:0 18px 0 12px;cursor:ew-resize}
+#bar::-webkit-slider-runnable-track{height:3px;background:linear-gradient(to right,var(--red) var(--pc),var(--line) var(--pc))}
+#bar::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--red);margin-top:-5px}
+#bar::-moz-range-thumb{background:var(--red);border:0}#bar::-moz-range-track{height:3px;background:var(--line)}#bar::-moz-range-progress{background:var(--red);height:3px}
+#clock,.end,#frame,.tiny,footer,#seed{font:13px ui-monospace,"SFMono-Regular",Consolas,monospace;font-variant-numeric:tabular-nums}
+#clock{font-size:16px}.end{color:#686d63}
+aside{width:clamp(245px,21%,310px);display:flex;flex-direction:column;justify-content:space-between;gap:25px}
+.tiny,.row,footer{justify-content:space-between}.tiny{line-height:20px;letter-spacing:.06em}.tiny i{background:var(--red);width:8px;height:8px;border-radius:50%;margin-right:6px}
+h1{margin:clamp(16px,2vw,36px) 0 8px;font-family:"Songti SC",SimSun,"Noto Serif CJK SC",serif;font-size:clamp(36px,3.6vw,58px);letter-spacing:.09em;line-height:1.22}
+p{font-size:14px;line-height:1.85;margin:0;color:#50564f}
+.strip{border-top:1px solid var(--line);padding-top:18px}.muted{font-size:13px;color:#565e53}
+.chapters{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:13px 0 12px}
+.chapters button{height:47px;border:1px solid var(--line);border-radius:4px} .chapters button span{font:11px monospace;opacity:.8;margin-right:10px}
+.chapters button[aria-pressed="true"]{border-color:#9a3925;color:#a12c11;background:#f5e6db}
+#fresh{font-size:13px;color:#963321} .seedrow{gap:6px} #seed{background:transparent;border:1px solid var(--line);padding:0 12px;font-size:16px;width:0;flex:1;letter-spacing:.08em}
+.seedrow>*{border-radius:4px;height:42px} .seedrow button{width:35%;border:1px solid var(--ink)}
+#seed[aria-invalid="true"]{border-color:var(--red);background:#ffeadd}
+.actions{gap:8px;flex-direction:column}.actions button{border-radius:4px;width:100%;justify-content:center;gap:12px;height:48px;border:1px solid var(--ink);font-weight:600}
+.actions svg{stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#save,form button{background:var(--ink);color:#fff}footer{margin:25px 0;border-top:1px solid var(--line);padding-top:9px;color:#5b635b;gap:7px}#notice{color:#7f361f;text-align:center}
+dialog{color:var(--ink);max-width:min(460px,92%);border:0;padding:30px;background:var(--light);border-radius:5px}dialog::backdrop{background:#12281f70}h2{margin-top:0}dialog p{margin:14px 0}form button{padding:12px 20px;border-radius:4px}form button:hover{color:white;background:var(--red)}
+@media(max-width:990px){
+ main{width:94%}header{height:66px;margin-bottom:16px}.work{display:block}aside{display:grid;grid-template-columns:1fr 1.4fr;gap:12px 20px;width:100%;margin-top:16px;padding-top:18px;border-top:1px solid var(--line)}.strip{border:0;padding:0}.actions{grid-column:1/-1;flex-direction:row}.chapters{margin:6px 0;gap:5px}.chapters button{height:38px}.seedrow>*{height:38px}footer{margin:15px 0}.transport{padding-top:8px}
+}
+@media(max-width:610px){
+ .mark{font-size:20px;gap:4px}.mark svg{width:29px}header{gap:12px;height:54px;margin-bottom:11px}.edition{font-size:10px;letter-spacing:.06em}.edition i{padding:0}#explain{font-size:12px}#explain b{display:none}
+ .transport{gap:0}.transport #play{width:39px;height:39px;margin-right:2px}.transport button{width:34px}.end{display:none}#clock{font-size:14px}#bar{margin:0 13px 0 8px}
+ aside{display:flex;gap:13px;margin-top:10px;padding-top:12px}.lead{display:grid;align-items:center;grid-template-columns:1fr 2fr;gap:4px 9px} .lead h1{margin:0;font-size:29px}.lead p{font-size:13px;line-height:1.55}.tiny{display:none}
+ .chapters{grid-template-columns:repeat(4,1fr);gap:4px;margin:7px 0 1px}.chapters button{font-size:13px}.chapters button span{font-size:10px;margin-right:4px}.actions button{font-size:13px;height:42px;gap:6px}footer{font-size:12px;margin-top:12px;padding:0}footer>span:first-child{display:none}
+}
+@media(max-width:360px){.chapters button span{display:none}.edition{font-size:9px}.actions svg{display:none}.lead p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.ring.on{animation:none;display:none}}
+</style>
+<main>
+<header><div class="mark"><svg viewBox="0 0 51 41" aria-hidden="true"><path d="M2 2Q27 3 30 13L50 7 38 18Q38 33 17 39Q30 26 23 22L2 27 17 18 1 14 21 15Z"/></svg><span>洄燕</span></div><span class="edition">RIVER RETURN <i>/</i> PLATE 01</span>
+ <button id="explain" aria-haspopup="dialog">操作说明 <b>?</b></button></header>
+<div class="work">
+ <div class="primary">
+  <div class="art">
+   <svg id="plate" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 680" width="1200" height="680" role="img" aria-labelledby="caption desc" tabindex="0">
+    <title id="caption">洄燕</title><desc id="desc">一千六百粒墨点自水面升起，凝成一只燕子，再落回江面。点击画面起风，空格播放，左右键逐帧。</desc>
+    <rect width="1200" height="680" fill="#f4ecd9"/>
+    <g id="paper"></g>
+    <g id="land">
+     <circle cx="991" cy="179" r="139" fill="#de5534"/>
+     <g id="haze"></g>
+     <g fill="#afaa90" opacity=".25">
+      <path d="M0 405Q69 387 123 390Q162 389 211 405L330 421Q193 413 0 425Z"/>
+      <path d="M745 444Q808 421 862 416L908 403 962 389 1010 395Q1068 383 1129 364L1200 354V441L1033 437Z"/>
+     </g>
+     <path d="M810 447Q910 438 1000 410Q1090 383 1200 393V447Z" fill="#808a7c" opacity=".29"/>
+     <g id="lines" fill="none"></g>
+    </g>
+    <g fill="#1e302f" id="label">
+     <text x="64" y="116" font-family="STSong,SimSun,Noto Serif CJK SC,serif" font-weight="600" font-size="73">洄</text>
+     <text x="64" y="196" font-family="STSong,SimSun,Noto Serif CJK SC,serif" font-weight="600" font-size="73">燕</text>
+     <rect x="151" y="62" width="28" height="57" rx="3" fill="#b44027"/>
+     <g fill="#fff3d9" font-size="18" text-anchor="middle" font-family="SimSun,serif"><text x="165" y="85">清</text><text x="165" y="107">明</text></g>
+     <text x="150" y="151" font-family="Georgia,serif" font-size="14" letter-spacing="2">RIVER</text>
+     <text x="150" y="173" font-family="Georgia,serif" font-size="14" letter-spacing="2">RETURN</text>
+    </g>
+    <g id="plume" aria-hidden="true"></g>
+    <g id="footer" fill="#2f3e3b">
+     <path d="M62 631H1138" stroke="#867f6d" opacity=".63"/>
+     <text x="62" y="658" font-size="15" font-family="Georgia,serif" letter-spacing="2.4">HIRUNDO RUSTICA</text>
+     <text id="seal" x="1138" y="658" font-size="14.5" font-family="monospace" letter-spacing="1.4" text-anchor="end"></text>
+    </g>
+   </svg>
+   <div class="ring" aria-hidden="true"></div>
+  </div>
+  <div class="transport">
+   <button id="play" aria-label="播放" title="播放或暂停"><svg viewBox="0 0 24 24"><path id="stateIcon" d="M6 3L21 12 6 21Z"/></svg></button>
+   <button id="prev" aria-label="前一帧"><svg viewBox="0 0 24 24"><path d="M4 5h2v14H4ZM19 5 8 12l11 7Z"/></svg></button>
+   <button id="next" aria-label="后一帧"><svg viewBox="0 0 24 24"><path d="M18 5h2v14h-2ZM5 5l11 7-11 7Z"/></svg></button>
+   <input type="range" id="bar" min="0" max="299" step="1" value="144" aria-label="逐帧定位">
+   <output id="clock" for="bar">05.76</output><span class="end"> / 12 s</span>
+  </div>
+ </div>
+ <aside>
+  <section class="lead"><div class="tiny"><span><i></i> SVG</span><span>1,600 粒墨</span></div>
+   <h1 id="phase">掠水</h1>
+   <p>轻点画面，拨开墨粒。<br>让风停下，它们会回到原处。</p></section>
+  <section class="strip">
+   <div class="row muted"><label for="bar">定格</label><span id="frame">144 / 299</span></div>
+   <div class="chapters">
+    <button data-t="8" id="c0"><span>01</span>江面</button><button data-t="74" id="c1"><span>02</span>起翅</button><button data-t="144" id="c2"><span>03</span>掠水</button><button data-t="227" id="c3"><span>04</span>归流</button>
+   </div>
+   <div class="row muted"><label for="seed">墨纹编号</label><button type="button" id="fresh">换一版 ↗</button></div>
+   <div class="seedrow"><input id="seed" type="text" maxlength="5" inputmode="numeric" autocomplete="off" value="327" aria-describedby="notice"><button type="button" id="apply">应用</button></div>
+  </section>
+  <section class="actions">
+   <button id="gust"><svg viewBox="0 0 24 24"><path d="M2 8h12a3 3 0 1 0-3-3M2 12h17a2.5 2.5 0 1 1-2.5 2.5M3 16h7a2.8 2.8 0 1 1-2.8 2.8"/></svg>试一阵风</button>
+   <button id="save"><svg viewBox="0 0 24 24"><path d="M12 2v13m-6-6 6 6 6-6M3 14v6h18v-6"/></svg>保存单帧 SVG</button>
+  </section>
+ </aside>
+</div>
+<footer><span>SVG 动画　/　25 FPS</span><span id="notice" role="status">定格预览，可点击播放</span><button id="reset">恢复初始画面</button></footer>
+</main>
+<dialog id="guide"><h2>一幅会呼吸的版画</h2><p>一圈 12 秒，共 300 帧。拖动进度条或选择四个定格，沿着水纹找到羽毛。点画面会在指尖附近产生涡流。暂停时也能起风，墨粒会自行复位。</p><p>在画面上按空格播放或暂停。左右键逐帧，Home 和 End 跳到首尾，按 W 在燕翼处起风。拖进度或跳帧会清除旧风场。</p><p>墨纹编号可填 1 到 999。相同编号和帧号可以复现无风画面。有风时保存会保留那一瞬的扰动。导出的 SVG 是可编辑静态矢量画，含画面与落款。</p><form method="dialog"><button autofocus>回到画面</button></form></dialog>
+<script id="recipe" type="application/json">{
+  "art": "洄燕 · River Return",
+  "edition": 1,
+  "box": [
+    1200,
+    680
+  ],
+  "cycle": 300,
+  "fps": 25,
+  "seed": 327,
+  "defaultTick": 144,
+  "windRadius": 160,
+  "windLife": 42,
+  "palettes": {
+    "ink": [
+      "#162531",
+      "#101b23",
+      "#102030",
+      "#203343",
+      "#1b2a35"
+    ],
+    "indigo": [
+      "#21394a",
+      "#20384b",
+      "#294658",
+      "#172b3d",
+      "#0f2336"
+    ],
+    "blue": [
+      "#345e70",
+      "#213f54",
+      "#173750",
+      "#1b2b36",
+      "#142d43",
+      "#477387"
+    ],
+    "gloss": [
+      "#9ab3b1",
+      "#759fa2",
+      "#5b898e"
+    ],
+    "ochre": [
+      "#c78d59",
+      "#c7a37f",
+      "#f2dab3",
+      "#edc594",
+      "#bc9265"
+    ],
+    "rust": [
+      "#b63922",
+      "#d74825",
+      "#bb311b",
+      "#973620",
+      "#cf5926"
+    ]
+  },
+  "ribbons": [
+    {
+      "name": "远翼1",
+      "L": [
+        706,
+        302,
+        618,
+        126,
+        493,
+        86,
+        331.4,
+        58
+      ],
+      "R": [
+        694,
+        317,
+        586,
+        144,
+        463,
+        103,
+        331.4,
+        58
+      ],
+      "rows": 3,
+      "cols": 20,
+      "pal": "ink",
+      "width": 1.04,
+      "rate": 1
+    },
+    {
+      "name": "远翼2",
+      "L": [
+        694,
+        317,
+        586,
+        144,
+        463,
+        103,
+        325.1,
+        88.6
+      ],
+      "R": [
+        677,
+        318,
+        571,
+        177,
+        439,
+        125,
+        325.1,
+        88.6
+      ],
+      "rows": 3,
+      "cols": 20,
+      "pal": "indigo",
+      "width": 1.04,
+      "rate": 1
+    },
+    {
+      "name": "远翼3",
+      "L": [
+        677,
+        318,
+        571,
+        177,
+        439,
+        125,
+        335.4,
+        121.49999999999999
+      ],
+      "R": [
+        661,
+        319,
+        546,
+        211,
+        442,
+        152,
+        335.4,
+        121.49999999999999
+      ],
+      "rows": 3,
+      "cols": 18,
+      "pal": "ink",
+      "width": 1.04,
+      "rate": 1
+    },
+    {
+      "name": "远翼4",
+      "L": [
+        661,
+        319,
+        546,
+        211,
+        442,
+        152,
+        359.4,
+        157.1
+      ],
+      "R": [
+        650,
+        331,
+        534,
+        247,
+        466,
+        183,
+        359.4,
+        157.1
+      ],
+      "rows": 3,
+      "cols": 17,
+      "pal": "indigo",
+      "width": 1.04,
+      "rate": 1
+    },
+    {
+      "name": "远翼5",
+      "L": [
+        650,
+        331,
+        534,
+        247,
+        466,
+        183,
+        400.4,
+        192.6
+      ],
+      "R": [
+        632,
+        328,
+        557,
+        260,
+        498,
+        222,
+        400.4,
+        192.6
+      ],
+      "rows": 2,
+      "cols": 16,
+      "pal": "ink",
+      "width": 1.04,
+      "rate": 1
+    },
+    {
+      "name": "远翼6",
+      "L": [
+        632,
+        328,
+        557,
+        260,
+        498,
+        222,
+        447.19999999999993,
+        224.6
+      ],
+      "R": [
+        624,
+        327,
+        537,
+        291,
+        528,
+        267,
+        447.19999999999993,
+        224.6
+      ],
+      "rows": 2,
+      "cols": 13,
+      "pal": "indigo",
+      "width": 1.04,
+      "rate": 1
+    },
+    {
+      "name": "远翼7",
+      "L": [
+        624,
+        327,
+        537,
+        291,
+        528,
+        267,
+        491.19999999999993,
+        257.79999999999995
+      ],
+      "R": [
+        610,
+        338,
+        562,
+        318,
+        550,
+        304,
+        491.19999999999993,
+        257.79999999999995
+      ],
+      "rows": 2,
+      "cols": 11,
+      "pal": "ink",
+      "width": 1.04,
+      "rate": 1
+    },
+    {
+      "name": "远翼8",
+      "L": [
+        610,
+        338,
+        562,
+        318,
+        550,
+        304,
+        528,
+        289.3
+      ],
+      "R": [
+        593,
+        346,
+        554,
+        338,
+        556,
+        315,
+        528,
+        289.3
+      ],
+      "rows": 2,
+      "cols": 9,
+      "pal": "indigo",
+      "width": 1.04,
+      "rate": 1
+    },
+    {
+      "name": "远翼肩",
+      "L": [
+        606,
+        332,
+        590,
+        246,
+        532,
+        153,
+        483,
+        108
+      ],
+      "R": [
+        743,
+        294,
+        709,
+        221,
+        574,
+        114,
+        483,
+        108
+      ],
+      "rows": 5,
+      "cols": 14,
+      "pal": "blue",
+      "width": 1.15,
+      "rate": 1
+    },
+    {
+      "name": "远翼前缘",
+      "L": [
+        736.54,
+        297.39,
+        704.83,
+        167.83,
+        528.83,
+        74.83,
+        335,
+        49
+      ],
+      "R": [
+        739.46,
+        292.61,
+        713.17,
+        154.17,
+        537.17,
+        61.17,
+        335,
+        49
+      ],
+      "rows": 2,
+      "cols": 26,
+      "pal": "ink",
+      "width": 1,
+      "rate": 1
+    },
+    {
+      "name": "上尾羽",
+      "L": [
+        608.77,
+        339.84,
+        455.35,
+        375.98,
+        340.35,
+        366.98,
+        204,
+        312
+      ],
+      "R": [
+        609.23,
+        332.16,
+        456.65,
+        354.02,
+        341.65,
+        345.02,
+        204,
+        312
+      ],
+      "rows": 2,
+      "cols": 26,
+      "pal": "ink",
+      "width": 1.4,
+      "rate": 1
+    },
+    {
+      "name": "上尾羽内",
+      "L": [
+        587.03,
+        354.55,
+        513.09,
+        366,
+        394.09,
+        378,
+        309,
+        352
+      ],
+      "R": [
+        586.97,
+        345.45,
+        512.91,
+        340,
+        393.91,
+        352,
+        309,
+        352
+      ],
+      "rows": 2,
+      "cols": 17,
+      "pal": "indigo",
+      "width": 1,
+      "rate": 1
+    },
+    {
+      "name": "下尾羽",
+      "L": [
+        593.75,
+        368.82,
+        481.01,
+        442.91,
+        385.01,
+        510.91,
+        263,
+        516
+      ],
+      "R": [
+        590.25,
+        361.18,
+        470.99,
+        421.09,
+        374.99,
+        489.09,
+        263,
+        516
+      ],
+      "rows": 2,
+      "cols": 27,
+      "pal": "ink",
+      "width": 1.32,
+      "rate": 1
+    },
+    {
+      "name": "下尾羽内",
+      "L": [
+        602.76,
+        369.81,
+        497.04,
+        431.89,
+        409.04,
+        465.89,
+        348,
+        483
+      ],
+      "R": [
+        599.24,
+        362.19,
+        486.96,
+        410.11,
+        398.96,
+        444.11,
+        348,
+        483
+      ],
+      "rows": 2,
+      "cols": 17,
+      "pal": "indigo",
+      "width": 1,
+      "rate": 1
+    },
+    {
+      "name": "尾覆羽",
+      "L": [
+        650,
+        311,
+        584,
+        333,
+        504,
+        361,
+        399,
+        358
+      ],
+      "R": [
+        623,
+        388,
+        531,
+        402,
+        467,
+        413,
+        399,
+        358
+      ],
+      "rows": 6,
+      "cols": 13,
+      "pal": "blue",
+      "width": 1.24,
+      "rate": 1
+    },
+    {
+      "name": "背部",
+      "L": [
+        512,
+        362,
+        622,
+        296,
+        724,
+        267,
+        852,
+        266
+      ],
+      "R": [
+        512,
+        362,
+        603,
+        409,
+        788,
+        351,
+        852,
+        266
+      ],
+      "rows": 8,
+      "cols": 18,
+      "pal": "ink",
+      "width": 1.15,
+      "rate": 1
+    },
+    {
+      "name": "侧腹",
+      "L": [
+        592,
+        374,
+        680,
+        356,
+        780,
+        307,
+        872,
+        305
+      ],
+      "R": [
+        592,
+        374,
+        650,
+        419,
+        788,
+        396,
+        872,
+        305
+      ],
+      "rows": 5,
+      "cols": 16,
+      "pal": "ochre",
+      "width": 1.07,
+      "rate": 1
+    },
+    {
+      "name": "背羽",
+      "L": [
+        594.48,
+        329.89,
+        661.65,
+        263.53,
+        769.65,
+        243.53,
+        857,
+        271
+      ],
+      "R": [
+        597.52,
+        342.11,
+        670.35,
+        298.47,
+        778.35,
+        278.47,
+        857,
+        271
+      ],
+      "rows": 3,
+      "cols": 19,
+      "pal": "blue",
+      "width": 1,
+      "rate": 1
+    },
+    {
+      "name": "颈圈",
+      "L": [
+        760,
+        284,
+        806,
+        263,
+        842,
+        273,
+        864,
+        317
+      ],
+      "R": [
+        760,
+        284,
+        769,
+        324,
+        792,
+        364,
+        864,
+        317
+      ],
+      "rows": 4,
+      "cols": 9,
+      "pal": "ink",
+      "width": 1.3,
+      "rate": 1
+    },
+    {
+      "name": "头冠",
+      "L": [
+        779,
+        284,
+        835,
+        224,
+        884,
+        220,
+        916,
+        270
+      ],
+      "R": [
+        779,
+        284,
+        835,
+        323,
+        885,
+        303,
+        916,
+        270
+      ],
+      "rows": 7,
+      "cols": 10,
+      "pal": "ink",
+      "width": 1.45,
+      "rate": 1
+    },
+    {
+      "name": "喉部",
+      "L": [
+        815,
+        314,
+        850,
+        311,
+        895,
+        288,
+        917,
+        272
+      ],
+      "R": [
+        815,
+        314,
+        844,
+        357,
+        892,
+        308,
+        917,
+        272
+      ],
+      "rows": 4,
+      "cols": 9,
+      "pal": "rust",
+      "width": 1.33,
+      "rate": 1
+    },
+    {
+      "name": "额斑",
+      "L": [
+        884,
+        245.15,
+        904.85,
+        243.72,
+        914.85,
+        248.72,
+        920,
+        267
+      ],
+      "R": [
+        882,
+        248.85,
+        899.15,
+        254.28,
+        909.15,
+        259.28,
+        920,
+        267
+      ],
+      "rows": 2,
+      "cols": 5,
+      "pal": "rust",
+      "width": 1,
+      "rate": 1
+    },
+    {
+      "name": "喙",
+      "L": [
+        901,
+        265,
+        928,
+        261,
+        952,
+        257,
+        971,
+        252
+      ],
+      "R": [
+        901,
+        284,
+        928,
+        274,
+        952,
+        262,
+        971,
+        252
+      ],
+      "rows": 3,
+      "cols": 5,
+      "pal": "ink",
+      "width": 1.35,
+      "rate": 1
+    },
+    {
+      "name": "近翼1",
+      "L": [
+        792,
+        320,
+        827,
+        419,
+        747,
+        543,
+        569.75,
+        592.55
+      ],
+      "R": [
+        778,
+        319,
+        809,
+        441,
+        727,
+        528,
+        569.75,
+        592.55
+      ],
+      "rows": 3,
+      "cols": 18,
+      "pal": "ink",
+      "width": 1.12,
+      "rate": 1
+    },
+    {
+      "name": "近翼2",
+      "L": [
+        778,
+        319,
+        809,
+        441,
+        727,
+        528,
+        556.15,
+        564.85
+      ],
+      "R": [
+        763,
+        326,
+        771,
+        443,
+        697,
+        511,
+        556.15,
+        564.85
+      ],
+      "rows": 3,
+      "cols": 18,
+      "pal": "indigo",
+      "width": 1.12,
+      "rate": 1
+    },
+    {
+      "name": "近翼3",
+      "L": [
+        763,
+        326,
+        771,
+        443,
+        697,
+        511,
+        548.3,
+        534.1
+      ],
+      "R": [
+        740,
+        326,
+        750,
+        439,
+        674,
+        506,
+        548.3,
+        534.1
+      ],
+      "rows": 3,
+      "cols": 17,
+      "pal": "ink",
+      "width": 1.12,
+      "rate": 1
+    },
+    {
+      "name": "近翼4",
+      "L": [
+        740,
+        326,
+        750,
+        439,
+        674,
+        506,
+        547,
+        501.5
+      ],
+      "R": [
+        716,
+        331,
+        707,
+        422,
+        637,
+        466,
+        547,
+        501.5
+      ],
+      "rows": 3,
+      "cols": 15,
+      "pal": "indigo",
+      "width": 1.12,
+      "rate": 1
+    },
+    {
+      "name": "近翼5",
+      "L": [
+        716,
+        331,
+        707,
+        422,
+        637,
+        466,
+        552.6,
+        471.15
+      ],
+      "R": [
+        697,
+        332,
+        676,
+        417,
+        624,
+        435,
+        552.6,
+        471.15
+      ],
+      "rows": 3,
+      "cols": 13,
+      "pal": "ink",
+      "width": 1.12,
+      "rate": 1
+    },
+    {
+      "name": "近翼6",
+      "L": [
+        697,
+        332,
+        676,
+        417,
+        624,
+        435,
+        567.55,
+        441.90000000000003
+      ],
+      "R": [
+        685,
+        335,
+        667,
+        405,
+        609,
+        419,
+        567.55,
+        441.90000000000003
+      ],
+      "rows": 3,
+      "cols": 11,
+      "pal": "indigo",
+      "width": 1.12,
+      "rate": 1
+    },
+    {
+      "name": "近翼7",
+      "L": [
+        685,
+        335,
+        667,
+        405,
+        609,
+        419,
+        579.5,
+        416.6
+      ],
+      "R": [
+        657,
+        344,
+        650,
+        390,
+        614,
+        388,
+        579.5,
+        416.6
+      ],
+      "rows": 3,
+      "cols": 9,
+      "pal": "ink",
+      "width": 1.12,
+      "rate": 1
+    },
+    {
+      "name": "近翼肩",
+      "L": [
+        807,
+        329,
+        819,
+        389,
+        744,
+        496,
+        686,
+        509
+      ],
+      "R": [
+        662,
+        310,
+        665,
+        370,
+        685,
+        446,
+        686,
+        509
+      ],
+      "rows": 7,
+      "cols": 12,
+      "pal": "blue",
+      "width": 1.15,
+      "rate": 1
+    },
+    {
+      "name": "近翼前缘",
+      "L": [
+        785.03,
+        296.37,
+        889.8,
+        363.93,
+        740.8,
+        553.93,
+        575,
+        602
+      ],
+      "R": [
+        780.97,
+        293.63,
+        878.2,
+        356.07,
+        729.2,
+        546.07,
+        575,
+        602
+      ],
+      "rows": 2,
+      "cols": 21,
+      "pal": "ink",
+      "width": 1.1,
+      "rate": 1
+    },
+    {
+      "name": "近翼亮羽",
+      "L": [
+        805.29,
+        344.54,
+        815.69,
+        368.54,
+        787.69,
+        440.54,
+        759,
+        452
+      ],
+      "R": [
+        802.71,
+        343.46,
+        808.31,
+        365.46,
+        780.31,
+        437.46,
+        759,
+        452
+      ],
+      "rows": 1,
+      "cols": 10,
+      "pal": "gloss",
+      "width": 0.86,
+      "rate": 1
+    }
+  ]
+}
+</script>
+<script>'use strict';
+const Movement=(()=>{
+ const pi=Math.PI, tau=pi*2, clamp=(t,a=0,b=1)=>Math.min(b,Math.max(a,t));
+ const ease=t=>t*t*(3-2*t);
+ function rng(x){return ()=>{x=(Math.imul(1664525,x)+1013904223)>>>0;return x/4294967296}}
+ function cubic(r,t){
+  const q=1-t;
+  return [0,1].map(i=>q*q*q*r[i]+3*t*q*q*r[i+2]+3*t*t*q*r[i+4]+t*t*t*r[i+6]);
+ }
+ function pos(r,t,v){
+  const l=cubic(r.L,t),h=cubic(r.R,t);
+  return [l[0]+(h[0]-l[0])*v,l[1]+(h[1]-l[1])*v];
+ }
+ function make(spec,seed){
+  const rand=rng(seed), ink=[];
+  function add(x,y,theta,w,h,tone,opacity){
+   let id=ink.length;
+   let channel=id%7;
+   ink.push({id,x,y,theta,w,h,tone,opacity,channel,
+    rx:52+rand()*1090,ry:438+channel*26+(rand()-.5)*13,
+    phi:rand()*tau,s:rand(),delay:rand()*27,leave:rand()*24});
+  }
+  for(let r of spec.ribbons){
+   let pal=spec.palettes[r.pal];
+   for(let i=0;i<r.rows;i++)for(let j=0;j<r.cols;j++){
+    const t=(j+.18+.64*rand())/r.cols,v=(i+.14+.72*rand())/r.rows;
+    let [x,y]=pos(r,t,v), [x0,y0]=pos(r,Math.max(0,t-.5/r.cols),v), [x1,y1]=pos(r,Math.min(1,t+.5/r.cols),v);
+    let theta=Math.atan2(y1-y0,x1-x0),l=cubic(r.L,t),h=cubic(r.R,t);
+    let width=Math.abs((l[0]-h[0])*Math.sin(theta)-(l[1]-h[1])*Math.cos(theta))/r.rows;
+    let a=clamp(Math.hypot(x1-x0,y1-y0)*(1.02+.52*rand()),2.2,31);
+    let b=clamp((width+.5)*(.74+.77*rand())*r.width,1.5,13.8);
+    add(x,y,theta+(rand()-.5)*.23,a,b,pal[Math.floor(rand()*pal.length)],.76+.24*rand());
+   }
+  }
+  for(let i=0;i<14;i++){
+   const q=i*tau/14;
+   add(872+6.5*Math.cos(q),264+6.5*Math.sin(q),q+pi/2,4.7,2.5,'#eed39b',1);
+  }
+  add(872,264,0,12.5,13,'#0c1720',1);
+  add(874,262,0,4.2,4.5,'#fffee8',1);
+  return ink;
+ }
+ // Frame coordinates depend only on the drawing, the tick and at most one finite gust.
+ function pose(g,t,wave,spec){
+  const z=tau*t/spec.cycle;
+  const pull=ease(clamp((t-24-g.delay)/63))*(1-ease(clamp((t-185-g.leave)/66)));
+  const u=1-pull,swell=4*Math.sin(z*2+g.phi);
+  const dx=10*Math.cos(z+g.phi),dy=7*Math.sin(z+g.rx/97+g.channel*.6)+swell;
+  const x0=g.rx+dx,y0=g.ry+dy;
+  let fly=Math.sin(z*2),flutter=(g.x-715)/600;
+  const x1=g.x+18*Math.sin(z-pi*.96);
+  const y1=g.y+8*fly+13*flutter*Math.cos(z*3)+.028*(g.y-310)*fly;
+  const bend=Math.sin(pull*pi);
+  let x=x0*u+x1*pull+bend*((g.s-.5)*135+38*Math.sin(g.phi+z));
+  let y=y0*u+y1*pull-bend*(48+g.s*110);
+  const rot=g.theta>pi/2?g.theta-pi:g.theta< -pi/2?g.theta+pi:g.theta;
+  let angle=.10*Math.sin(z*2+g.rx/109+g.channel)*u+rot*pull+bend*Math.sin(g.phi+z)*1.5;
+  if(wave && wave.age<spec.windLife){
+   const a=x-wave.x,b=y-wave.y,d=Math.hypot(a,b);
+   if(d<spec.windRadius){
+    const phase=wave.age/spec.windLife;
+    const swirl=(1-phase)**2*(1-d/spec.windRadius)**2;
+    const ang=swirl*3.3,k=1+swirl*.9,co=Math.cos(ang)*k,si=Math.sin(ang)*k;
+    x=wave.x+a*co-b*si;y=wave.y+a*si+b*co;angle+=ang;
+   }
+  }
+  const w=(4+12*g.s)*u+pull*g.w,h=(1+g.s*2)*u+g.h*pull;
+  let co=Math.cos(angle),si=Math.sin(angle);
+  // Keep the moving strokes clear of the printed title and the lower caption.
+  const margin=24+236*(1-ease(clamp((y-238)/140)));
+  if(x<margin+36)x=margin+36*Math.exp((x-margin-36)/36);
+  return [w*co,w*si,-h*si,h*co,clamp(x,24,1176),clamp(y,24,608)];
+ }
+ return {make,pose,rng};
+})();
+
+const $=k=>document.getElementById(k), NS='http://www.w3.org/2000/svg';
+const spec=JSON.parse($('recipe').textContent), plate=$('plate');
+function el(kind,props,parent){
+ let o=document.createElementNS(NS,kind);
+ for(let k in props)o.setAttribute(k,props[k]);
+ parent.appendChild(o);return o;
+}
+function fixed(v){return +v.toFixed(3)}
+function paper(){
+ const rand=Movement.rng(57319);
+ function dust(id,n,x,y,w,h,color,strength){
+  let d='';
+  for(let i=0;i<n;i++){
+   let a=x+rand()*w,b=y+rand()*h;
+   if(id==='haze'&&Math.hypot(a-991,b-179)>135)continue;
+   d+='M'+fixed(a)+' '+fixed(b)+'l'+fixed(rand()*3.1+.6)+' '+fixed(rand()*1.7-.85);
+  }
+  el('path',{fill:'none',stroke:color,'stroke-width':1.2,opacity:strength,d},$(id));
+ }
+ dust('paper',3300,0,0,1200,680,'#825b3e',.10);
+ dust('haze',1250,855,43,272,272,'#fff8d9',.22);
+ let d='';
+ for(let i=0;i<104;i++){
+  let a=rand()*1190-36,b=425+rand()*190,k=rand()*125+8;
+  d+='M'+fixed(a)+' '+fixed(b)+'q'+fixed(k/2)+' '+fixed(rand()*7-3.5)+' '+fixed(k)+' '+fixed(rand()*2.4-1.2);
+ }
+ el('path',{stroke:'#435d5e','stroke-width':1.2,'stroke-opacity':.23,d},$('lines'));
+}
+let seed=spec.seed,tick=spec.defaultTick,list=[],parts=[],playing=false,wave=null;
+let last=0,carry=0,af=0;
+const chapters=['江面','起翅','掠水','归流'];
+function notice(s){$('notice').textContent=s}
+function refill(){
+ parts=Movement.make(spec,seed);
+ $('plume').replaceChildren();
+ list=parts.map(g=>el('path',{'data-grain':g.id,opacity:fixed(g.opacity),fill:g.tone,
+  d:g.id>=1584?'M-.5 0A.5 .5 0 1 1 .5 0A.5 .5 0 1 1-.5 0Z':'M-.55 0Q-.18-.74 .3-.32L.57-.042Q.02.71-.33.32Z'},$('plume')));
+}
+function draw(){
+ const cat=tick<24||tick>=275?0:tick<114?1:tick<185?2:3;
+ $('phase').textContent=chapters[cat];
+ $('frame').textContent=('00'+tick).slice(-3)+' / 299';
+ for(let j=0;j<4;j++)$('c'+j).setAttribute('aria-pressed',cat===j);
+ $('bar').value=tick;$('bar').style.setProperty('--pc',tick/299*100+'%');
+ $('clock').textContent=(tick/spec.fps).toFixed(2).padStart(5,'0');
+ $('seal').textContent='Nº '+String(seed).padStart(3,'0')+'   /   '+('00'+tick).slice(-3)+' F';
+ for(let k=0;k<list.length;k++){
+  let m=Movement.pose(parts[k],tick,wave,spec);
+  list[k].setAttribute('transform','matrix('+m.map(fixed).join(' ')+')');
+ }
+}
+function ask(){if(!af&&!document.hidden&&(playing||wave))af=requestAnimationFrame(pump)}
+function pump(now){
+ af=0;
+ if(!last)last=now;
+ carry+=Math.max(0,now-last)*spec.fps/1000;
+ last=now;
+ let n=Math.floor(carry);carry-=n;
+ if(n){
+  if(playing)tick=(tick+n)%spec.cycle;
+  if(wave){
+   wave.age+=n;
+   if(wave.age>=spec.windLife){wave=null;document.querySelector('.ring').classList.remove('on');notice(playing?'风停了，继续播放':'风停了，已复位')}
+  }
+  draw();
+ }
+ ask();
+}
+function setPlay(value){
+ playing=value;
+ $('stateIcon').setAttribute('d',playing?'M5 4H10V20H5ZM14 4H19V20H14Z':'M6 3L21 12 6 21Z');
+ $('play').setAttribute('aria-label',playing?'暂停':'播放');
+ if(!wave){last=0;carry=0}
+ ask();
+}
+function toggle(){setPlay(!playing);notice(playing?'循环播放中':'暂停在第 '+tick+' 帧')}
+function seek(n){
+ tick=(n+spec.cycle)%spec.cycle;wave=null;setPlay(false);
+ document.querySelector('.ring').classList.remove('on');
+ if(af)cancelAnimationFrame(af);af=0;
+ draw();notice('定格在第 '+tick+' 帧');
+}
+function wind(x,y){
+ if(!playing){last=0;carry=0}
+ wave={x,y,age:0};draw();ask();
+ let ring=document.querySelector('.ring');ring.classList.remove('on');
+ ring.style.left=x/12+'%';ring.style.top=y/6.8+'%';void ring.offsetWidth;ring.classList.add('on');
+ notice('风起，1.68 秒后恢复');
+}
+function autoWind(){const m=Movement.pose(parts[1220],tick,null,spec);wind(m[4],m[5])}
+function update(v){
+ if(!/^[1-9]\d{0,2}$/.test(v)){
+  $('seed').setAttribute('aria-invalid','true');notice('请输入 1 到 999 的整数');return;
+ }
+ seed=Number(v);$('seed').value=v;$('seed').removeAttribute('aria-invalid');
+ refill();seek(tick);notice('已应用墨纹 '+seed);
+}
+function save(){
+ const copy=plate.cloneNode(true);
+ copy.removeAttribute('tabindex');copy.removeAttribute('id');
+ copy.querySelector('desc').textContent='静态矢量版画，墨纹 '+seed+'，第 '+tick+' 帧。';
+ copy.setAttribute('data-seed',seed);copy.setAttribute('data-tick',tick);
+ const data=new XMLSerializer().serializeToString(copy);
+ const url=URL.createObjectURL(new Blob([data],{type:'image/svg+xml;charset=utf-8'}));
+ const a=document.createElement('a');a.download='river-'+seed+'-'+tick+'.svg';a.href=url;
+ document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),2500);
+ notice('已生成第 '+tick+' 帧的 SVG');
+}
+$('play').onclick=toggle;
+$('prev').onclick=()=>seek(tick-1);$('next').onclick=()=>seek(tick+1);
+$('bar').oninput=e=>seek(+e.target.value);
+document.querySelectorAll('[data-t]').forEach(a=>a.onclick=()=>seek(+a.dataset.t));
+$('gust').onclick=autoWind;$('apply').onclick=()=>update($('seed').value.trim());
+$('fresh').onclick=()=>update(String((seed+136)%999+1));
+$('seed').onkeydown=e=>{if(e.key==='Enter')$('apply').click()};
+$('reset').onclick=()=>{tick=spec.defaultTick;update(String(spec.seed));notice('已恢复初始画面')};
+$('save').onclick=save;
+$('explain').onclick=()=>{seek(tick);$('guide').showModal()};
+plate.addEventListener('pointerdown',e=>{
+ if(e.isPrimary&&e.button===0){
+  const a=new DOMPoint(e.clientX,e.clientY).matrixTransform(plate.getScreenCTM().inverse());
+  wind(a.x,a.y);
+ }
+});
+plate.addEventListener('keydown',e=>{
+ if(e.metaKey||e.ctrlKey||e.altKey)return;
+ const fn={' ':toggle,ArrowLeft:()=>seek(tick-1),ArrowRight:()=>seek(tick+1),Home:()=>seek(0),End:()=>seek(299),w:autoWind,W:autoWind}[e.key];
+ if(fn){e.preventDefault();fn()}
+});
+document.addEventListener('visibilitychange',()=>{
+ last=0;carry=0;
+ if(document.hidden){if(af)cancelAnimationFrame(af);af=0}else ask()
+});
+paper();refill();draw();
+</script>
+</html>
