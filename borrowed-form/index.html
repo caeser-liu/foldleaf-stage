@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><title>借形馆 · 一体两面</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="arches.svg" type="image/svg+xml"><link rel="stylesheet" href="hall.css"></head>
+<body class="lobby">
+<noscript>请开启 JavaScript。Please enable JavaScript.</noscript>
+<header>
+ <div class="brand"><img src="arches.svg" alt=""><h1>借形馆</h1><span>BORROWED<br>FORM</span></div>
+ <div class="intro"><span data-zh="常设展" data-en="Collection"></span><i></i><b data-zh="一体两面" data-en="Two profiles"></b></div>
+ <nav>
+  <button id="ticket"><svg viewBox="0 0 24 24"><path d="M2 5h20v5a2 2 0 0 0 0 4v5H2v-5a2 2 0 0 0 0-4Z"/><path d="M15 5v3m0 3v2m0 3v3"/></svg><span data-zh="观展票" data-en="My ticket"></span><b id="stamps">0 / 6</b></button>
+  <button id="lang">EN</button><button id="help" aria-label="帮助 / Help">?</button>
+ </nav>
+</header>
+<main>
+ <div id="stage">
+   <canvas id="view" tabindex="0" aria-label="三维展厅 / 3D gallery"></canvas>
+   <canvas id="paper" tabindex="0" aria-label="二维图版 / 2D plates" hidden></canvas>
+   <div id="mapPane" class="roomOnly">
+    <button id="mapButton" aria-expanded="true"><span data-zh="导览图" data-en="Map"></span><strong>−</strong></button>
+    <svg id="plan" viewBox="-9.5 -6.28 19 15.9" role="img" aria-label="平面图 / Plan"></svg>
+   </div>
+   <button id="sun" class="roomOnly frame"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4M4 4l3 3m10 10 3 3M4 20l3-3M17 7l3-3"/></svg><span></span></button>
+   <div id="pins" class="roomOnly"></div>
+   <div id="arrows" class="roomOnly">
+    <button id="goL" data-dir="a" aria-label="向左 / Left">←</button>
+    <button id="goW" data-dir="w" aria-label="向前 / Forward">↑</button>
+    <button id="goS" data-dir="s" aria-label="向后 / Back">↓</button>
+    <button id="goR" data-dir="d" aria-label="向右 / Right">→</button>
+   </div>
+   <button id="home" class="roomOnly frame" data-zh="回到入口" data-en="Entrance"></button>
+   <span id="systemNote" hidden></span>
+   <button id="back" class="soloOnly frame">← &nbsp;<span data-zh="回到展厅" data-en="Gallery"></span></button>
+   <button id="ink" class="soloOnly frame" aria-pressed="false"></button>
+   <div id="modes" class="soloOnly"><button id="zoomOut" aria-label="缩小 / Zoom out">−</button><button id="fit" data-zh="复位" data-en="Fit"></button><button id="zoomIn" aria-label="放大 / Zoom in">+</button></div>
+   <div id="dial" class="soloOnly">
+    <label for="angle" data-zh="方位" data-en="View"></label><input type="range" id="angle" min="-180" max="180" step="1" value="0"><output id="degrees" for="angle"></output>
+    <button id="spin" data-zh="转动" data-en="Spin" aria-pressed="false"></button>
+   </div>
+ </div>
+ <aside class="soloOnly">
+    <div class="asideHead"><span id="object"></span><div class="pair"><button id="prev" aria-label="上一件 / Previous">←</button><button id="next" aria-label="下一件 / Next">→</button></div></div>
+    <h2 id="title"></h2><p id="story"></p>
+    <div class="faces"><button id="faceA"></button><button id="faceB"></button></div>
+    <div class="angleButtons"><button id="diag" data-zh="看 45° 夹角" data-en="View at 45°"></button><button id="cut" aria-pressed="false"></button></div>
+    <div id="technical" hidden>
+     <div class="line"><label for="layer" data-zh="层号" data-en="Plate"></label><input id="layer" type="range" min="1" max="96" value="48"><output for="layer" id="depth"></output></div>
+     <svg id="section" viewBox="-5 -5 110 110" role="img" aria-label="分层俯视 / Cut plan"></svg>
+     <p id="measure"></p>
+    </div>
+    <div class="info"><span id="metal"></span><span data-zh="96 层 · 高 2.4 米" data-en="96 layers · 2.4 m high"></span></div>
+    <div id="readout" aria-live="polite"></div>
+ </aside>
+</main>
+<footer class="roomOnly">
+ <div class="hint"><strong data-zh="三件雕塑，六个轮廓" data-en="Three works, six profiles"></strong>
+ <span data-zh="拖动环视，WASD 行走。选择作品，转到正面和右侧收集印记。" data-en="Drag to look, WASD to walk. Collect a stamp at each front and right view."></span></div>
+ <div id="shelf"></div>
+</footer>
+<dialog id="modal"><div class="dialogBar"><strong id="modalTitle"></strong><button id="cancel" aria-label="关闭 / Close">×</button></div>
+ <div id="page"></div><button id="download" data-zh="下载观展票 · SVG" data-en="Save ticket · SVG"></button></dialog>
+<script src="ranges.js"></script><script src="space.js"></script><script src="meshes.js"></script>
+<script src="surface.js"></script><script src="renderer.js"></script><script src="guide.js"></script>
+</body></html>
