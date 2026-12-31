@@ -1,0 +1,152 @@
+<!doctype html><html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark"><title>绒夜 · Velvet Shift | Foldleaf Motion</title>
+<meta name="description" content="在织布机的第四拍穿过警铃。三座厂房，七枚丝茧，一场逐步可回看的潜入。A playable stealth game in Godot.">
+<meta property="og:image" content="cover.jpg">
+<link rel="icon" href="data:,">
+<style>
+:root{color-scheme:dark;--night:#071718;--sage:#bddbd0;--ivory:#fff5d9;--gold:#e9b55e;--edge:#345047;--green:#79e8c0}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 80% 14%,#11352f 1%,#071718 54%);color:var(--ivory);font:16px/1.65 "PingFang SC","Microsoft YaHei",system-ui,sans-serif;min-height:100vh;letter-spacing:.01em}
+body,button,a{touch-action:manipulation}
+main{max-width:1536px;width:91%;margin:auto}
+header,footer,.row,.row-inline,nav{display:flex;align-items:center;justify-content:space-between;gap:18px}
+header{padding:22px 0 24px;border-bottom:1px solid var(--edge)}
+footer{margin:30px 0 0;padding:22px 0 46px;border-top:1px solid var(--edge);font-size:13px;color:var(--sage);flex-wrap:wrap}
+nav,.row-inline{justify-content:flex-start;flex-wrap:wrap}
+button{font:inherit;font-weight:620;background:none;color:inherit;cursor:pointer;line-height:1.3;padding:12px 16px;border:1px solid #668078;border-radius:5px;transition:color .14s,border .14s,background .14s}
+button:hover{border-color:var(--green);color:var(--green)}
+button:disabled{opacity:.64;cursor:default}
+button:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:4px}
+a{color:var(--sage);text-underline-offset:4px}
+#brand{display:flex;gap:12px;align-items:center;color:var(--ivory);font:700 13px/1.3 system-ui;letter-spacing:.16em;text-transform:uppercase}
+#brand svg{width:40px}
+#lang{font-size:14px;padding:8px 15px}
+.hero{display:grid;grid-template-columns:minmax(367px,.8fr) minmax(494px,1.47fr);align-items:center;gap:4.4%;padding:calc(3.4vw + 21px) 0 calc(3.3vw + 23px)}
+.kicker{color:var(--gold);font:600 13px/1.55 ui-monospace,Consolas,monospace;letter-spacing:.19em}
+h1{font-family:"Songti SC",STSong,"Noto Serif CJK SC",Georgia,serif;font-size:clamp(72px,6.3vw,104px);line-height:1.06;margin:17px 0 0;letter-spacing:.09em}
+.en{font:italic 400 clamp(27px,2.6vw,42px)/1.35 Georgia,serif;color:var(--gold);letter-spacing:-.03em}
+html[lang=en] h1{font-size:clamp(60px,5.3vw,80px);letter-spacing:-.05em}
+html[lang=en] .en{display:none}
+.lead{max-width:24em;font-size:clamp(16px,1.3vw,20px);line-height:1.85;margin:23px 0 27px;color:#daebde}
+#play{background:var(--green);border-color:var(--green);color:#061815;padding:15px 24px}
+#play:hover{background:var(--ivory);border-color:var(--ivory)}
+#film{padding:15px 19px}
+.detail{margin:15px 0 0;font:13px/1.6 system-ui,sans-serif;color:#98b7ad}
+.shot{padding:0;margin:0;position:relative}
+.shot img{width:100%;display:block;box-shadow:0 28px 60px #02100d60;border-radius:9px;border:1px solid #567363}
+.shot figcaption{display:flex;justify-content:space-between;gap:9px;flex-wrap:wrap;margin-top:11px;font-size:13px;color:#a0c3b7}
+.shot strong{color:var(--ivory);letter-spacing:.1em}
+.guidehead{border-top:1px solid var(--edge);padding:30px 0 6px}
+h2{font-size:23px;margin:0 0 10px}
+.guidehead p{color:var(--green);margin:0;font-size:14px}
+.guidegrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4%}
+.guidegrid article{max-width:32em;margin:0 0 10px}
+.guidegrid h3{color:var(--ivory);font-size:18px;margin:0 0 8px}
+.guidegrid b{color:var(--gold);font:normal italic 22px Georgia;margin-right:10px}
+.guidegrid p{color:var(--sage);margin:0;font-size:15px}
+details{margin-top:22px;border-top:1px solid var(--edge);padding:15px 0 0}
+summary{cursor:pointer;color:var(--ivory);font-size:16px;font-weight:650}
+details div{display:grid;grid-template-columns:1fr 1fr;gap:3px 36px;line-height:1.8;color:var(--sage)}
+details p{margin:12px 0 4px;font-size:15px}
+#overlay{position:fixed;inset:0;background:#030d0e;z-index:14;display:flex;flex-direction:column;align-items:center;justify-content:center}
+#overlay[hidden],[hidden]{display:none!important}
+#board,#movie{aspect-ratio:16/9;width:min(100vw,177.77778dvh);height:auto;max-height:100dvh;object-fit:contain;border:0;outline:none;background:#051111;touch-action:none}
+#board{display:block;padding:0}
+#floating{position:fixed;top:max(10px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));display:flex;gap:10px;z-index:24}
+#floating button{background:#071718e3;padding:8px 13px;border-color:#668078;color:white;font-size:14px}
+#status{position:absolute;inset:0;background:#071718;display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--sage);gap:14px;padding:20px}
+#status strong{font:600 15px ui-monospace,monospace;letter-spacing:.09em;color:var(--gold)}
+#status p{margin:0;max-width:36em;text-align:center}
+progress{width:min(330px,90vw);height:10px;accent-color:var(--green)}
+#rotate{display:none;margin:14px 5%;font-size:15px;color:var(--sage);text-align:center}
+body.showing{overflow:hidden}
+body.playing #board{width:min(100vw,calc(177.77778dvh - 64px));max-height:calc(100dvh - 36px)}body.playing #floating{position:static;opacity:1;padding:4px 12px;align-self:flex-end}
+body.playing #floating:hover,body.playing #floating:focus-within{opacity:1}
+body.playing #floating button{font-size:12px;padding:4px 8px}
+@media(max-width:1030px){main{max-width:834px}.hero{display:flex;flex-direction:column-reverse;align-items:stretch;padding:28px 0 32px;gap:24px}.hero .kicker{display:none}h1,.en{display:inline}.en{margin-left:14px}h1{font-size:54px}.lead{margin:14px 0 16px;max-width:36em}.guidegrid{gap:23px}details div{grid-template-columns:1fr}}
+@media(max-width:730px){.guidegrid{grid-template-columns:1fr;gap:14px}.guidehead{align-items:start;flex-direction:column;gap:0;margin-bottom:16px}header{padding:15px 0}#brand{font-size:11px;letter-spacing:.13em;gap:8px}#brand svg{width:32px}.hero{padding:20px 0 28px;gap:14px}.shot figcaption{margin:8px 0 0}.shot figcaption span+span{display:none}.en{font-size:26px}h1,html[lang=en] h1{font-size:43px}nav{gap:10px}#play,#film{padding:14px}footer{padding-bottom:24px}}
+@media(orientation:portrait){.playing #rotate{display:block}body.playing #floating{opacity:1;bottom:14px;right:12px}body.playing #floating button{font-size:14px;padding:9px 13px}}
+</style></head><body>
+<main>
+<header><div id="brand"><svg viewBox="0 0 64 44" role="img" aria-label="Foldleaf"><path fill="#f4c469" d="M30 17 1 2Q0 28 26 26L15 37Q29 43 32 27Q35 43 49 37L38 26Q64 28 63 2L34 17 32 12Z"/><path fill="#0d2624" d="m8 11 17 10Q10 23 8 11m48 0L39 21Q54 23 56 11"/><path fill="none" stroke="#79e8c0" stroke-width="2" d="m31 13-8-11m10 11 8-11"/></svg> Foldleaf Motion</div>
+<button id="lang" type="button">English</button></header>
+<div class="hero">
+<section><span class="kicker">GODOT 4.5.1　 /　 STEALTH</span><h1 data-t="game">绒夜</h1>
+<div class="en" lang="en">Velvet Shift</div><p class="lead" data-t="lead"></p>
+<nav><button id="play" data-t="play"></button><button id="film" data-t="film"></button></nav>
+<p class="detail" data-t="detail"></p></section>
+<figure class="shot"><img alt="Velvet Shift • Vault" width="1280" height="720" style="height:auto" src="./cover.jpg">
+<figcaption><span data-t="scene"></span><span>GODOT　/　1280 × 720</span></figcaption></figure></div>
+<section>
+<div class="row guidehead"><h2 data-t="manual"></h2><p data-t="tip"></p></div>
+<div class="guidegrid">
+<article><h3><b>01.</b><span data-t="collect"></span></h3><p data-t="c1"></p></article>
+<article><h3><b>02.</b><span data-t="sight"></span></h3><p data-t="c2"></p></article>
+<article><h3><b>03.</b><span data-t="noise"></span></h3><p data-t="c3"></p></article>
+</div>
+<details><summary data-t="keys"></summary><div>
+<p data-t="k1"></p><p data-t="k2"></p>
+<p data-t="k3"></p><p data-t="k4"></p>
+</div></details>
+</section>
+<footer><span data-t="credit"></span><div class="row-inline"><a href="./notices.txt" data-t="notice" rel="noopener" target="_blank"></a><a href="./silk.mp4" data-t="link" rel="noopener" target="_blank"></a></div></footer>
+</main>
+<section id="overlay" hidden aria-label="Velvet Shift">
+<canvas width="1280" height="720" id="board" hidden tabindex="0" aria-label="Velvet Shift | Game"></canvas>
+<video id="movie" controls playsinline hidden preload="none" src="silk.mp4"></video>
+<p id="rotate" data-t="rotate"></p>
+<div id="status" hidden><strong>VELVET SHIFT</strong><progress max="1"></progress><p id="message" role="status"></p></div>
+<div id="floating"><button id="close" data-t="close"></button></div>
+</section>
+<script>
+"use strict";
+const bank=[{"game":"绒夜","lead":"七枚丝茧被锁进深夜的织厂。趁第四拍落脚，用线轴引开机械甲虫，把同伴带出门。","play":"进入织厂　→","film":"看 32 秒实机片段","scene":"第三关　／　锦缎库房","detail":"免费试玩 · 约 9.5 MB · 桌面键鼠或手机横屏 · 游戏内英文","manual":"第一次潜入","tip":"打开游戏后按 Enter，或点 Enter the mill。","collect":"带走金茧","c1":"沿上下左右移动，收齐所有金色丝茧后去右上拱门。第二、三关先找钥匙，两道栅门会同时打开。","sight":"读懂巡卫","c2":"红色斜纹是当前视野。连续两步暴露或与甲虫同格会被捕。绿叶能挡住远处视线，贴身仍会被发现。","noise":"借声藏步","c3":"节拍条显示下一步。在第 4 拍踩铜板不会响。按 F 后点亮圈投出线轴，附近巡卫会转向，并花三步寻找声源。","keys":"操作、回看与满分条件","k1":"用方向键、WASD 或点击相邻格移动，空格或点击自己等待。F 进入投掷模式，方向键瞄准后按 Enter。Esc 取消瞄准或暂停。","k2":"P 切换预测。菱形与空圈默认预报等待一步后的视野与巡卫。鼠标指向可行格时，改为预报对应行动。Z 每关能回退两次，失败后也可以。","k3":"H 查看手册，M 开关音效，R 后按 Enter 重来。结算后按 J 回看每一步，A/D 前后跳转，按 J 返回。回看不消耗回退次数。","k4":"逃出得一枚印章。全程未被发现且没有踩响铜板再得一枚。未回退且分别在 35、45、58 步内通关，再得一枚。最高成绩和音效偏好仅保存在当前设备。","credit":"Foldleaf Motion　·　Godot 4.5.1　·　演示为无声游戏实录节选","notice":"引擎与第三方许可","link":"单独查看 MP4","rotate":"建议横屏。轻触 Enter the mill 开始，再点相邻格移动。","close":"返回介绍","load":"正在准备织厂…","fault":"此浏览器未能启动游戏。请使用支持 WebGL 2 的新版浏览器，或返回观看实机片段。","boot":"正在装载地图…","slow":"首次启动需要下载引擎，稍后会自动进入游戏。"},{"game":"Velvet Shift","lead":"Seven cocoons, three rooms and a mechanical night watch. Slip past the beetles on the loom’s fourth beat.","play":"Play the game  →","film":"Watch 32 seconds","scene":"Room 03  /  The damask vault","detail":"Free · ~9.5 MB · Keyboard, mouse or landscape touch","manual":"Your first heist","tip":"Press Enter or choose Enter the mill to start.","collect":"Gather gold","c1":"Move one tile at a time. Carry every cocoon to the arch at the top right. In rooms two and three, one key lifts both gates.","sight":"Read the watch","c2":"Stripes mark current sight. Two sightings in a row or contact end the run. Green veils only hide you from a distance.","noise":"Make some noise","c3":"Land on copper on beat four for a quiet step. Press F and tap a ring to throw a spool. Nearby beetles turn, then investigate for three turns.","keys":"Controls, trail review and seals","k1":"Move with arrows, WASD or a tap. Space or tap yourself to wait. Press F, aim with arrows and press Enter to throw. Esc cancels aim or pauses.","k2":"P toggles predictions. Diamonds and rings show sight and patrols after a wait, or your pointed action. Z rewinds twice per run, even after capture.","k3":"H opens help. M toggles sound. R then Enter retries. After a result press J and review the trail with A/D. Press J to leave. Review spends no rewinds.","k4":"Earn a seal for escape, another for no sightings or plate noises and a third for finishing in 35, 45 or 58 turns without rewinds. Best results and sound preference stay on this device.","credit":"Foldleaf Motion  ·  Godot 4.5.1  ·  Silent gameplay excerpts","notice":"Engine and third-party licenses","link":"Open the MP4","rotate":"Rotate to landscape. Tap Enter the mill, then tap a neighboring tile.","close":"Back to guide","load":"Setting up the mill…","fault":"The game could not start. Try a current WebGL 2 browser or go back to watch the gameplay clip.","boot":"Loading the rooms…","slow":"The engine is still downloading. The game will open automatically."}];
+const $=id=>document.getElementById(id), board=$('board'),movie=$('movie'),overlay=$('overlay'),statusBox=$('status'),main=document.querySelector('main'),body=document.body;
+let language=0,mode='',inflight=false,slow;
+function render(){
+ document.documentElement.lang=language?'en':'zh-CN';
+ document.querySelectorAll('[data-t]').forEach(node=>node.textContent=bank[language][node.dataset.t]);
+ $('lang').textContent=language?'简体中文':'English';
+}
+render();$('lang').onclick=()=>{language=1-language;render()};
+function openPanel(kind){
+ mode=kind;overlay.hidden=false;main.inert=true;
+ body.classList.add('showing');
+ board.hidden=kind!=='game';movie.hidden=kind!=='film';statusBox.hidden=kind!=='game';
+ $('close').focus({preventScroll:true});
+}
+function closePanel(){
+ if(mode==='game'){location.reload();return}
+ movie.pause();movie.hidden=true;overlay.hidden=true;mode='';main.inert=false;body.classList.remove('showing');$('film').focus({preventScroll:true})
+}
+$('close').onclick=closePanel;
+window.addEventListener('keydown',ev=>{
+ if(mode==='film'&&ev.key==='Escape'){ev.preventDefault();closePanel()}
+});
+$('film').onclick=async()=>{
+ openPanel('film');movie.currentTime=0;
+ try{await movie.play()}catch(_){movie.focus()}
+};
+$('play').onclick=async()=>{
+ if(inflight)return;
+ inflight=true;
+ openPanel('game');
+ const lang=bank[language],meter=document.querySelector('progress');
+ $('message').textContent=lang.load;
+ slow=setTimeout(()=>{$('message').textContent=lang.slow},15000);
+ try{
+  await new Promise((resolve,reject)=>{const tag=document.createElement('script');tag.src='mill.js';tag.onload=resolve;tag.onerror=reject;document.head.append(tag)});
+  const cfg={"args": [], "canvasResizePolicy": 1, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "mill", "experimentalVK": false, "fileSizes": {"mill.pck": 59196, "mill.wasm": 38034280}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};
+  cfg.canvas=board;cfg.canvasResizePolicy=0;
+  cfg.onProgress=(cur,total)=>{if(total){meter.value=Math.max(0,Math.min(1,cur/total));if(cur===total)$('message').textContent=lang.boot}};
+  const engine=new Engine(cfg);
+  await engine.startGame();
+  statusBox.hidden=true;
+  body.classList.add('playing');
+  $('close').textContent=language?'End session':'结束试玩';
+  board.focus({preventScroll:true});
+ }catch(e){meter.hidden=true;$('message').textContent=lang.fault;board.hidden=true}
+ finally{clearTimeout(slow)}
+};
+</script></body></html>
