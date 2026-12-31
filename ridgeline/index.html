@@ -1,0 +1,51 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>岬角十七号 · RIDGELINE 17</title>
+<meta name="description" content="拖动分界线，比较同一条海岸公路在 Blender 修改器与路径改动前后的几何差异。">
+<style>
+*{box-sizing:border-box}html{font:16px/1.6 system-ui,"PingFang SC","Microsoft YaHei",sans-serif;color:#171817;background:#f9f9f6;--line:#cbccc7}body{width:94%;max-width:1400px;margin:auto}h1,h2,p,figure,dl,dd{margin:0}a{color:inherit;text-underline-offset:4px}button,a{touch-action:manipulation}button{font:inherit;cursor:pointer;color:inherit;border:1px solid #adafab;background:transparent;border-radius:.3rem;padding:8px 16px}button:hover,button[aria-pressed=true]{color:white;background:#141514;border-color:#141514}:focus-visible{outline:3px double currentColor;outline-offset:3px}
+header,footer,.row,.intro,.switch{display:flex;align-items:center;justify-content:space-between;gap:1rem}header,footer{padding:1.1rem 0;border-bottom:1px solid}header b{font-size:1rem;letter-spacing:-.03em}.brand{display:inline-block;width:17px;height:17px;background:#141414;clip-path:polygon(0 0,100% 0,65% 33%,100% 33%,0 100%);vertical-align:-2px;margin-right:9px}
+small,.mono,td,output{font:400 .8rem/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.intro{padding:2rem 0 1.6rem;align-items:end}h1{font-size:clamp(2.25rem,5.6vw,5.5rem);letter-spacing:-.065em;line-height:1;font-weight:710}h1 span{font-size:.43em;font-weight:500;margin-left:.6em;letter-spacing:.02em;vertical-align:16%}.intro p{font-size:1.06rem}
+img{display:block;max-width:100%;width:100%;height:auto;aspect-ratio:16/9}#hero{width:100%;position:relative;overflow:hidden}.hero{display:grid;grid-template-columns:minmax(0,2.52fr) minmax(310px,1fr);gap:2.1vw}aside{border-top:2px solid;padding-top:1.1rem}h2{font-weight:620;font-size:1.29rem;letter-spacing:-.02em}aside>p{font-size:.94rem;margin:.56rem 0 1.1rem;color:#41423e}
+#compare{position:relative;overflow:hidden;background:#dededb;isolation:isolate;--split:49%}#after{position:absolute;inset:0;clip-path:inset(0 0 0 var(--split))}
+#rule{position:absolute;top:0;bottom:0;left:var(--split);width:2px;background:white;transform:translateX(-1px);pointer-events:none}
+#rule span{position:absolute;top:52%;left:50%;transform:translate(-50%,-50%);color:#111;display:grid;place-items:center;background:#fff;width:41px;height:41px;border-radius:50%;box-shadow:0 1px 6px #1114;font-size:18px}
+#split{position:absolute;z-index:2;inset:0;width:100%;height:100%;cursor:ew-resize;opacity:.001;margin:0;touch-action:pan-y;appearance:none;background:transparent}#split::-webkit-slider-thumb{appearance:none;width:1px;height:2px}#split::-moz-range-thumb{width:1px;height:2px;border:0}
+#compare:focus-within{outline:3px solid;outline-offset:3px}.flag{position:absolute;top:15px;left:15px;padding:.36em .83em;background:#161616eb;color:white;font-size:.84rem;border-radius:.2em;pointer-events:none}.flag.r{right:15px;left:auto;background:#fff;color:#151515}
+#compare[data-edge="0"] .flag.l,#compare[data-edge="100"] .flag.r,#compare[data-edge="0"] #rule,#compare[data-edge="100"] #rule{visibility:hidden}
+.row{margin-top:.8rem;flex-wrap:wrap;font-size:.87rem}.keys{display:flex;gap:5px}.keys button{font-size:.88rem}.tip{color:#454641}table{width:100%;border-collapse:collapse;font-size:.9rem}td,th{font-weight:450;border-bottom:1px solid var(--line);text-align:right;padding:.53rem .1rem}td{font-size:clamp(.8rem,1.18vw,1.03rem)}th[scope=row],th:first-child{text-align:left}thead th{border-top:1px solid #171817;font-size:.85rem}aside small{display:block;margin:.77rem 0}aside a{font-size:.86rem}
+.gallery{border-top:1px solid;margin-top:2rem;padding-top:1.3rem}.switch{margin-bottom:1rem;flex-wrap:wrap}.switch nav{display:flex;gap:7px}figure{margin-bottom:2rem}.frame{background:#dddedc;display:block}figcaption{padding:.65rem 0;display:flex;justify-content:space-between;align-items:baseline;gap:.8rem;font-size:.92rem}.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.35rem;margin-bottom:2rem}.notes p{padding-top:.57rem;color:#393a36;font-size:.94rem}.notes div{border-top:1px solid #acada9;padding-top:1rem}footer{border:0;border-top:1px solid}
+@media(max-width:1080px){html{font-size:15px}.hero{grid-template-columns:1fr}aside{margin-top:.65rem;display:grid;grid-template-columns:1fr 1.4fr;gap:0 2rem;align-items:start}aside table{grid-row:1/6;grid-column:2}aside h2,aside p,aside small,aside div{grid-column:1}.intro{flex-direction:column;align-items:start;gap:.8rem}}
+@media(max-width:650px){body{width:92%}html{font-size:14px}small,.mono{font-size:.73rem}aside{display:block}.notes{grid-template-columns:1fr;gap:1.2rem}.switch nav{gap:4px}.switch button{font-size:.92rem;padding:.57rem .74rem}.flag{top:6px;left:6px;font-size:.76rem}.flag.r{right:6px}#rule span{width:31px;height:31px}.tip{width:100%}.row{gap:.45rem}.intro{padding-top:1.35rem}h1{font-size:clamp(1.8rem,7.3vw,2.6rem)}.intro p{font-size:.96rem}figcaption{display:block}figcaption small{display:block;margin-top:.38rem}td{font-size:1rem}.gallery{margin-top:1.5rem}footer{flex-wrap:wrap}}
+</style></head><body>
+<header><b><i class="brand"></i>Foldleaf Motion</b><small>FIELD NOTES　/　17</small></header>
+<section class="intro"><h1>RIDGELINE 17<span>岬角十七号</span></h1><p>一条曲线，控制整座海上公路。</p></section>
+<main>
+<section class="hero"><div id="hero">
+<div id="compare">
+<img src="D.jpg" alt="基准版海上道路俯视图" id="before">
+<img src="D2.jpg" alt="改线后俯视图，路线南移、桥面加宽、右侧护栏撤下" id="after">
+<span class="flag l">原始路线</span><span class="flag r">改线后</span>
+<div id="rule"><span>↔</span></div>
+<input type="range" id="split" min="0" max="100" step="1" value="49" aria-label="分界位置，左侧原始路线，右侧改线后" aria-describedby="explain">
+</div>
+<div class="row"><nav class="keys" aria-label="对比方式"><button data-v="100">原始</button><button data-v="49">对比</button><button data-v="0">改线后</button></nav><span class="tip" id="explain">拖动分界线比对。键盘可用左右键。</span></div></div>
+<aside><h2>第七个点向南移动 8 米</h2>
+<p>同一俯视相机，灯塔和海岛固定。桥面加宽，中心线改为每段 4 米、留空 2 米。撤下右侧护栏，调整立柱、桥墩间距，小车停在全程 56.4% 处。</p>
+<table><thead><tr><th>测量项目</th><th>原始</th><th>改线后</th></tr></thead><tbody><tr><th scope="row">路线长 / m</th><td>534.51</td><td>540.43</td></tr><tr><th scope="row">总外宽 / m</th><td>8.90</td><td>10.36</td></tr><tr><th scope="row">虚线 / 段</th><td>76</td><td>90</td></tr><tr><th scope="row">每端留白 / m</th><td>3.25</td><td>1.22</td></tr><tr><th scope="row">反光片 / 枚</th><td>338</td><td>218</td></tr><tr><th scope="row">支撑位置 / 处</th><td>26</td><td>32</td></tr></tbody></table>
+<small>BLENDER 4.5 LTS　/　GEOMETRY NODES</small>
+<div><a href="D.jpg" target="_blank" rel="noopener">原始俯视图 ↗</a>　<a href="D2.jpg" target="_blank" rel="noopener">改线俯视图 ↗</a></div></aside></section>
+<section class="gallery">
+<div class="switch"><h2>沿线观察</h2><nav aria-label="选择机位"><button data-cam="A">全景</button><button data-cam="B">灯塔弯</button><button data-cam="C">桥面</button></nav></div>
+<figure><a class="frame" id="full" href="A.jpg" target="_blank" rel="noopener"><img id="photo" src="A.jpg" alt="海上公路总览"></a>
+<figcaption><span id="description" aria-live="polite"></span><small>2560 × 1440　/　点击查看原图 ↗</small></figcaption></figure></section>
+<section class="notes"><div><b>01　路面与标线</b><p>沿单条开放的贝塞尔曲线扫出闭合截面。虚线按里程裁切，两端保留相等空白。切换实线时，原有虚线参数仍然保留。</p></div>
+<div><b>02　护栏与支撑</b><p>按最大间距计算需要多少跨，再等分全程。立柱随切线旋转，左右栏独立开关，桥墩和双柱基础落在同一里程位置。</p></div>
+<div><b>03　复用与检查</b><p>7 个节点组、13 个可调入口。独立测量脚本检查截面、虚线端点和构件数量。换到 100 米直线时，保留 14 段标线，首尾各空 3 米。</p></div></section>
+</main><footer><small>RIDGELINE 17　/　PROCEDURAL ROAD</small><small>FOLDLEAF MOTION</small></footer>
+<script>
+const $=s=>document.getElementById(s),split=$('split'),btn=[...document.querySelectorAll('[data-v]')],cam=[...document.querySelectorAll('[data-cam]')];
+function reveal(){const v=+split.value;$('compare').style.setProperty('--split',v+'%');$('compare').dataset.edge=v;split.setAttribute('aria-valuetext','原始图 '+v+'%，改线后 '+(100-v)+'%');btn.forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.v===v||(+b.dataset.v===49&&v>0&&v<100))))}
+split.addEventListener('input',reveal);btn.forEach(b=>b.onclick=()=>{split.value=b.dataset.v;reveal()});reveal();
+const words={A:'A　曲线绕过海岛，在灯塔下方贴着礁岸向东延伸。',B:'B　橙色参照车放在右侧车道中央。看弯道外侧连续的护栏。',C:'C　同一车道的近景。两侧反光片按里程排列，虚线沿曲线延伸。'};
+function shot(id){$('photo').src=id+'.jpg';$('photo').alt=words[id];$('full').href=id+'.jpg';$('description').textContent=words[id];cam.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.cam===id)))}cam.forEach(b=>b.onclick=()=>shot(b.dataset.cam));shot('A')
+</script></body></html>
