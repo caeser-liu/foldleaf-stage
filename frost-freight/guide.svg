@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 660" width="1080" height="660" role="img" aria-labelledby="a b">
+<title id="a">Frost Freight · visual field notes</title><desc id="b">Layout, three cargo IDs, dock rings, and the result of a push over ice.</desc>
+<defs>
+<g id="crate"><rect x="-33" y="-31" rx="6" width="66" height="66" fill="currentColor" stroke="#132f39" stroke-width="4"/><path d="M-26 -24L26 27M26 -24L-26 27" stroke="#132f39" stroke-width="6"/><circle r="19" fill="#fffdf5" stroke="#132f39" stroke-width="2"/></g>
+<g id="dock"><circle r="30" fill="#132f39" stroke="currentColor" stroke-width="6"/><circle r="37" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 6"/></g>
+<g id="ice"><rect width="66" height="66" rx="7" fill="#78daea" stroke="#35617b" stroke-width="2"/><path d="M33 11V55 M14 22L52 44 M14 44L52 22 M28 16L33 21L38 16 M28 50L33 45L38 50" stroke="#114963" stroke-width="2.5" stroke-linecap="round" fill="none"/></g>
+<g id="deck"><rect width="66" height="66" rx="7" fill="#416d7e" stroke="#143443" stroke-width="2"/><path stroke="#7098a4" stroke-width="1.4" d="M5 22H61 M5 44H61"/></g>
+<g id="wall"><rect width="66" height="68" rx="7" fill="#4d7f97" stroke="#102939" stroke-width="2"/><rect width="66" height="59" rx="7" fill="#b0d9e6" stroke="#102939" stroke-width="2"/><path d="M3 36V9L9 2H60L38 14L25 13Z" fill="#fffdf5"/></g>
+</defs>
+<rect width="1080" height="660" fill="#f0eee6"/>
+<g fill="#152f39" font-family="system-ui,sans-serif">
+<text x="42" y="55" font-size="35" font-weight="850">Frost Freight</text>
+<text x="1038" y="52" text-anchor="end" font-size="18" font-weight="700" letter-spacing="3">DOCK REFERENCE / 01</text>
+<path d="M44 81H1036" stroke="#405f67" stroke-width="2"/>
+<g font-size="16" font-weight="750" letter-spacing="1.5">
+<text x="44" y="119">01   LETTER + SHAPE + COLOUR</text>
+<text x="572" y="119">02   SURFACES</text>
+</g>
+<rect x="44" y="141" width="478" height="232" rx="17" fill="#215164"/>
+<g text-anchor="middle" font-weight="850" font-size="25">
+<g transform="translate(130,201)" color="#ffbd51"><use href="#crate"/><text y="9">A</text><use href="#dock" y="105"/><text y="114" fill="#ffbd51">A</text></g>
+<g transform="translate(282,201)" color="#86e6a2"><use href="#crate"/><text y="9">B</text><use href="#dock" y="105"/><text y="114" fill="#86e6a2">B</text></g>
+<g transform="translate(434,201)" color="#f5a2cd"><use href="#crate"/><text y="9">C</text><use href="#dock" y="105"/><text y="114" fill="#f5a2cd">C</text></g>
+</g>
+<use href="#wall" x="575" y="149"/><use href="#deck" x="575" y="231"/><use href="#ice" x="575" y="313"/>
+<g font-weight="750" font-size="18">
+<text x="668" y="184">Wall</text><text x="668" y="268">Deck</text><text x="668" y="351">Ice</text>
+</g>
+<g font-size="17"><text x="755" y="184">No entry</text><text x="755" y="268">Crates stop on entry</text><text x="755" y="351">Crates glide, boots grip</text></g>
+<path d="M44 410H1036" stroke="#799093" stroke-dasharray="4 7" stroke-width="2"/>
+<text x="44" y="454" font-size="16" font-weight="750" letter-spacing="1.6">03   ONE RIGHT PUSH ON AN OPEN LANE</text>
+<g transform="translate(44,480)"><use href="#deck" x="0"/><use href="#deck" x="68"/><use href="#ice" x="136"/><use href="#ice" x="204"/><use href="#deck" x="272"/><use href="#wall" x="340"/><circle cx="33" cy="33" r="20" fill="#fffdf5" stroke="#152f39" stroke-width="4"/><g transform="translate(101,33)" color="#ffbd51"><use href="#crate"/><text font-weight="900" text-anchor="middle" font-size="24" y="9">A</text></g></g>
+<g transform="translate(620,480)"><use href="#deck" x="0"/><use href="#deck" x="68"/><use href="#ice" x="136"/><use href="#ice" x="204"/><use href="#deck" x="272"/><use href="#wall" x="340"/><circle cx="101" cy="33" r="20" fill="#fffdf5" stroke="#152f39" stroke-width="4"/><g transform="translate(305,33)" color="#ffbd51"><use href="#crate"/><text font-weight="900" text-anchor="middle" font-size="24" y="9">A</text></g></g>
+<path d="M486 513H579L562 499M579 513L562 527" stroke="#143443" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<text x="45" y="591" font-size="18">Before · courier at column 1</text><text x="620" y="591" font-size="18">After · courier at 2, A at 5</text>
+<text x="45" y="630" font-size="15" fill="#4c676f">The white dot stands for the courier. This lane illustrates movement only.</text></g>
+</svg>

@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>冰港分拣 · 一次滑行算几推</title><link rel="icon" href="mark.svg" type="image/svg+xml">
+<style>
+*{box-sizing:border-box}html{background:#f3f2ec;color:#172f39;font:16px/1.66 system-ui,"Microsoft YaHei",sans-serif}
+body{margin:0 auto;width:min(1180px,92%);padding:30px 0 60px}header,.pair,.row,section{display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{border-bottom:2px solid;padding-bottom:16px;font-weight:800}header img{width:41px;margin-right:8px;vertical-align:middle}
+a{color:#104655;font-weight:800}a.btn{display:inline-block;background:#ffc148;color:#182e37;text-decoration:none;border:1px solid #70552a;padding:8px 19px;border-radius:8px}
+h1{font-size:clamp(30px,4.7vw,62px);line-height:1.09;letter-spacing:-.05em;margin:.28em 0}
+h2{font-size:clamp(21px,2.3vw,35px);line-height:1.26;margin:.35em 0}main>p,section p{max-width:66ch}
+h3{font-size:17px;margin:.5em 0}section{padding:30px 0;border-top:1px solid #aab6b8;margin:28px 0 0;align-items:flex-start}
+section:first-of-type{border:0;margin:0;padding-top:36px;align-items:center}video{display:block;width:53%;border-radius:12px;background:#172f39}
+figure{margin:0;min-width:0;flex:1}figure img{display:block;width:100%;border:1px solid #b1b6ac;border-radius:10px}
+figcaption{padding-top:8px;color:#385b60;font-size:14px}small{font:700 13px ui-monospace,monospace;color:#20515c;letter-spacing:.08em}
+details{border-top:1px dashed #889791;padding:16px 0}summary{cursor:pointer;font-weight:800}code{font-family:ui-monospace,monospace;overflow-wrap:anywhere;background:#e1e4de;padding:2px 6px;border-radius:5px}
+#test{width:55%;font-size:15px}.row{gap:0;border-bottom:1px solid #cdd2c7;padding:6px 0;font-variant-numeric:tabular-nums}.row span{flex:1}.row span+span{text-align:right}a:focus-visible,summary:focus-visible{outline:3px solid #1973ae}
+@media(max-width:800px){.pair,section{flex-direction:column}#test,video{width:100%}a.btn{padding:7px 12px}section{gap:8px}header{gap:5px}}
+</style></head>
+<body>
+<header><span><img src="mark.svg" alt="">冰港分拣</span><a class="btn" href="./">打开游戏 ↗</a></header>
+<main>
+<section><div>
+<small>FROST FREIGHT　/　03</small>
+<h1>人走一格。<br>箱子滑两格。</h1>
+<p>第三港的 B 箱要经过冰面。下一步究竟算几推？先看实机录像，再用下面的航迹在网页里亲手试一次。</p>
+<a href="freight.mp4">直接观看实机录像</a></div>
+<video controls muted preload="none" playsinline poster="after.png" aria-label="游戏录像，第一关与第三关"><source src="freight.mp4" type="video/mp4"></video></section>
+<h2>在第十步停一下</h2>
+<p>选第三关「冰蓝滑道」，在航迹面板载入 <code>FF1-03-RRRULLUURD</code>。播放结束再按一次 ↓，或点一次紧邻的 B 箱。此操作会替换第三关的当前路线，可先复制旧代码保留。</p>
+<div class="pair">
+ <figure><a href="before.png"><img alt="滑行前，B 还在冰道上方" src="before.png"></a><figcaption>10 步 · 3 推　B 在第 6 列第 4 行。</figcaption></figure>
+ <figure><a href="after.png"><img alt="滑行后，B 进入绿色同名圆环" src="after.png"></a><figcaption>11 步 · 4 推　B 到第 6 列第 6 行，企鹅留在第 4 行。</figcaption></figure>
+</div>
+<section><div><small>FIELD NOTES</small><h2>九张图，两种算法</h2>
+<p>网页搜索把不推箱就能走通的区域合并。另一份校验程序逐格走，给行走记 0，给推动记 1。两者给出的最少推数完全相同。</p>
+<p>表中是真实回放的一组解，最少推数可以有多种走法。其中第三关单独排除能滑过多格的推法后，无解。</p>
+<a href="mobile.png">看窄屏界面</a>　<a href="guide.svg">看输入图稿</a></div>
+<div id="test"><div class="row"><span>泊位</span><span>最少推数</span><span>示例步数</span><span>多格滑行</span></div><div class="row"><span>1</span><span>2</span><span>11</span><span>0</span></div><div class="row"><span>2</span><span>5</span><span>18</span><span>0</span></div><div class="row"><span>3</span><span>8</span><span>31</span><span>2</span></div><div class="row"><span>4</span><span>10</span><span>43</span><span>2</span></div><div class="row"><span>5</span><span>13</span><span>63</span><span>3</span></div><div class="row"><span>6</span><span>15</span><span>82</span><span>2</span></div><div class="row"><span>7</span><span>18</span><span>124</span><span>7</span></div><div class="row"><span>8</span><span>23</span><span>117</span><span>3</span></div><div class="row"><span>9</span><span>28</span><span>86</span><span>3</span></div></div></section>
+<details><summary>交付内容和验收方法</summary>
+<p>同一离线目录中包含两轮展厅委托、九张原始地图及视觉与协议资料、原生网页源码与启动说明、22 条独立是非标准。打开网页不需账号或网络。</p>
+<p>解压复测覆盖 36,000 次移动对照、九条参考路线和 13 组中英文窗口尺寸。附 17 幅截图、测试程序与复测输出。图形、代码与地图自制，包内授权覆盖 AI 训练、评测及修改加工。</p>
+</details></main></body></html>

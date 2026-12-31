@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+ <meta charset="utf-8">
+ <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+ <meta name="theme-color" content="#edeae2">
+ <title>冰港分拣 · Frost Freight</title>
+ <link rel="icon" href="mark.svg" type="image/svg+xml">
+ <link rel="stylesheet" href="dock.css">
+</head>
+<body>
+<main>
+ <header>
+  <h1><img src="mark.svg" alt="" width="46" height="46"><span><b data-t="name"></b><small data-t="sub"></small></span></h1>
+  <nav>
+   <button data-t="chart" id="chart"></button>
+   <button data-t="manual" id="manual"></button>
+   <button id="audio" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9H7L13 4V20L7 15H3Z M17 8Q21 12 17 16"/><path class="off" d="M4 3L21 21"/></svg></button>
+   <button id="locale" lang="en">EN</button>
+  </nav>
+ </header>
+ <section id="shell">
+  <div id="harbor">
+    <div class="view">
+      <div class="topline" aria-hidden="true"><b>78° 12′ N</b><span class="signal">● &nbsp; POLAR LINE</span></div>
+      <canvas id="sea" width="780" height="620" tabindex="0" role="application" aria-describedby="position"></canvas>
+      <div class="sr" id="position"></div>
+      <div class="route" id="route" hidden></div>
+    </div>
+    <div class="rail">
+     <button id="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4L20 12L6 20Z" fill="currentColor"/><path class="pause" d="M8 4V20M16 4V20"/></svg></button>
+     <span data-t="timeline"></span><input type="range" min="0" value="0" max="0" id="seek" dir="ltr">
+     <output id="moment" for="seek"></output>
+     <button id="log" data-t="log"></button>
+    </div>
+  </div>
+  <aside>
+   <div class="ticket">
+    <div class="label"><span id="label"></span><span class="dots" id="dots" aria-hidden="true"></span></div>
+    <h2 id="room"></h2>
+    <p id="orders"></p>
+    <div class="shipment"><div class="manifest" id="cargo"></div><div class="stamp"><span data-t="best"></span><strong id="best"></strong></div></div>
+    <div class="score">
+     <div><span data-t="moves"></span><b id="moves">0</b></div>
+     <div><span data-t="push"></span><b id="pushes">0</b></div>
+     <div><span data-t="par"></span><b id="par">0</b></div>
+    </div>
+   </div>
+   <div class="controls">
+     <div class="strip">
+      <button id="undo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4L3 10L9 16 M3 10H14A6 6 0 0 1 20 16V20"/></svg><span data-t="undo"></span></button>
+      <button id="redo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4L21 10L15 16 M21 10H10A6 6 0 0 0 4 16V20"/></svg><span data-t="redo"></span></button>
+      <button id="restart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5V11H10 M4 11A8 8 0 1 1 6 17"/></svg><span data-t="restart"></span></button>
+     </div>
+     <div class="pad" id="pad">
+      <button data-step="L">←</button><button data-step="U">↑</button><button data-step="R">→</button><button data-step="D">↓</button>
+     </div>
+     <button id="hint"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17 14C23 5 11 -1 6 6Q3 10 7 15L9 18H15Z M10 21H14"/></svg><span data-t="hint"></span><kbd>H</kbd></button>
+     <div id="live" role="status" aria-atomic="true"></div>
+   </div>
+  </aside>
+ </section>
+ <footer><span data-t="guidance"></span><span id="storage"></span></footer>
+</main>
+<dialog id="sheet" aria-labelledby="heading">
+ <div class="cap"><span id="ticketid"></span><button id="close">×</button></div>
+ <h2 id="heading"></h2>
+ <div id="content"></div>
+</dialog>
+<script src="holds.js"></script>
+<script src="floe.js"></script>
+<script src="paint.js"></script>
+<script src="freight.js"></script>
+</body>
+</html>
