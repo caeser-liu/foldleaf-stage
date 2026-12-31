@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="dark">
+<title>BRIM · 潮头 — Foldleaf Motion</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#fff3d9;background:#051b19;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}main{max-width:1260px;width:93vw;margin:auto}header,footer,.line{display:flex;align-items:center;justify-content:space-between;gap:1.2em;flex-wrap:wrap}header{padding:19px 0 12px}b,i,small,.mono{font:600 12px/1.6 ui-monospace,Consolas,monospace;letter-spacing:.07em}header b{font-size:15px}i{color:#ffa35d;font-style:normal}a{color:inherit;text-underline-offset:.25em}a:hover{color:#ffa35d}.line{margin:4px 0 14px;align-items:end}.line span{display:block}.line p{font-size:15px;margin:8px 0 0;color:#c0d5c9}h1{font:1000 clamp(45px,6.4vw,94px)/.94 system-ui,sans-serif;letter-spacing:-.067em;margin:0}.zh{font-size:.41em;letter-spacing:.07em;padding-left:.45em;vertical-align:.19em}.frame{position:relative;box-shadow:0 21px 30px #00141166;background:#071915;border-radius:7px;overflow:hidden}video{display:block;width:100%;max-height:71svh;aspect-ratio:16/9;height:auto;margin:auto;background:black;object-fit:contain}nav{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:22px 0 18px}button{border:0;background:transparent;color:inherit;text-align:left;padding:0;font:inherit;cursor:pointer;min-width:0;opacity:.87}button img{display:block;width:100%;border-radius:4px;margin-bottom:10px}button b{color:#f8ab67;margin-right:.55rem}button span{font-weight:600;font-size:15px}button:hover,button.live{opacity:1}button.live img{outline:2px solid #ffa35d;outline-offset:2px}a:focus-visible,button:focus-visible{outline:2px solid white;outline-offset:4px}section{display:grid;grid-template-columns:1.2fr 1fr;gap:5vw;border-top:1px solid #ffffff38;border-bottom:1px solid #ffffff38;padding:20px 0 24px}section p{margin:.3em 0;color:#d0dcd4;max-width:60ch}footer{padding:17px 0 32px;color:#bbd1c6}h2{font-size:19px;margin:0 0 .4em}a{font-size:14px}@media(max-width:700px){main{width:94vw}header{padding-top:13px}header b{font-size:13px}.line{gap:6px}nav{grid-template-columns:repeat(2,1fr);gap:15px 10px;margin:18px 0}button span{font-size:14px}.line p{margin:0;font-size:13px}section{grid-template-columns:1fr}section p{font-size:14px}video{max-height:80svh}.zh{font-size:.53em}footer{gap:.45em}}
+</style>
+<main>
+<header><b>FOLDLEAF MOTION</b><i>PRODUCT STUDY　/　01</i></header>
+<div class="line"><h1>BRIM<span class="zh" style="display:inline">潮头</span></h1><p>一滴水穿过日出。<br><small>BLENDER 4.5.18 LTS　/　12 S　/　24 FPS</small></p></div>
+<div class="frame"><video id="film" aria-label="潮头，啤酒罐拉环开启，泡沫涌出，水珠沿翠鸟图案滑落" controls playsinline preload="metadata" poster="poster.jpg" src="BRIM.mp4">请使用下方 MP4 链接。</video></div>
+<nav aria-label="点击画面跳转到对应段落">
+<button data-frame="22"><img src="open.jpg" alt="铝盖上抬起的金色拉环"><b>01</b><span>压开封片</span></button>
+<button data-frame="54"><img src="foam.jpg" alt="泡沫从罐口翻涌"><b>02</b><span>泡沫越过罐沿</span></button>
+<button data-frame="111"><img src="bead.jpg" alt="水珠与翠鸟翼尖"><b>03</b><span>跟拍水珠</span></button>
+<button data-frame="197"><img src="sun.jpg" alt="日轮和翠鸟包装的完整罐身"><b>04</b><span>拉远收镜</span></button>
+</nav>
+<section><div><h2>一镜到底</h2><p>拉环的脆响之后，镜头从金色铝盖掠过泡沫，跟住一滴冷凝水。在第 152 帧附近，两滴水汇合，罐身上的翠鸟从日轮前飞过。点击上方小图重看任意一段。</p></div>
+<div><h2>工程记录</h2><p>1920 × 1080 主片，288 张 16 位 RGB 原图。双骨控制拉环与封片，原生 FLIP 缓存覆盖第 54 至 288 帧。自绘虚构包装与合成拟音，全程无配乐或对白。</p></div></section>
+<footer><small>BRIM　/　虚构产品 · 三维动画技术样片</small><a href="BRIM.mp4">直接播放 MP4</a><a href="contact.jpg">查看帧序列</a><a href="../sunpour/">过往作品 · SUNPOUR</a></footer>
+</main>
+<script>
+const film=document.querySelector('video'),cues=[...document.querySelectorAll('button')];
+for(const cue of cues)cue.onclick=()=>{film.currentTime=(Number(cue.dataset.frame)-1)/24;film.play().catch(()=>{});if(film.getBoundingClientRect().bottom<80)film.scrollIntoView({block:'center'});};
+film.ontimeupdate=()=>{const i=cues.findLastIndex(el=>Number(el.dataset.frame)<=1+24*film.currentTime);cues.forEach((el,k)=>el.classList.toggle('live',k===Math.max(0,i)))};
+</script></html>
