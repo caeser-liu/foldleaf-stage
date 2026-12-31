@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Pinion / 红鹮 · 套印校样记录</title>
+ <style>*{box-sizing:border-box}body{margin:4vw auto 7vh;width:min(92%,1130px);background:#f9f8f4;color:#18241e;font:16px/1.7 Helvetica,Arial,sans-serif}header,footer{border-block:1px solid;padding:14px 0;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}a{color:inherit;text-underline-offset:.25em}h1{font:clamp(44px,7vw,86px)/1.1 Georgia,serif;letter-spacing:-.04em;margin:48px 0 14px}p{max-width:47em}section{display:grid;grid-template-columns:1fr 1fr;gap:30px 24px;margin-block:36px}figure{margin:0}img{width:100%;height:auto;display:block;outline:1px solid #d6d4ca}b{display:block;font-size:17px;margin-top:12px}small,pre{font:13px/1.65 monospace}pre{white-space:pre-wrap;overflow-wrap:anywhere;border-block:1px solid #aaa;padding:18px 0}h2{margin-top:32px;font-size:21px}@media(max-width:740px){section{display:block}figure{margin-bottom:25px}body{font-size:15px}}</style>
+ <header><strong>Pinion　/　校样记录 07</strong><nav><a href="../pinion/">运行交互作品</a>　<a href="../pinion/ibis.mp4">播放录屏</a></nav></header>
+ <h1>Scarlet <i>Ibis</i></h1><p>为什么同样收到 140 kB，印版却停在 35%？请看第二张图。图版必须从左端起连续接收，跳过缺口会生成一张看似完整的错误校样。</p>
+ <p>本页使用浏览器实测的原始截图。点击查看原尺寸。在交互作品的下方切换回放记录，即可复查各项。</p><section><figure><a href="02-teal.png"><img alt="02　海绿版向左" src="02-teal.png" width="1440" height="900"></a><figcaption><b>02　海绿版向左</b>3.60 秒，收到 112 kB，整幅 35%。本版进度已到一半。</figcaption></figure><figure><a href="07-gap.png"><img alt="07　后到的区间暂存" src="07-gap.png" width="1440" height="900"></a><figcaption><b>07　后到的区间暂存</b>缓存和连续数据合计 140 kB，纸面仍停在 112 kB 处。</figcaption></figure><figure><a href="08-cut.png"><img alt="08　补印" src="08-cut.png" width="1440" height="900"></a><figcaption><b>08　补印</b>传送中断时停在 61%。下一轮只补 124 kB。</figcaption></figure><figure><a href="09-register.png"><img alt="09　重做终检" src="09-register.png" width="1440" height="900"></a><figcaption><b>09　重做终检</b>320 kB 已到齐，终检未过。数字停在 99%。</figcaption></figure><figure><a href="06-comparison.png"><img alt="06　对照" src="06-comparison.png" width="1440" height="900"></a><figcaption><b>06　对照</b>终检通过后拖动分界线。可用方向键、Home 和 End。</figcaption></figure><figure><a href="05-finished.png"><img alt="05　完整印样" src="05-finished.png" width="1440" height="900"></a><figcaption><b>05　完整印样</b>四色合拢，压线消失。耗时 10.1 秒，允许重新套印。</figcaption></figure></section>
+ <h2>几条可复验的分界</h2><p>以回放时钟为准，乱序样本在 5.05 秒由接收转为停顿，6.05 秒补齐缺口恢复。正常样本 9.32 秒达到全部字节，10.10 秒终检通过。分界由当前色版内的已收比例决定。海绿版从 64 kB 开始，长度 96 kB，已收 48 kB 时分界位于图稿正中。</p>
+ <h2>独立实现</h2><p>原图由 1,767 条 SVG 路径和椭圆等图元组成，分为四个墨版。参考页原样嵌入四个分组，以区间合并、轮次、终检和交替裁切控制显影。另两项 SVG 作品处理的是粒子回位和动画时间线。逐文件比对三个工程，本题的 30 个内容文件与另外两套工程没有字节完全相同的文件。这个比对只检查整文件重复，具体实现可从交互和代码分别核对。</p>
+ <h2>解压复测记录</h2><pre>v26.15.1
+PASS 4325 assertions, including 20 timeline checkpoints and 4096 occupancy comparisons
+Chromium 161.0.8219.4
+PASS • end-to-end traces, keyboard, compare drag, reduced motion and resume
+PASS • simulated visibility events, active and manually paused
+PASS • 11 widths, two languages, receiving, ready and interrupted
+PASS • 221 checks; no external requests or page errors
+</pre>
+ <p>传送记录为测试用合成事件，页面没有后台传输或下载实测。截图、代码、题面、测试及四版插画来自本项目。交付材料含训练、评测与改写许可。</p>
+ <footer><small>FOLDLEAF MOTION　/　PINION</small><a href="../pinion/">返回图版室 ↗</a></footer></html>
