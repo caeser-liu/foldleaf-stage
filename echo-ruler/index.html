@@ -1,0 +1,476 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>回声尺 · 分段声管实验</title>
+<style>[hidden]{display:none!important}*{box-sizing:border-box}:root{color-scheme:light;--paper:#f5f5f3;--ink:#121212;--line:#c9c9c6;--sub:#626262;--mono:ui-monospace,Consolas,'Liberation Mono',monospace}
+body{margin:0;background:var(--paper);font:14px/1.4 Arial,'Noto Sans CJK SC','Microsoft YaHei',sans-serif;color:var(--ink)}
+button,select,input{font:inherit;color:inherit}button,select{background:white;cursor:pointer;padding:7px 12px;border:1px solid #c9c9c6;border-radius:5px;white-space:nowrap}button:hover:not(:disabled),select:hover{border-color:#111;box-shadow:inset 0 0 0 1px #111}button:disabled{opacity:.38;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px dotted currentColor;outline-offset:2px}
+.primary,button[aria-pressed=true]{background:#151515;color:#fff;border-color:#151515}.flat{border:0;padding:6px;background:none;color:#444;font-size:13px}
+header{background:#fff;border-bottom:1px solid var(--line)}.mast,main{width:min(1420px,94vw);margin:auto}.mast,.signature,nav,.cap,.tabs,.row,.scopeTitle,.timeline,.events,.leg,footer,.fractions{display:flex;align-items:center;gap:10px}
+.mast,.cap,footer{justify-content:space-between}.mast{min-height:66px}.signature{gap:13px}.signature svg{width:43px}.signature b{font-weight:900;letter-spacing:1px;font-size:22px}.signature span{font:700 12px var(--mono);letter-spacing:2.4px}nav button{font-size:13px}.cap{padding:23px 0 18px;flex-wrap:wrap}.cap strong{font-size:22px;vertical-align:middle}.cap small{margin-left:15px}.tabs{gap:5px;flex-wrap:wrap}.tabs button{font-size:13px}.tabs button:last-child{margin-left:7px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 323px;gap:17px}.left,aside{display:flex;flex-direction:column;gap:15px;min-width:0}section{background:white;border-radius:9px;border:1px solid var(--line);padding:18px 20px}small,.numbers span{color:var(--sub);font-size:12px}.scope{background:#151515;border-color:#151515;color:#fff;padding:16px 20px 13px}.scopeTitle{font-weight:600;letter-spacing:.4px}.scopeTitle small{color:#bcbcbc;font:13px var(--mono)}.scopeTitle output{margin-left:auto;font:500 23px var(--mono);letter-spacing:-.5px}canvas{display:block;width:100%;touch-action:none;cursor:crosshair}#scene{height:clamp(245px,33vh,380px)}.leg{font-size:12px;color:#ccc;flex-wrap:wrap;gap:6px 16px}.leg input{accent-color:white}.leg #peak{margin-left:auto;font:13px var(--mono)}label input{vertical-align:middle;margin:0 6px 0 0;accent-color:var(--ink)}.leg label,.row label{cursor:pointer}.flex{flex:1}b{font-size:15px}#trace{height:clamp(136px,16vh,205px)}.traceBox{flex:1;display:grid;grid-template-rows:auto 1fr auto auto;gap:6px}.timeline button,.timeline select,.events button{font-size:13px;padding:6px 11px}.timeline{gap:7px}.timeline input{min-width:36px;flex:1}.events{gap:5px;margin-top:4px;flex-wrap:wrap}.events button{flex:auto;font-size:12px;padding:6px 4px;background:#f7f7f6;border:1px solid #e2e2e0}.row label{font-size:12px}.row{flex-wrap:wrap}input[type=range]{margin:0;accent-color:var(--ink);height:24px;background:none;cursor:pointer}
+.controls{flex:1}.controls label{display:flex;justify-content:space-between;margin:14px 0 4px;font-size:13px}.controls label output,.fractions{font:14px var(--mono)}.controls input:not([type=checkbox]),.controls select{width:100%}.controls select{margin:4px 0 13px}.numbers{display:flex;gap:16px;padding-top:14px;border-top:1px solid #dedede;justify-content:space-between}.numbers output{display:block;font:600 22px var(--mono);margin-top:5px}.numbers>div{flex:1}#quality{margin-left:auto;font:12px var(--mono)}
+#bar{display:flex;background:#f3f3f3;height:11px;margin:18px 0 10px}#bar div{background:#151515}#bar div:nth-child(2){background:repeating-linear-gradient(135deg,#aaa 0 3px,#eee 3px 6px)}#bar div:last-child{background:#999}.fractions{font:12px var(--mono);gap:3px;justify-content:space-between}.fractions small{display:block;margin-bottom:4px}.audit p{color:#555;font:12px/1.6 var(--mono)}.audit button{font-size:13px;width:48%}#read{float:right}footer{color:#626262;font:12px/1.6 var(--mono);padding:16px 0 23px;flex-wrap:wrap}
+#blind input{border:1px solid var(--line);padding:8px;border-radius:4px}#blind .row{margin-top:16px;gap:5px}#blind button{font-size:13px}#blind p{line-height:1.65;font-size:13px}
+dialog{width:min(560px,94vw);max-height:84vh;border:1px solid #bbb;border-radius:9px;padding:24px 28px}dialog::backdrop{background:#0008}dialog h2{margin:2px 0 25px}dialog h3{margin-top:23px}dialog p{line-height:1.8}#close{float:right}
+@media(max-width:1000px){.layout{grid-template-columns:minmax(0,1fr) 276px;gap:12px}section,.scope{padding:14px}.signature span{display:none}.cap{padding:12px 0}main,.mast{width:96vw}.leg #peak{font-size:12px}.controls label{margin-top:11px}.numbers output{font-size:20px}}
+@media(max-width:800px){.layout{display:block}aside{margin-top:14px;display:grid;grid-template-columns:1fr 1fr}.audit{align-self:start}.mast{min-height:58px}.tabs{width:100%}.tabs button{flex:1;padding:7px 3px}.cap{gap:13px}.cap strong{font-size:18px}.tabs button:last-child{margin-left:0}.signature svg{width:32px}.scopeTitle output{font-size:20px}}
+@media(max-width:590px){body{font-size:13px}aside{display:flex}.audit{width:100%}.signature b{font-size:16px}.signature{gap:4px}.signature svg{width:25px}nav{gap:3px}nav button{font-size:11px;padding:6px 5px}.mast{gap:4px}.cap{gap:8px}.cap small{font-size:11px}.tabs{gap:3px}.tabs button{font-size:11px}.timeline{gap:4px}.timeline button,.timeline select{padding:5px 7px;font-size:12px}.leg{gap:5px}.leg #peak{width:100%}section,.scope{padding:12px}.scopeTitle small{display:none}.scopeTitle output{font-size:18px}.row{gap:6px}.events{display:grid;grid-template-columns:repeat(2,1fr)}.events button{font-size:12px}#scene{height:230px}#trace{height:138px}.traceBox small{font-size:11px}.traceBox .row{justify-content:space-between}.traceBox .flex{display:none}.left,aside{gap:10px}main,.mast{width:95vw}footer{font-size:11px}#peak{padding-top:4px}b{font-size:14px}}
+@media(max-width:380px){nav button{font-size:10px;padding:6px 3px}.signature svg{display:none}.tabs button{font-size:10px;padding:6px 1px}.traceBox .row small{order:3;width:100%}}
+.left,.traceBox,.scope,.timeline,.events,.row{min-width:0}.traceBox{grid-template-columns:minmax(0,1fr)}.timeline input{width:0}
+@media(min-width:801px) and (max-height:830px){.mast{min-height:56px}.cap{padding:12px 0}.controls label{margin-top:8px}.controls input[type=range]{height:21px}.audit p{margin:10px 0}.numbers{padding-top:9px}.audit,.controls,.traceBox{padding-top:13px;padding-bottom:13px}#bar{margin:12px 0 8px}.left,aside{gap:11px}.scope{padding-top:12px;padding-bottom:10px}.scopeTitle output{font-size:21px}footer{padding:10px 0}.traceBox{gap:4px}}
+@media(max-width:430px){.leg{font-size:11px}.leg #key{margin-left:auto}.leg label{white-space:nowrap}.leg #peak{font-size:11px}}</style>
+</head>
+<body>
+<header><div class="mast">
+<div class="signature"><svg viewBox="0 0 44 40" aria-hidden="true"><path d="M1 20h6l3-7 4 14 4-23 5 32 4-23 4 14 3-7h9" fill="none" stroke="currentColor" stroke-width="2.6"/></svg><b>回声尺</b><span>ECHO RULER</span></div>
+<nav><button id="manual">实验说明</button><button id="csv">导出 CSV ↓</button><button id="png">存波形图 ↓</button></nav></div></header>
+<main>
+<div class="cap"><div><strong>分段声管</strong><small>一维平面波　/　340 m/s</small></div>
+<div class="tabs" role="group" aria-label="实验选择" id="tabs"></div></div>
+<div class="layout"><div class="left">
+<section class="scope">
+<div class="scopeTitle"><span>01　沿程声压</span><small>p / p₀</small><output id="stamp"></output></div>
+<canvas id="scene" height="314" aria-label="声管截面及沿程声压。拖动探头或截面位置，亦可使用右侧滑块。"></canvas>
+<div class="leg"><label><input type="checkbox" id="split">分解行波</label><label><input type="checkbox" id="map">时空图</label><span id="key">实线　合成</span><span id="peak"></span></div>
+</section>
+<section class="traceBox">
+<div class="row"><b>02　探头记录</b><small id="probepos"></small><span class="flex"></span><label id="compareLabel"><input id="compare" type="checkbox">叠加匀管</label></div>
+<canvas id="trace" height="146" aria-label="探头每 0.1 毫秒的压力，按位置定位时刻"></canvas>
+<div class="timeline">
+<button id="play" class="primary">▶ 播放</button>
+<button id="back" aria-label="后退一帧">−</button><input type="range" id="frame" min="0" max="800" step="1" value="260" aria-label="时间（每步零点一毫秒）"><button id="next" aria-label="前进一帧">+</button>
+<select id="speed" aria-label="回放速度"><option value="15">慢放</option><option value="60" selected>常速</option><option value="180">快放</option></select>
+</div>
+<div id="events" class="events"></div>
+</section>
+</div>
+<aside>
+<section class="controls">
+<div class="row"><b id="ctrlHead">管道设置</b><span class="flex"></span><button class="flat" id="reset">恢复预设 ↺</button></div>
+<div id="public">
+<label for="a">第一接口 J₁ <output id="av"></output></label><input type="range" id="a" min="45" max="135">
+<label for="b">第二接口 J₂ <output id="bv"></output></label><input type="range" id="b" max="204">
+<label for="area">中段截面积比 <output id="areav"></output></label><input type="range" id="area" min="20" max="300">
+<label for="k">探头 P <output id="kv"></output></label><input type="range" id="k" min="3">
+<label for="end">右端条件</label><select id="end"><option value="1">刚性封闭　+1</option><option value="-1">压力释放　−1</option><option value="0">无反射　0</option></select>
+<div class="numbers"><div><span>J₁ 压力反射</span><output id="refl"></output></div><div><span>首界面能量透射</span><output id="trans"></output></div></div>
+</div>
+<div id="blind" hidden>
+<p id="challenge"></p>
+<label for="guessX">第一接口距入口 / m</label><input type="number" step="0.001" id="guessX" inputmode="decimal">
+<label for="guessA">中段截面积比 / %</label><input type="number" step="0.1" id="guessA" inputmode="decimal">
+<div class="row"><button class="primary" id="check">核验答案</button><button id="hint">提示</button><button id="more">换题</button></div>
+<p id="answer" role="status"></p>
+</div>
+</section>
+<section class="audit"><div class="row"><b>03　能量核对</b><span id="quality"></span></div>
+<div id="bar"><div></div><div></div><div></div></div>
+<div class="fractions" id="frac"></div>
+<p id="balance"></p>
+<button id="save">保存设置</button><button id="read">读入设置</button><input type="file" id="file" hidden accept=".json,application/json">
+</section></aside></div>
+<footer><span>Δx 34 mm　 /　 Δt 0.1 ms　 /　 240 单元</span><span id="status" role="status">空格播放　← → 逐帧</span></footer>
+</main>
+<dialog id="help"><article>
+<button id="close" class="primary">关闭 ×</button><h2>先看反射，再量距离</h2>
+<p>在“缩口回声”中跳至“首界面”。压力峰朝上。换成“扩口反相”，同一个峰转为负值。勾选“时空图”，看反射和透射如何在接口分叉。图上时间向下，亮正暗负，拖动图内可定位时刻。勾选“叠加匀管”，比较探头听到什么。此实验仅显示数据，无声音播放。</p>
+<h3>读图</h3><p>上方截面示意图的宽度按面积比的平方根绘制，横轴按真实距离。拖动 P 或两个接口。下方图点击或拖动可以定位，标记是直达、J₁、J₂、末端的几何最短路径中心到时。相消、无反射或多次反射重叠时不保证出现独立峰。</p>
+<h3>模型与量纲</h3><p>同种无耗介质，忽略横向模态、开口端修正和黏滞损失。每 0.1 ms 前进一个单元。声压按入射峰归一化。截面 S 的特性阻抗与 1/S 成正比。从 1 入射至 2，r=(S₁−S₂)/(S₁+S₂)，压力透射为 1+r。首界面能量透射为 1−r²。左右同时到达的入射波线性叠加。</p>
+<p>每格能量取 S(p⁺²+p⁻²)，省略共同因子。两端离开量逐步累计，面积采用入口的相对值。面板显示当前时刻的去向，残差是 801 帧最大绝对值。左端只注入一次 3.2 ms 升余弦脉冲，回波从左端无反射离开。播放速度只改展示速度。</p>
+<h3>盲测</h3><p>先标直达峰和其后首个孤立回波。声速乘时间差的一半，再加探头位置就是第一接口。取有符号峰值比 r，面积百分比为 100(1−r)/(1+r)。测量结果保留三位小数。</p>
+<p>设置文件只含几何和边界，CSV 含逐帧探头值及能量。读入文件会覆盖当前设置。页面不上传数据，关闭后改动不保留。</p>
+</article></dialog>
+<script>"use strict";
+// p+ and p- are samples at cell centres. Cross-sections are in units of the inlet.
+const spec={
+  "cells": 240,
+  "dt_ms": 0.1,
+  "dx_m": 0.034,
+  "frames": 801,
+  "peak": 16,
+  "presets": [
+    {
+      "name": "缩口回声",
+      "a": 84,
+      "b": 164,
+      "area": 36,
+      "k": 24,
+      "end": 1
+    },
+    {
+      "name": "扩口反相",
+      "a": 92,
+      "b": 162,
+      "area": 250,
+      "k": 32,
+      "end": 0
+    },
+    {
+      "name": "匀管开口",
+      "a": 80,
+      "b": 150,
+      "area": 100,
+      "k": 20,
+      "end": -1
+    },
+    {
+      "name": "等距重合",
+      "a": 80,
+      "b": 160,
+      "area": 25,
+      "k": 24,
+      "end": 1
+    }
+  ],
+  "unknown": [
+    {
+      "a": 96,
+      "b": 168,
+      "area": 50,
+      "k": 26,
+      "end": 0
+    },
+    {
+      "a": 78,
+      "b": 151,
+      "area": 200,
+      "k": 23,
+      "end": -1
+    },
+    {
+      "a": 125,
+      "b": 184,
+      "area": 25,
+      "k": 33,
+      "end": 1
+    }
+  ]
+}
+;
+const N=spec.cells,F=spec.frames,dt=spec.dt_ms,dx=spec.dx_m,mid=spec.peak;
+const fields=['a','b','area','k','end'];
+function validate(s) {
+  if(!s||fields.some(k=>!Number.isInteger(s[k]))) throw Error('参数必须是整数');
+  if(s.a<45||s.a>135||s.b<s.a+36||s.b>204||s.k<3||s.k>s.a-20||
+     s.area<20||s.area>300||![-1,0,1].includes(s.end)) throw Error('管段参数超出实验范围');
+  return Object.fromEntries(fields.map(k=>[k,s[k]]));
+}
+function runTube(raw) {
+  const s=validate(raw),A=new Float64Array(N).fill(1);
+  A.fill(s.area/100,s.a,s.b);
+  const coef=Float64Array.from({length:N-1},(_,i)=>(A[i]-A[i+1])/(A[i]+A[i+1]));
+  const p=new Float64Array(F*N),m=new Float64Array(F*N),trace=new Float64Array(F);
+  const ledger=[];let input=0,outL=0,outR=0,worst=0;
+  for(let n=0;n<F;n++) {
+    const j=n*N,prev=j-N;
+    // Hann-shaped pressure pulse, nonzero over 31 time steps.
+    const source=n>0&&n<2*mid ? .5-.5*Math.cos(Math.PI*n/mid) : 0;
+    p[j]=source;input+=source*source;
+    if(n) {
+      outL+=m[prev]**2;outR+=(1-s.end**2)*p[j-1]**2;
+      m[j+N-1]=s.end*p[j-1];
+      for(let i=0;i<N-1;i++) {
+        const left=p[prev+i],right=m[prev+i+1],r=coef[i];
+        // Both incident waves scatter at the same interface and in the same tick.
+        m[j+i]=r*left+(1-r)*right;
+        p[j+i+1]=(1+r)*left-r*right;
+      }
+    }
+    let held=0;
+    for(let i=0;i<N;i++)held+=A[i]*(p[j+i]**2+m[j+i]**2);
+    const error=input-held-outL-outR;
+    worst=Math.max(worst,Math.abs(error));
+    ledger.push({input,held,outL,outR,error});
+    trace[n]=p[j+s.k]+m[j+s.k];
+  }
+  const events=[mid+s.k,mid+2*s.a-1-s.k,mid+2*s.b-1-s.k,mid+2*N-1-s.k];
+  return {s,p,m,trace,ledger,events,worst};
+}
+function recover({s,trace}){
+  // Read the first isolated echo from probe values only. The unknown tubes have
+  // sufficiently separated junctions. End sign isn't needed for this inverse.
+  let k=mid+s.k+mid+1;
+  while(k<F&&Math.abs(trace[k])<1e-9) k++;
+  if(k>=F-2*mid)return null;
+  let j=k;
+  for(let i=k+1;i<k+2*mid;i++)if(Math.abs(trace[i])>Math.abs(trace[j]))j=i;
+  const r=trace[j]/trace[mid+s.k];
+  return {tick:j,a:(j-mid+1+s.k)/2,area:100*(1-r)/(1+r),r};
+}
+
+let mapImage;
+function prepareMap(){
+ const c=document.createElement('canvas');c.width=N;c.height=F;
+ const g=c.getContext('2d'),pixels=g.createImageData(N,F);
+ for(let i=0;i<F*N;i++){
+  const x=calc.p[i]+calc.m[i];
+  const u=Math.round(93+Math.sign(x)*(x>0?162:93)*Math.sqrt(Math.abs(x)/scaleMax));
+  pixels.data[4*i]=pixels.data[4*i+1]=pixels.data[4*i+2]=u;pixels.data[4*i+3]=255
+ }
+ g.putImageData(pixels,0,0);mapImage=c
+}
+const $=id=>document.getElementById(id);
+const fix=(x,m=3)=>Number(x).toFixed(m),clamp=(n,l,h)=>Math.max(l,Math.min(h,n));
+const signed=(x,m=3)=>(x>0?'+':'')+fix(x,m);
+let calc,base,idx=0,n=158,playing=false,since=0,challenge=0,picking=null;
+const isBlind=()=>idx===4;
+const ink='#111',pale='#a6a6a6';
+function paint(id){
+ const c=$(id),w=c.clientWidth,h=c.clientHeight,r=Math.min(devicePixelRatio||1,2);
+ if(c.width!==Math.round(w*r)||c.height!==Math.round(h*r)){c.width=Math.round(w*r);c.height=Math.round(h*r)}
+ const g=c.getContext('2d');g.setTransform(r,0,0,r,0,0);g.clearRect(0,0,w,h);
+ g.fillStyle=id==='scene'?'#151515':'#fff';g.fillRect(0,0,w,h);
+ const L=w>450?43:30,R=w-13,W=R-L;
+ function line(x,y,x2,y2,col,width=1,dash=[]){
+  g.beginPath();g.strokeStyle=col;g.setLineDash(dash);g.lineWidth=width;g.moveTo(x,y);g.lineTo(x2,y2);g.stroke();g.setLineDash([]);
+ }
+ function txt(str,x,y,col='#eee',align='center',size=11,bold=false) {
+  g.textAlign=align;g.textBaseline='middle';g.fillStyle=col;g.font=(bold?'bold ':'')+size+'px ui-monospace,Consolas,monospace';g.fillText(str,x,y)
+ }
+ function curve(values,len,first,step,cy,scale,col,width=1.5,dash=[]) {
+  g.beginPath();g.lineJoin='round';g.lineWidth=width;g.strokeStyle=col;g.setLineDash(dash);
+  for(let i=0;i<len;i++){let y=cy-scale*values(i);if(!i)g.moveTo(first,y);else g.lineTo(first+i*step,y)}
+  g.stroke();g.setLineDash([]);
+ }
+ function dot(x,y,size,col){g.beginPath();g.fillStyle=col;g.arc(x,y,size,0,Math.PI*2);g.fill()}
+ return {g,w,h,L,R,W,line,txt,curve,dot}
+}
+function scene(){
+ const {g,w,h,L,R,W,line,txt,curve,dot}=paint('scene'),{p,m,s}=calc;
+ const step=W/N,X=i=>L+i*step,y0=28,H=h-99,cy=y0+H/2;
+ const tube=h-30,hh=w<450?8:10,hm=hh*Math.sqrt(s.area/100);
+ const limit=scaleMax,scale=H/2/limit,px=X(s.k+.5);
+ const mapMode=$('map').checked&&!isBlind();
+ if(mapMode){if(!mapImage)prepareMap();g.drawImage(mapImage,L,y0,W,H)}
+ const count=w>550?8:w>390?6:4;
+ for(let i=0;i<=count;i++){
+  const x=X(N*i/count);
+  if(!mapMode)line(x,y0,x,h-12,'#383838');
+  txt(fix(dx*N*i/count,2),x,cy+H/2+15,pale,i===count?'right':i===0?'left':'center',10)
+ }
+ txt('m',L-9,cy+H/2+15,pale,'right',10);
+ if(mapMode){
+   for(let i=0;i<=4;i++)txt(String(i*20),L-6,y0+H*i/4,pale,'right',10);
+   txt('ms',L-6,13,pale,'right',10);
+ }else for(let i=-2;i<=2;i++){
+  const y=cy-i*H/4;
+  line(L,y,R,y,i?'#383838':'#888',1,i?[3,3]:[]);
+  txt(i===0?'0':fix(i*limit/2,1),L-6,y,pale,'right',10);
+ }
+ if(isBlind()){
+  g.fillStyle='#151515';g.fillRect(0,0,w,h);
+  for(let i=0;i<=24;i++) line(X(i*N/24),cy-32,X(i*N/24),cy+32,'#353535');
+  line(L,cy,R,cy,'#555',1,[3,5]);line(px,y0,px,tube,'#fff',1,[4,4]);dot(px,tube,4,'#fff');
+  txt('P',px,13);
+  txt('BLIND   /   0'+(challenge+1),L+W*.55,cy-22,'#999','center',12);
+  txt('只使用下方探头记录',L+W*.55,cy+17,'#fff','center',w>430?20:15,true);
+  txt('P  =  '+fix(dx*(s.k+.5))+' m',L+W*.55,tube,'#ccc','center',13);
+  $('peak').textContent='';return;
+ }
+ for(let [pos,label] of [[s.a,'J₁'],[s.b,'J₂'],[s.k+.5,'P']]){
+  const x=X(pos),col=label==='P'?'#fff':'#bcbcbc';
+  line(x,y0-5,x,tube+hm,col,1,label==='P'?[3,3]:[6,5]);txt(label,x,13,col,'center',12,true)
+ }
+ const off=n*N;let abs=0;
+ for(let i=0;i<N;i++)abs=Math.max(abs,Math.abs(p[off+i]+m[off+i]));
+ if(mapMode){
+   line(L,y0+n*H/(F-1),R,y0+n*H/(F-1),'white',1,[5,3]);
+   dot(px,y0+n*H/(F-1),3.5,'white');
+ }else{
+ if($('split').checked){
+  curve(i=>p[off+i],N,X(.5),step,cy,scale,'#aaa',1.4,[3,3]);
+  curve(i=>m[off+i],N,X(.5),step,cy,scale,'#ddd',1.4,[9,4]);
+ }
+ curve(i=>p[off+i]+m[off+i],N,X(.5),step,cy,scale,'#fff',2.3);
+ dot(px,cy-scale*calc.trace[n],4,'#fff');}
+ const X1=X(s.a),X2=X(s.b);
+ g.beginPath();g.moveTo(L,tube-hh);
+ for(const [x,y]of [[X1,-hh],[X1,-hm],[X2,-hm],[X2,-hh],[R,-hh],[R,hh],[X2,hh],[X2,hm],[X1,hm],[X1,hh],[L,hh]])g.lineTo(x,tube+y);
+ g.closePath();g.fillStyle='#343434';g.fill();g.strokeStyle='#cfcfcf';g.lineWidth=1;g.stroke();
+ if(s.end===1)line(R,tube-hh-5,R,tube+hh+5,'#fff',3);
+ if(s.end===0) for(let j=1;j<5;j++)line(R-j*4,tube-hh,R-4-j*4,tube+hh,'#aaa');
+ for(let x of [X1,X2]){dot(x,tube,5,'#eee');dot(x,tube,3,'#111')}
+ line(px,tube-hh-5,px,tube+hh+5,'#fff',2);dot(px,tube,4,'#fff');
+ if(X2-X1>60)txt(s.area+'%',(X1+X2)/2,tube,'white','center',10);
+ $('peak').textContent='max |p|  '+fix(abs,4);
+}
+function trace(){
+ const {g,w,h,L,R,W,line,txt,curve,dot}=paint('trace');
+ const T=20,H=h-45,cy=T+H/2;
+ const step=W/(F-1),X=v=>L+step*v,scale=H/2/traceMax;
+ for(let i=0;i<=8;i++){
+  line(X(i*100),T,X(i*100),T+H,'#e5e5e5');
+  if(w>420||!(i%2)) txt(i===8?'80 ms':String(i*10),X(i*100),h-11,'#666',i===8?'right':'center',11)
+ }
+ for(let i=-1;i<=1;i++){
+  line(L,cy+H/2*i,R,cy+H/2*i,i?'#e5e5e5':'#bbb');
+  txt(i?fix(-i*traceMax,1):'0',L-6,cy+H/2*i,'#555','right',10);
+ }
+ if($('compare').checked&&!isBlind())curve(i=>base.trace[i],F,L,step,cy,scale,'#999',1.7,[4,4]);
+ if(!isBlind())calc.events.forEach((t,i)=>{
+  let x=X(t);line(x,T,x,T+H,'#aaa',1,[3,4]);
+  txt(['入','J₁','J₂','端'][i],x,T-9,'#555','center',10)
+ });
+ curve(i=>calc.trace[i],F,L,step,cy,scale,ink,1.8);
+ line(X(n),T-5,X(n),T+H+3,ink);dot(X(n),cy-scale*calc.trace[n],4,'#111')
+}
+function draw(){
+ $('stamp').textContent=fix(n*dt,1)+' ms';
+ $('probepos').textContent='P '+fix(dx*(calc.s.k+.5))+' m　'+signed(calc.trace[n],4);
+ $('frame').value=n;$('back').disabled=n===0;$('next').disabled=n===F-1;
+ $('key').textContent=$('map').checked?'亮正　暗负　↓ 时间':$('split').checked?'总 —　右 ···　左 – –':'实线　合成';
+ scene();trace();
+ const {held,outL,outR,input}=calc.ledger[n];
+ const vals=[held,outL,outR].map(v=>input>0?100*v/input:0);
+ [...$('bar').children].forEach((el,j)=>el.style.width=vals[j]+'%');
+ $('frac').innerHTML=vals.map((v,j)=>'<div><small>'+['管内','左侧逸出','右侧逸出'][j]+'</small>'+fix(v,2)+'%</div>').join('');
+ $('balance').textContent='全程最大残差 '+calc.worst.toExponential(2)+'  /  '+F+' 帧';
+ $('quality').textContent=calc.worst<1e-9?'守恒 ✓':'复核';
+}
+let scaleMax,traceMax;
+function update(raw){
+ const s=validate(raw);
+ mapImage=null;calc=runTube(s);base=runTube({...s,area:100});
+ let max=0;
+ for(let i=0;i<F*N;i++)max=Math.max(max,Math.abs(calc.p[i]+calc.m[i]),Math.abs(calc.p[i]),Math.abs(calc.m[i]));
+ scaleMax=Math.max(1.2,Math.ceil(5*max+.05)/5);
+ traceMax=Math.max(1.2,Math.ceil(5*Math.max(...calc.trace.map(Math.abs))+.05)/5);
+ $('b').min=s.a+36;$('k').max=s.a-20;
+ for(let key of fields)$(key).value=s[key];
+ $('av').textContent=fix(s.a*dx)+' m';$('bv').textContent=fix(s.b*dx)+' m';
+ $('areav').textContent=s.area+' %';$('kv').textContent=fix((s.k+.5)*dx)+' m';
+ const r=(100-s.area)/(100+s.area);
+ $('refl').textContent=signed(r,4);$('trans').textContent=fix((1-r*r)*100,2)+'%';
+ $('events').replaceChildren();
+ if(!isBlind())calc.events.forEach((t,i)=>{let b=document.createElement('button');b.textContent=['直达','首界面','次界面','末端'][i]+'  '+fix(t*dt,1)+' ms';b.onclick=()=>seek(t);$('events').append(b)});
+ draw();
+}
+function pause(){
+ playing=false;$('play').textContent=n>=F-1?'↻ 重播':'▶ 播放'
+}
+function seek(t){n=clamp(Math.round(t),0,F-1);pause();draw()}
+function advance(time){
+ if(!playing)return;
+ let t=Math.floor((time-since)*Number($('speed').value)/1000);
+ if(t>0){
+  n=clamp(n+t,0,F-1);since+=t*1000/Number($('speed').value);draw()
+ }
+ if(n===F-1)pause();else requestAnimationFrame(advance);
+}
+function toggle(){
+ if(playing)return pause();
+ if(n===F-1)seek(0);
+ playing=true;$('play').textContent='Ⅱ 暂停';since=performance.now();requestAnimationFrame(advance)
+}
+function setTab(i){
+ idx=i;n=isBlind()?0:158;pause();
+ const masked=isBlind();
+ $('public').hidden=masked;$('blind').hidden=!masked;
+ $('ctrlHead').textContent=masked?'测量未知声管':'管道设置';
+ for(const id of ['png','csv','save','read','split','compare'])$(id).disabled=masked;
+ $('answer').textContent='';$('guessX').value='';$('guessA').value='';
+ $('compare').checked=false;$('split').checked=false;$('map').checked=false;$('split').disabled=masked;
+ [...$('tabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ $('challenge').textContent='第 '+(challenge+1)+' / 3 题。根据探头记录估计入口至第一接口的距离和中段截面积比。误差须在 0.017 m 和 0.5 个百分点内。';
+ $('events').hidden=masked;document.querySelector('.audit').hidden=masked;
+ document.querySelector('.leg').hidden=masked;
+ $('status').textContent='空格播放　← → 逐帧';
+ update(masked?spec.unknown[challenge]:spec.presets[i]);
+}
+function change(field,value){
+ pause();
+ const s={...calc.s,[field]:Number(value)};
+ if(field==='a'){s.k=Math.min(s.k,s.a-20);s.b=Math.max(s.b,s.a+36)}
+ update(s)
+}
+[...spec.presets.map(s=>s.name),'反推盲测'].forEach((name,i)=>{
+ const b=document.createElement('button');b.textContent=name;b.onclick=()=>setTab(i);$('tabs').append(b)
+});
+for(const field of fields)$(field).oninput=e=>change(field,e.target.value);
+$('reset').onclick=()=>setTab(idx);
+$('play').onclick=toggle;$('back').onclick=()=>seek(n-1);$('next').onclick=()=>seek(n+1);
+$('frame').oninput=e=>seek(+e.target.value);$('compare').onchange=draw;$('split').onchange=draw;$('map').onchange=()=>{$('split').disabled=$('map').checked;draw()};
+$('speed').oninput=()=>since=performance.now();
+function rel(e){
+ const c=e.currentTarget,w=c.clientWidth,r=c.getBoundingClientRect(),L=w>450?43:30;
+ return clamp((e.clientX-r.left-L)/(w-L-13),0,1);
+}
+const traceTo=e=>seek(rel(e)*(F-1));
+$('trace').onpointerdown=e=>{e.currentTarget.setPointerCapture(e.pointerId);traceTo(e)};
+$('trace').onpointermove=e=>{if(e.currentTarget.hasPointerCapture(e.pointerId))traceTo(e)};
+$('scene').onpointerdown=e=>{
+ if(isBlind())return;
+ const h=e.currentTarget.clientHeight;
+ if($('map').checked&&e.offsetY<h-55){
+  picking='time';e.currentTarget.setPointerCapture(e.pointerId);
+  seek((e.offsetY-28)/(h-99)*(F-1));return;
+ }
+ const x=rel(e)*N,s=calc.s;
+ picking=['k','a','b'].sort((a,b)=>Math.abs(x-s[a])-Math.abs(x-s[b]))[0];
+ if(Math.abs(s[picking]-x)>12){picking=null;return}
+ e.currentTarget.setPointerCapture(e.pointerId)
+};
+$('scene').onpointermove=e=>{
+ if(picking&&!isBlind()&&e.currentTarget.hasPointerCapture(e.pointerId)){
+  if(picking==='time'){seek((e.offsetY-28)/(e.currentTarget.clientHeight-99)*(F-1));return}
+  const range=$(picking),pos=rel(e)*N-(picking==='k'?0.5:0);
+  change(picking,clamp(Math.round(pos),Number(range.min),Number(range.max)))
+ }
+};
+$('scene').onlostpointercapture=()=>picking=null;
+$('check').onclick=()=>{
+ const x=$('guessX'),a=$('guessA'),r=recover(calc);
+ if(!x.value||!a.value){$('answer').textContent='请填写两个测量值。';return}
+ if(Math.abs(+x.value-r.a*dx)>.017000001||Math.abs(+a.value-r.area)>.5000001){
+  $('answer').textContent='再观察有符号的首个回波。注意先扣直达时间，再加上探头位置。';return
+ }
+ $('answer').textContent='通过。直达 '+fix(calc.events[0]*dt,1)+' ms，首回波 '+fix(r.tick*dt,1)+' ms。反推 J₁ = '+fix(r.a*dx)+' m，面积比 '+fix(r.area,1)+'%。';
+};
+$('hint').onclick=()=>$('answer').textContent='首个回波之前的峰是直达峰。每隔一帧代表往返距离折半后 0.017 m。负回波代表扩口。';
+$('more').onclick=()=>{challenge=(challenge+1)%spec.unknown.length;setTab(4)};
+$('manual').onclick=()=>{pause();$('help').showModal()};$('close').onclick=()=>$('help').close();
+document.addEventListener('keydown',e=>{
+ if($('help').open||e.altKey||e.metaKey||e.ctrlKey||e.target.matches('button,select,input'))return;
+ if(['Space','ArrowLeft','ArrowRight'].includes(e.code)){e.preventDefault();if(e.code==='Space')toggle();else seek(n+(e.code==='ArrowLeft'?-1:1))}
+});
+function exportFile(name,blob){
+ const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ $('status').textContent='已生成 '+name
+}
+function csvData(){
+ const rows=['tick,time_ms,probe_x_m,pressure,forward,backward,input,stored,left_exit,right_exit,residual,J1_cell,J2_cell,mid_area_pct,termination'];
+ const {s,p,m,ledger,trace}=calc;
+ for(let t=0;t<F;t++){
+  const {input,held,outL,outR,error}=ledger[t],j=N*t+s.k;
+  rows.push([t,fix(t*dt,1),fix((s.k+.5)*dx),trace[t],p[j],m[j],input,held,outL,outR,error,s.a,s.b,s.area,s.end].join(','))
+ }
+ return rows.join('\r\n')+'\r\n'
+}
+$('csv').onclick=()=>exportFile('echo-probe.csv',new Blob([csvData()],{type:'text/csv;charset=utf-8'}));
+$('png').onclick=()=>{
+ pause();const c=document.createElement('canvas'),g=c.getContext('2d'),a=$('scene'),b=$('trace');
+ c.width=a.width;c.height=a.height+b.height+90;
+ g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);
+ g.fillStyle='#111';g.font=Math.max(11,Math.min(20,c.width/30))+'px monospace';
+ g.fillText('ECHO RULER    '+fix(n*dt,1)+' ms   /   P '+fix(dx*(calc.s.k+.5))+' m',12,27,c.width-24);
+ g.drawImage(a,0,40);g.drawImage(b,0,40+a.height,c.width,b.height);
+ g.fillText('J1 '+fix(calc.s.a*dx)+'m   J2 '+fix(calc.s.b*dx)+'m   S '+calc.s.area+'%   R '+calc.s.end,12,c.height-16,c.width-24);
+ c.toBlob(blob=>exportFile('echo-'+n+'.png',blob))
+};
+$('save').onclick=()=>exportFile('tube.json',new Blob([JSON.stringify({version:1,...calc.s},null,2)],{type:'application/json'}));
+$('read').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const file=e.target.files[0];e.target.value='';
+ if(!file||isBlind())return;
+ try{
+  if(file.size>4096)throw Error('文件超过 4096 字节');
+  const candidate=JSON.parse(await file.text());
+  if(!candidate||candidate.version!==1||Object.keys(candidate).length!==6)throw Error('请使用本版本设置文件');
+  const s=validate(candidate);if(isBlind())return;
+  pause();update(s);$('status').textContent='已载入自定义设置，恢复预设可撤销。';
+ }catch(ex){$('status').textContent='读入失败，保留原设置。'}
+};
+setTab(0);window.addEventListener('resize',draw);
+</script></body></html>
