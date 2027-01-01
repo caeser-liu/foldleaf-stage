@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-Hans"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0e1d2b"><meta name="description" content="补山记 · Hemland. A seven-island expedition stitched in Godot.">
+<title>补山记 · HEMLAND | Foldleaf Motion</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg width='48' height='48' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='24' cy='24' r='21' fill='%23ffbb5f'/%3E%3Cpath fill='none' stroke='%23253a43' stroke-width='5' d='M14 14l20 20m0-20L14 34'/%3E%3C/svg%3E">
+<style>
+:root{color-scheme:dark;--bone:#fff6dd;--ink:#0e1d2b;--sun:#ffca62;--mut:#b9cbd2;--line:#78919e70;--mint:#95e3c8}*{box-sizing:border-box}html,body{margin:0;background:#0e1d2b;color:var(--bone);font:16px/1.6 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}a{color:inherit}button,a{touch-action:manipulation}button{font:inherit;font-weight:600;cursor:pointer;border:0;background:none;color:inherit;white-space:nowrap;padding:0}button:hover,a:hover{color:var(--sun)}button:focus-visible,a:focus-visible{outline:3px solid var(--sun);outline-offset:5px}button:disabled{cursor:progress}
+.page{width:min(1170px,90%);margin:auto}.head,.tool,footer,.links,.actions,.times{display:flex;align-items:center;gap:20px}.head,footer,.tool{justify-content:space-between}.head{height:80px;border-bottom:1px dashed var(--line)}.brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:2px}.mark{display:block;width:19px;height:21px;background:repeating-linear-gradient(-12deg,#ea482e 0 3px,#fc8654 3px 4px);border-block:3px solid var(--bone);border-radius:3px;transform:rotate(-11deg)}.links{font-size:14px;color:var(--mut)}.links i{height:17px;width:1px;background:var(--line)}
+.hero{display:grid;grid-template-columns:46% 54%;align-items:center;padding:42px 0 31px}.hero section{z-index:1;padding-left:4%;position:relative}.flag,.gno{color:var(--mint);font-size:13px;font-weight:700;letter-spacing:.19em}.flag:before{content:"✦";color:var(--sun);margin-right:13px;font-size:17px}h1,p,h2,figure{margin:0}h1{font-size:clamp(69px,7.1vw,105px);line-height:1.22;margin:.22em 0 .1em;letter-spacing:.01em;font-weight:900;font-family:"STKaiti","KaiTi","Noto Serif CJK SC","Source Han Serif SC",serif}html[lang="en"] h1{font-size:clamp(58px,6.35vw,88px);font-family:Georgia,serif;letter-spacing:-.05em}.ticker{display:flex;align-items:center;gap:21px;font:600 16px/1.5 Georgia,serif;letter-spacing:.31em;color:var(--sun)}.ticker:after{content:"";border-bottom:2px dashed #ffca62a8;width:105px}.intro{font-size:18px;line-height:1.88;color:#e3ece8;max-width:406px;margin:26px 0 30px}.actions{gap:15px;flex-wrap:wrap}.btn{padding:13px 25px;background:#263c4d;border-radius:12px;color:var(--bone);box-shadow:0 4px #081322;display:inline-flex;gap:13px;justify-content:center;align-items:center;font-size:17px}.btn.primary{background:var(--sun);color:var(--ink);box-shadow:0 4px #c0653a}.btn:hover{transform:translateY(-2px);filter:brightness(1.08)}#state{font-size:13px;color:var(--mut);margin-top:20px;min-height:21px}
+.keyart{width:100%;aspect-ratio:1.05;border-radius:100%;isolation:isolate;position:relative;overflow:hidden;display:block;mask-image:radial-gradient(ellipse closest-side,#000 0 89%,transparent 100%)}.keyart img{width:208%;height:auto;position:absolute;left:-95.65%;top:-11.4%}.keyart:hover{filter:brightness(1.07)}.guide{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-block:1px dashed var(--line);padding:31px 0}.guide div{border-left:1px dashed var(--line);padding:2px 10%}.guide div:first-child{border-left:none;padding-left:5%}.guide div:last-child{padding-right:2%}.guide h2{font-size:20px;margin-bottom:4px}.gno{margin-right:12px;color:var(--sun)}.guide p{font-size:15px;color:var(--mut);line-height:1.85}.samples{display:grid;grid-template-columns:1fr 1fr;gap:25px;padding:38px 0}.samples img{width:100%;display:block;border-radius:14px;outline:1px solid var(--line)}figcaption{margin-top:10px;color:var(--mut);font-size:14px}.note{font-size:14px;color:var(--mut);line-height:1.95;max-width:900px}footer{padding:23px 0 30px;margin-top:28px;border-top:1px dashed var(--line);font-size:13px;color:var(--mut)}
+#frame{position:fixed;inset:0;place-items:center;display:grid;visibility:hidden;background:#09131e}.playing .page{display:none}.playing #frame{visibility:visible}.playing{overflow:hidden;overscroll-behavior:none}.tool{padding:0 21px;height:46px;width:100%;position:absolute;top:0;left:0;font-size:14px;color:#d9e6ea}.tool #hint{font-size:13px;color:var(--mut)}#board{display:block;outline:0;width:min(100%,(100dvh - 48px)*16/9);height:auto;aspect-ratio:16/9;touch-action:none;max-height:calc(100dvh - 48px);margin-top:46px;user-select:none;background:var(--ink)}#frame:fullscreen .tool{display:none}#frame:fullscreen #board{width:min(100%,100dvh * 16 / 9);margin:0;max-height:100dvh}dialog{width:min(1120px,96vw);max-width:none;border:0;background:var(--ink);padding:12px;border-radius:17px;box-shadow:0 20px 80px #0007}dialog::backdrop{background:#07121eef}dialog video{width:100%;max-height:78dvh;display:block;background:#07121e}#close{display:block;margin:11px auto 0;color:var(--bone);padding:4px 29px}
+@media(max-width:950px){.hero{grid-template-columns:50% 50%}.actions{gap:12px}.btn{padding:11px 17px;font-size:15px}.intro{font-size:16px;margin:18px 0 22px}.hero section{padding-left:0}.guide div{padding-inline:7%}.guide div:first-child{padding-left:0}#hint{max-width:55%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
+@media(max-width:720px){.head{height:60px}.brand{font-size:11px;letter-spacing:1.15px;gap:9px}.links{font-size:12px;gap:10px}.hero{display:flex;flex-direction:column-reverse;padding:11px 0 28px}.hero section{width:100%;text-align:center;margin-top:-5px}.keyart{max-width:375px;width:86%;margin-bottom:10px}.flag{letter-spacing:.1em;font-size:11px}.flag:before{font-size:13px}h1,html[lang=en] h1{font-size:clamp(49px,14vw,68px);margin:7px 0 2px}.intro{margin:14px auto 19px;line-height:1.75;max-width:365px;font-size:15px}.ticker{justify-content:center;font-size:12px}.ticker:after{display:none}.actions{justify-content:center}.btn{padding:11px 14px;font-size:15px;gap:9px}#state{font-size:12px;margin-top:16px}.guide,.samples{grid-template-columns:1fr;gap:20px;padding:25px 0}.guide div,.guide div:first-child{padding:0;border:0}.guide h2{font-size:17px}.guide p,.note,figcaption{font-size:14px}.tool{padding-inline:12px;gap:5px;font-size:13px}footer{font-size:12px}.links i,#film{display:none}#hint{max-width:45%}}
+</style>
+</head><body>
+<main class="page">
+<header class="head"><div class="brand"><i class="mark"></i>FOLDLEAF MOTION</div><div class="links"><button id="film" data-en="Walkthrough">通关实录</button><i></i><button id="lang">English</button></div></header>
+<div class="hero">
+<section><div class="flag" data-en="GODOT 4.5   /   OPEN WORLD">GODOT 4.5　/　开放世界探索</div>
+<h1 data-en="Hemland">补山记</h1><div class="ticker" data-en="THE LONG THREAD">HEMLAND</div>
+<p class="intro" data-en="Seven islands hang by a thread. Stitch a path between them, turn day to night and bring three crests home. Six stray sheep are waiting, too.">天幕裂成了七座小岛。带上线轴去缝桥，让白昼翻成黑夜。带回任意三枚纹章，或再走远些，找回六只走丢的羊。</p>
+<div class="actions"><button class="btn primary" id="go"><span>▶</span><span id="play" data-en="Play now">开始游戏</span></button><button class="btn" id="watch"><span>▷</span><span data-en="Watch run">看通关实录</span></button></div>
+<p id="state" role="status" data-en="English game · WebGL 2 · Local save · Landscape recommended">英文游戏 · WebGL 2 · 本地存档 · 建议横屏</p>
+</section>
+<button id="poster" class="keyart" aria-label="Play Hemland"><img src="cover.jpg" alt="Hemland" width="1280" height="720"></button></div>
+<div class="guide">
+<div><h2><span class="gno">01</span><span data-en="Leave the hill">从纽扣丘出发</span></h2><p data-en="Move with WASD, arrows or a long press. Circle the tent, go north to the sun flag and press E. Rest at tents to refill your spools.">用 WASD、方向键或按住画面移动。绕过帐篷，往北找太阳旗，按 E 缝桥。在线轴耗尽前，可回帐篷按 E 补满。</p></div>
+<div><h2><span class="gno">02</span><span data-en="Turn the sky">翻转天色</span></h2><p data-en="Read shapes from left to right. Q switches day and night. Stand by each pin and press E. Complete five to earn a crest.">按照屏幕上方的顺序找图钉。按 Q 切换昼夜，匹配右下角的日月符号后，走近按 E。连续缝好五针就得到一枚纹章。</p></div>
+<div><h2><span class="gno">03</span><span data-en="One continuous seam">十五步的金线</span></h2><p data-en="Return with R. Press E at the home tent with three crests. Finish a quilt and sew every bridge to try the 15-crossing trial with T at home.">凑齐三枚后按 R 回家，在帐篷前按 E 完成拼布。缝好全部桥，再在家按 T 试着用十五次跨越走遍十二座桥并回到原点。</p></div>
+</div>
+<div class="samples"><figure><img src="snow.jpg" loading="lazy" alt="Snowfold" width="1280" height="720" style="height:auto"><figcaption data-en="Snowfold at night. Match the sky before tying the heart.">夜里的霜折岛。要缝上心形图钉，得先等天亮，或亲手翻转天空。</figcaption></figure><figure><img src="atlas.jpg" loading="lazy" width="1280" height="720" style="height:auto" alt="Atlas"><figcaption data-en="M opens the atlas. Visit a lit tent by number or click.">按 M 展开地图，点击已点亮的帐篷或按编号就能传送。</figcaption></figure></div>
+<p class="note" data-en="Shift runs. H opens the guide. G toggles hints. X toggles effects. Esc pauses. This single-player game stores progress in this browser when storage is available. Resetting the site clears it.">按 Shift 冲刺，H 查看指南，G 开关方向提示，X 开关音效，Esc 暂停。单人游戏在浏览器允许时自动保存，清理本站数据会移除进度。</p>
+<footer><span>Foldleaf Motion · 2027</span><a href="notices.txt" data-en="Credits &amp; licenses">制作与许可说明</a></footer>
+</main>
+<div id="frame"><div class="tool"><button id="back" data-en="← Home">← 返回</button><span id="hint" data-en="Hold to walk · E to use · Q sky · M atlas · Esc pause">按住移动 · E 互动 · Q 昼夜 · M 地图 · Esc 暂停</span><button id="full" data-en="Fullscreen">全屏</button></div><canvas width="1280" height="720" id="board" tabindex="0" aria-label="Hemland, Godot canvas"></canvas></div>
+<dialog id="movie"><video id="video" playsinline preload="none" controls src="route.mp4" poster="cover.jpg"></video><button id="close" data-en="Close replay">关闭实录</button></dialog>
+<script src="hem.js"></script><script>
+window.HemlandArchive=Object.freeze({
+ read(which){try{return localStorage.getItem('foldleaf.hemland.v4.'+which)}catch{return null}},
+ commit(now,prev){try{
+  if(prev) localStorage.setItem('foldleaf.hemland.v4.prior',prev);
+  localStorage.setItem('foldleaf.hemland.v4.latest',now);
+  return this.read('latest')===now
+ }catch{return false}}
+});
+const el=id=>document.getElementById(id),movie=el('movie'),vid=el('video'),board=el('board');
+let en=false,busy=false;
+document.querySelectorAll('[data-en]').forEach(n=>n.dataset.zh=n.textContent);
+el('lang').onclick=()=>{en=!en;document.documentElement.lang=en?'en':'zh-Hans';el('lang').textContent=en?'中文':'English';document.querySelectorAll('[data-en]').forEach(n=>n.textContent=n.dataset[en?'en':'zh'])};
+if(new URLSearchParams(location.search).get('lang')==='en')el('lang').click();
+el('watch').onclick=el('film').onclick=()=>{movie.showModal();vid.play().catch(()=>{})};
+el('close').onclick=()=>movie.close();movie.onclose=()=>vid.pause();
+el('back').onclick=()=>location.reload();
+el('full').onclick=async()=>{try{await el('frame').requestFullscreen()}catch{el('hint').textContent=en?'Turn to landscape.':'建议横屏'}board.focus({preventScroll:true})};
+async function launch(){
+ if(busy)return;busy=true;el('go').disabled=el('lang').disabled=true;el('play').textContent=en?'Starting…':'启动中…';
+ try{
+  if(!window.DecompressionStream||Engine.getMissingFeatures({threads:false}).length)throw Error('WebGL 2');
+  const cfg={"args": [], "canvasResizePolicy": 1, "emscriptenPoolSize": 8, "ensureCrossOriginIsolationHeaders": false, "executable": "hem", "experimentalVK": false, "fileSizes": {"hem.pck": 2027564, "hem.wasm": 38034280}, "focusCanvas": true, "gdextensionLibs": [], "godotPoolSize": 4};cfg.canvas=board;cfg.canvasResizePolicy=0;
+  cfg.onProgress=(n,d)=>{if(d)el('state').textContent=(en?'Loading engine ':'正在加载引擎 ')+Math.min(100,Math.round(n*100/d))+'%'};
+  const a=new Engine(cfg);await a.startGame();
+  document.body.classList.add('playing');window.scrollTo(0,0);board.focus({preventScroll:true})
+ }catch(err){
+  el('state').textContent=en?'Use a modern WebGL 2 browser or try the walkthrough.':'启动失败，请使用新版 WebGL 2 浏览器或观看实录。';
+  el('play').textContent=en?'Reload':'刷新重试';el('go').disabled=false;el('go').onclick=el('poster').onclick=()=>location.reload()
+ }
+}
+el('go').onclick=el('poster').onclick=launch
+</script></body></html>
